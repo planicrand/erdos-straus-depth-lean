@@ -24,7 +24,7 @@ pdfauthor={Teruaki Murakami}}
 \title{A one-quarter exponent for Type II witness moduli\\
 in the Erd\H{o}s--Straus equation}
 \author{Teruaki Murakami}
-\date{December 9, 2026}
+\date{December 9, 2026 \quad (expanded revision)}
 
 \begin{document}
 \maketitle
@@ -89,7 +89,15 @@ condition changes from \((5+\eps)\alpha<1\) to \((4+\eps)\alpha<1\). The argumen
 family; it does not assert a quarter exponent for arbitrary forbidden
 systems.
 
-\section{Fixing the small prime powers}
+The proof has three stages. First, Sections~\ref{sec:fixing}--\ref{sec:moments}
+reduce the fixed-class selection to deterministic divisor sums. Second,
+the affine mean (Theorem~\ref{thm:affine}) supplies the estimate for
+the regular moduli; Section~\ref{sec:params} combines it with the
+other ranges. Finally, the previously established weighted Fourier
+transfer is applied to the resulting CRT class. The proof of the
+affine mean and its use below are written out independently of Lean.
+
+\section{Fixing the small prime powers}\label{sec:fixing}
 
 Put \(L=1+\log B\) and \(\mathcal M=\lcm(1,\dots,B)\). For
 \(q\le B\) prime, write \(q^{b_q}\parallel\mathcal M\).
@@ -108,9 +116,18 @@ modulo \(q^{b_q}\) for \(q>y\).
 
 Let \(W_R^{\mathrm{ES}}\) consist of the classes \(-at^{-1}\bmod R\)
 specified by \eqref{eq:witness}; it is empty unless \(R\equiv3\pmod4\).
-The inverses exist since \(t\mid(R+1)/4\). Quadratic reciprocity gives
-\(\left(\frac{u}{R}\right)=-1\) for \(u\in W_R^{\mathrm{ES}}\)
-\cite[Theorem~2.4(b)]{dahan2}. Also
+The inverses exist since \(t\mid(R+1)/4\). For completeness, put
+$d=at$. Then $R\equiv-1\bmod4d$ and $(d,R)=1$.
+Write $d=2^j d_0$ with $d_0$ odd. If $j>0$, then $R\equiv-1\bmod8$,
+so $(2/R)=1$. Quadratic reciprocity and $R\equiv3\bmod4$ give
+\[
+ (d_0/R)=(-1)^{(d_0-1)/2}(R/d_0)
+        =(-1)^{(d_0-1)/2}(-1/d_0)=1.
+\]
+The case $d_0=1$ is included. Multiplying the class $u=-at^{-1}$
+by the unit square $t^2$ does not change its Jacobi symbol.
+Since $ut^2=-at=-d\bmod R$, we have $(u/R)=(-1/R)(d/R)=-1$.
+This is the Jacobi obstruction of \cite[Theorem~2.4(b)]{dahan2}. Also
 \(|W_{4m-1}^{\mathrm{ES}}|\le\tau_3(m)\), where \(\tau_3\) counts ordered
 factorizations into three positive factors. Use \(W_R=W_R^{\mathrm{ES}}\)
 except at \(R=840\), where all classes other than \(1\) are forbidden.
@@ -155,7 +172,7 @@ The asymmetric local lemma therefore gives avoidance probability at
 least \(\prod_R(1-x_R)\ge e^{-2H}\). We use the weaker \(e^{-4H}\)
 in the transfer, matching the formal estimate.
 
-\section{The deterministic moment bound}
+\section{The deterministic moment bound}\label{sec:moments}
 
 For \(d\mid M\) and any residue \(v\bmod d\), the probability that
 \(z\equiv v\bmod d\) is at most \(K(d)=840\,2^{\omega(d)}/\varphi(d)\).
@@ -180,7 +197,21 @@ by its lcm gives
  \sum_{d\mid M}K(d)
        \left(\sum_{\substack{R\in I\\ s_R\mid d}} b_R\right)^j .
 \end{equation}
-This is an upper bound, not an equality of moments.
+More explicitly, for each $R$ expand the compatible-class count as a sum
+of indicators $\ind_{z\equiv w\ (s_R)}$, indexed by $w\in W_R$.
+In the $j$th power one sums over ordered tuples $(R_1,\ldots,R_j)$,
+including repetitions, and over one class choice for each tuple entry.
+If two integers solve all the chosen congruences, their difference
+is divisible by every $s_{R_i}$ and hence by their lcm. Conversely,
+adding a multiple of the lcm to any solution gives another solution.
+Thus a consistent tuple is one class modulo $d_0=\lcm_i s_{R_i}$;
+an inconsistent tuple has zero expectation. The mass of the
+consistent class is at most $K(d_0)$.
+In the right side of \eqref{eq:moment}, the term $d=d_0$ already
+accounts for this upper bound: the expanded product of the $b_{R_i}$
+counts every choice of $w_i$, with multiplier $\prod_i a(r_{R_i})$.
+Additional divisors $d$ can only increase the sum.
+
 
 For each fixed \(j\ge0\), a finite Euler product gives a bound
 \[
@@ -210,6 +241,23 @@ If \(\sum_{R\in I:s_R=s}b_R\le U\) for every \(s\), the cover in
  \frac{4^{\omega(s_R)}\tau(s_R)^{j-1}}{s_R}\,
  a(r_R)|W_R|^j,\qquad j\ge1. \notag
 \end{align}
+For clarity, the weighted Jensen step in \eqref{eq:crude} takes
+the following form. Put $I(d)=\{R\in I:s_R\mid d\}$ and
+$A_d=\sum_{R\in I(d)}a(r_R)$. Grouping by $s_R$ gives
+$A_d\le\tau(d)V$. If $A_d=0$, the corresponding cover sum vanishes.
+Otherwise apply convexity of $x\mapsto x^j$ with the weights
+$a(r_R)/A_d$ to the values $|W_R|$:
+\[
+ \left(\sum_{R\in I(d)}b_R\right)^j
+ \le A_d^{j-1}\sum_{R\in I(d)}a(r_R)|W_R|^j
+ \le V^{j-1}\tau(d)^{j-1}
+       \sum_{R\in I(d)}a(r_R)|W_R|^j .
+\]
+Multiply by $K(d)$ and sum over $d\mid M$. After interchanging
+the two sums, the multiplier of $a(r_R)|W_R|^j$ is bounded
+by $V^{j-1}$ times \eqref{eq:marginal} with $s=s_R$ and order
+$j-1$. This gives exactly the stated $J_j(I)$.
+
 The distinction between the envelope bound \(U\) and the base bound
 \(V\) is responsible for retaining one more power of \(1/q\) in the
 regular region.
@@ -258,72 +306,253 @@ Summing over \(R=s_Rr_R\) yields a bound of
 Together with \eqref{eq:coarse} for \(\ell=2\), Cauchy--Schwarz
 gives an exceptional saving in \(J_j\) and hence in \({\cal D}_j\).
 
-\subsection{The regular affine estimate}
+\section{The coefficient-uniform affine estimate}\label{sec:affine}
+We give the proof in detail because uniformity in the affine coefficients is
+essential: one coefficient below will be $h=s_Rq$, which is not fixed as
+$B$ increases. The estimate is in the tradition of
+Nair--Tenenbaum and Henriot \cite{nt,henriot}, but we prove the specific
+determinant-one estimate used here. No uniform shifted-mean theorem is an
+additional hypothesis.
 
-The sharper input is a positive-weight Rankin mean for two affine forms.
-For \(A D-C B'=1\), write \(F(v)=Av+B'\), \(G(v)=Cv+D\).
-If both values are positive for \(0\le v<U\) and
-\(F(v)G(v)\le U^3\), then, for \(U\ge4\),
+\begin{theorem}[Affine mean]\label{thm:affine}
+Let $1<c\le3$, let $U\ge4$ be an integer, and let
+$F(v)=Av+B'$, $G(v)=Cv+D$ have nonnegative integer coefficients with
+$AD-CB'=1$. Suppose that for every $0\le v<U$ the two values are positive
+and $F(v)G(v)\le U^3$. Then
 \begin{equation}\label{eq:affine}
  \sum_{0\le v<U} f_c(F(v))\tau_3(G(v))
- \ll_c U(1+\log U)^{c+1}.
+ \ll_c U(1+\log U)^{c+1},
+ \qquad f_c(n)=c^{\omega(n)}\frac{n}{\varphi(n)}.
 \end{equation}
-Here the constant is independent of the affine coefficients.
-The estimate lies in the Nair--Tenenbaum and Henriot line of
-shifted means \cite{nt,henriot}; the specialized estimate used here
-is proved directly.
+The implied constant does not depend on $A,B',C,D$ or $U$.
+\end{theorem}
 
-The determinant identity \(A G(v)-C F(v)=1\) implies that the values
-are coprime. When \(d\mid F(v)\) and \(e\mid G(v)\), it also gives
-\((d,e)=(A,d)=(C,e)=1\). Any two hits agree modulo \(de\), so
-for \(de\le U\) there are at most \(2U/(de)\) hits. To use only this
-divisor range, take positive divisor increments of
-\(n^r f_c(n)\) and \(n^r\tau_3(n)\), with \(0\le r\le1/4\).
-For operands \(a,b\) choose a tagged prefix of their combined sorted
-prime factors with product at most \(U^{1/4}\). If the remaining primes
-are at least \(U^{1/4}\), their number is at most \(12\) and an
-untilted positive divisor sum suffices, up to a fixed constant.
-Otherwise include the crossing prime \(p\), making a prefix product
-in \((U^{1/4},U^{1/2}]\). For \(p\le e^{400}\) the fixed tilt \(r=1/4\)
-absorbs the residual subpower weights. For larger \(p\), set
-\(i=\lfloor\log U/\log p\rfloor\), \(r=100i/\log U\), and
-\(z=\exp(\log U/i)\). Then \(r\log z=100\), \(p\le z\), and
-\(r\le1/4\). The prefix gains at least \(e^{25i}\); at most \(6i\)
-residual prime factors each cost at most six, so the scaled majorant
-with coefficient \(e^{-i}\) covers the original product weight.
-In every case the divisor increments are summed only over
-\(de\le U\) with primes at most \(z\) for that majorant.
+\subsection{Positive divisor increments and the Euler bound}
 
-The corresponding harmonic mass is \(O_c((1+\log U)^{c+1})\)
-before multiplication by its summable scale. In its Euler product the
-first local coefficient is \((c-1)+2=c+1\); the tilt adds
-\(O(r\log p/p)\) and prime-power remainders are \(O(p^{-3/2})\)
-uniformly for \(r\le1/4,\ r\log z\le100\).
-The sums of the tilt and prime-power errors are bounded. The
-weak Mertens product supplies the displayed logarithmic exponent.
-Summing the scales and using the incidence count proves
-\eqref{eq:affine}.
+Write $f=f_c$ and $g=\tau_3$. Their values at $p^j$ for $j\ge1$
+are $f(p^j)=cp/(p-1)$ and $g(p^j)=\binom{j+2}{2}$; both functions are
+multiplicative and equal one at $1$. They are also submultiplicative
+without a coprimality restriction. For $f$ this follows because its
+constant value on positive powers is at least one. For $g$, addition
+maps the pairs of triples of nonnegative exponents of totals $i$ and
+$j$ onto the triples of total $i+j$: given such a triple, allocate
+$i$ units successively from its three entries, leaving $j$ units.
+Hence $g(p^{i+j})\le g(p^i)g(p^j)$.
 
-For a dyadic shell \(t<R\le2t\) in the regular region, fix \(s_R=s\)
-and \(q=1\) or a prime divisor of \(r_R\), and put \(h=sq\).
-Only \(R\equiv3\pmod4\) contributes once \(R>840\).
-There is one residue \(j_0\in\{1,3\}\) with \(hj_0\equiv3\pmod4\).
-Write
+For $w\in\{f,g\}$ and $0\le r\le1/4$ define a multiplicative function
+$\Delta_{w,r}$ by
 \[
- R=h(4v+j_0),\qquad (R+1)/4=hv+(hj_0+1)/4 .
+ \Delta_{w,r}(1)=1,\qquad
+ \Delta_{w,r}(p^j)=p^{jr}w(p^j)-p^{(j-1)r}w(p^{j-1})
+ \quad (j\ge1).
 \]
-The two forms have determinant one. If \(4h^2\le t\), the prefix
-\(0\le v<\lfloor 2t/h\rfloor+1\) satisfies the size hypothesis of
-\eqref{eq:affine}. Bounding \(1/(4v+j_0)\) by \(h/t\) on the shell,
-and extracting \(c/(q-1)\) when \(q\) is prime, gives a shell
-envelope sum \(O_c((1+\log t)^{c+1}/q)\). The bound holds on subsets,
-by nonnegativity. Summing \(O(L)\) shells gives
-\begin{equation}\label{eq:regular}
- \sum_{R\in I^{\mathrm{reg}}_q:s_R=s} b_R
- \ll_c L^{c+2}/q .
+The local values before taking the difference are nondecreasing. All
+increments are therefore nonnegative, and telescoping gives
+\begin{equation}\label{eq:rankin-increment}
+ w(n)n^r=\sum_{d\mid n}\Delta_{w,r}(d).
+\end{equation}
+For $1\le z\le U$ define
+\[
+ {\cal M}_{r,z}(u,v)=
+ \sum_{\substack{d\mid u,\ e\mid v,\ de\le U\\
+                  p\mid de\Rightarrow p\le z}}
+       \Delta_{f,r}(d)\Delta_{g,r}(e).
+\]
+If $d_0\mid u$, $e_0\mid v$, $d_0e_0\le U$, and every prime dividing
+$d_0e_0$ is at most $z$, the rectangle of divisor pairs of
+$(d_0,e_0)$ is included. Hence \eqref{eq:rankin-increment} gives
+\begin{equation}\label{eq:rectangle}
+ {\cal M}_{r,z}(u,v)\ge f(d_0)g(e_0)(d_0e_0)^r.
 \end{equation}
 
-\section{Parameter choice and transfer to primes}
+\begin{lemma}[Uniform harmonic mass]\label{lem:affine-mass}
+For $0\le r\le1/4$, $1\le z\le U$, and $r\log z\le100$,
+\[
+ \sum_{\substack{de\le U\\p\mid de\Rightarrow p\le z}}
+ \frac{\Delta_{f,r}(d)\Delta_{g,r}(e)}{de}
+ \ll_c (1+\log U)^{c+1}.
+\]
+\end{lemma}
+\begin{proof}
+By nonnegativity we may remove $de\le U$, giving an upper bound
+\[
+ \prod_{p\le z}\ \prod_{w\in\{f,g\}}
+       \sum_{j\ge0}\frac{\Delta_{w,r}(p^j)}{p^j}.
+\]
+For either function the $j\ge2$ terms sum to $O(p^{-3/2})$ uniformly
+in $r$: the summands are bounded by $6(j+2)^2(p^{r-1})^j$,
+$p^{r-1}\le2^{-3/4}$, and $(p^{r-1})^2\le p^{-3/2}$.
+The $j=1$ term is $(w(p)-1)/p+w(p)(p^r-1)/p$.
+Because $p\le z$, the inequality $e^v-1\le e^{100}v$
+for $0\le v\le100$ bounds the second part by $O(r\log p/p)$.
+For the first parts, $f(p)-1=c-1+O(1/p)$ and $g(p)-1=2$.
+Multiplication gives a local factor at most
+\[
+ 1+\frac{c+1}{p}+
+ O\!\left(\frac{r\log p}{p}+p^{-3/2}\right).
+\]
+The cross-products of the nonconstant terms are $O(p^{-2})$,
+since $p^r\le e^{100}$ on this range. Now
+$\sum_{p\le z}\log p/p\ll1+\log z$ by the Chebyshev bound and partial
+summation, and the $p^{-3/2}$ series converges. The errors contribute
+only a bounded multiplicative factor, because $r\log z\le100$.
+Using $1+x\le e^x$ and the Mertens product bound
+$\prod_{p\le z}(1-p^{-1})^{-1}\ll1+\log z$ proves the estimate.
+If $z<2$ the product is empty.
+\end{proof}
+
+\subsection{A common family of majorants for all summands}
+
+The main step is to find small divisors $d_0,e_0$ for which
+\eqref{eq:rectangle}, with a suitable tilt, absorbs the factors
+outside the divisor pair. The available tilts must form one common
+family: a separate Euler product for every value of $v$ would not
+give the required mean bound.
+
+First, for any fixed $\sigma>0$ there is $C_\sigma$ with
+$f(n),g(n)\le C_\sigma n^\sigma$. By submultiplicativity and
+$f(p)\le6$, $g(p)=3$, the local values at $p^j$ are at most $6^j$.
+For $p\ge6^{1/\sigma}$ we already have $6^j\le p^{j\sigma}$;
+for each of the finitely many smaller primes
+$w(p^j)p^{-j\sigma}$ is bounded, since the numerator is polynomial
+in $j$. Multiplying the finitely many suprema gives the assertion.
+
+For a pair $u,v$ with $uv\le U^3$ sort the prime factors of $uv$ in
+nondecreasing order, with multiplicity, tagging each by its operand.
+Put $Y=U^{1/4}$ and take the longest prefix whose product is at most
+$Y$. If the list ends there, or if the next prime is greater than
+$Y$, keep this prefix. Otherwise include the next prime $p$, the
+one that first takes the product above $Y$. Let $d_0,e_0$ be the
+tagged products in the chosen prefix and $u_1,v_1$ the products of
+the remaining factors with each tag. In particular,
+\[
+ u=d_0u_1,\qquad v=e_0v_1,\qquad
+ f(u)g(v)\le f(d_0)g(e_0)f(u_1)g(v_1).
+\]
+There are three cases.
+
+\paragraph{No remaining factor, or all remaining primes are greater than $Y$.}
+The product outside the prefix is at most $U^3=Y^{12}$, so it has
+at most twelve prime factors counted with multiplicity.
+Submultiplicativity gives $f(u_1)g(v_1)\le6^{12}$.
+Here $d_0e_0\le Y\le U$ and all prefix primes are at most $U$.
+Thus \eqref{eq:rectangle} with $(r,z)=(0,U)$ majorizes the original
+weight after multiplication by $6^{12}$.
+
+\paragraph{The crossing prime satisfies $p\le e^{400}$.}
+We are in the case $p\le Y$, and
+$Y<d_0e_0\le Yp\le U^{1/2}$. All prefix primes are at most
+$z=\min(U,e^{400})$, by the ordering of the list.
+Take $r=1/4$, so $r\log z\le100$.
+The subpower bound with $\sigma=1/100$ gives
+\[
+ f(u_1)g(v_1)\le C_{1/100}^2 U^{3/100}
+ \le C_{1/100}^2(d_0e_0)^{1/4},
+\]
+since $3/100<1/16$ and $d_0e_0>U^{1/4}$. The last power is
+precisely the one supplied by \eqref{eq:rectangle} with this tilt.
+
+\paragraph{The crossing prime satisfies $e^{400}<p\le Y$.}
+Set
+\[
+ i=\left\lfloor\frac{\log U}{\log p}\right\rfloor,\qquad
+ r_i=\frac{100i}{\log U},\qquad z_i=\exp\!\left(\frac{\log U}{i}\right).
+\]
+Then $i\ge4$, $p\le z_i\le U$, $r_i\log z_i=100$, and
+$r_i\le100/\log p<1/4$. As before $Y<d_0e_0\le U^{1/2}$,
+and the prefix primes are at most $z_i$. The remaining primes
+are at least $p$. Their number is thus at most
+$3\log U/\log p<3(i+1)\le6i$. Consequently
+\[
+ f(u_1)g(v_1)\le6^{6i}\le e^{18i}
+   \le e^{-i}(d_0e_0)^{r_i}.
+\]
+Here $(d_0e_0)^{r_i}>U^{r_i/4}=e^{25i}$.
+Thus $e^{-i}{\cal M}_{r_i,z_i}(u,v)$ majorizes the weight.
+
+In each case, the pair belongs to at least one of the specified
+majorants multiplied by its scale. By nonnegativity, their
+\emph{sum} is a pointwise majorant for every pair. The family
+consists of the two fixed choices and the choices indexed by
+$i\ge4$ with $r_i\le1/4$, which form a finite list for fixed $U$.
+The sum of the scales is at most
+$6^{12}+C_{1/100}^2+\sum_{i\ge4}e^{-i}$, independent of $U$.
+This is why the cover does not add another factor $\log U$.
+
+\subsection{Incidence and proof of the affine mean}
+
+The determinant identity $A G(v)-C F(v)=1$ implies
+$\gcd(F(v),G(v))=1$. For fixed $d,e$, a hit
+$d\mid F(v)$, $e\mid G(v)$ requires $(d,e)=1$. It also forces
+$(A,d)=(C,e)=1$: a prime dividing $A$ and $d$ would divide
+both terms of the determinant identity, and the same argument
+applies to $C,e$. Thus the two divisibility conditions each
+prescribe one residue of $v$ modulo their divisor. They combine
+by CRT to one residue modulo $de$. This argument includes the
+trivial condition modulo $1$.
+
+For $de\le U$, the number of hits in $[0,U)$ is at most
+$U/(de)+1\le2U/(de)$. Interchanging finite sums gives
+\[
+ \sum_{0\le v<U}{\cal M}_{r,z}(F(v),G(v))
+ \le 2U\sum_{\substack{de\le U\\p\mid de\Rightarrow p\le z}}
+       \frac{\Delta_{f,r}(d)\Delta_{g,r}(e)}{de}.
+\]
+Apply Lemma~\ref{lem:affine-mass} to each majorant in the common
+family. Its hypotheses hold in all three cases. Summing over
+the bounded scales proves Theorem~\ref{thm:affine}.
+
+\subsection{Application to a regular shell}\label{sec:affine-shell}
+
+Consider a shell $V<R\le2V$ with $R>840$. Fix the small part $s_R=s$,
+and let $q$ be a specified prime factor of $r_R$, or set $q=1$
+for the total-load estimate. Write $h=sq$. Even $h$ cannot
+contribute, since the original witness family is empty unless
+$R\equiv3\pmod4$. If $h$ is odd, there is exactly one
+$j\in\{1,3\}$ with $hj\equiv3\pmod4$. The contributing moduli
+are therefore of the form
+\[
+ R=h(4v+j),\qquad (R+1)/4=hv+b,\qquad b=(hj+1)/4.
+\]
+The two affine forms $4v+j$ and $hv+b$ have determinant
+$4b-hj=1$.
+
+Assume $4h^2\le V$ and take $U=\lfloor 2V/h\rfloor+1$.
+Every contributing $v$ is in $[0,U)$. Since $1\le j\le3$
+and $1\le b\le h$, the values on this entire interval satisfy
+$4v+j\le4U$ and $hv+b\le hU$. Also $U\ge4h$, so their product
+is at most $4hU^2\le U^3$. Theorem~\ref{thm:affine} therefore
+applies to the whole interval. Its nonnegative sum bounds the
+sum over any subset of the shell.
+
+Put $n=4v+j$, so $r_R=qn$. By submultiplicativity,
+\[
+ a(qn)=\frac{f_c(qn)}{qn}
+ \le\frac{f_c(q)}q\frac{f_c(n)}n
+ \ll_c\frac1q\frac{f_c(n)}n .
+\]
+For prime $q$ the extracted factor $f_c(q)/q$ is $c/(q-1)$,
+including when $q\mid n$. For $q=1$ it is $1$.
+Since $|W_R|\le\tau_3(hv+b)$ and $1/n<h/V$ in the shell,
+Theorem~\ref{thm:affine} bounds the envelope sum by
+\[
+ \sum_{\substack{R\text{ in the shell}\\s_R=s,\ q\mid r_R}} b_R
+ \ll_c\frac{hU}{qV}(1+\log U)^{c+1}
+ \ll_c\frac{(1+\log V)^{c+1}}q .
+\]
+Only $R>840$ are included here. The last step uses
+$hU\le2V+h\le3V$ and $U\le2V+1$.
+For a subset $I_q^{\mathrm{reg}}\subseteq I_q$ with $R>840$ and
+$8(s_Rq)^2\le R$, each shell containing a contributing modulus
+satisfies $4(sq)^2\le V$, because $R\le2V$.
+Sum over the $O(L)$ shells up to $B$ to obtain
+\begin{equation}\label{eq:regular}
+ \sum_{R\in I_q^{\mathrm{reg}}:s_R=s} b_R
+ \ll_c L^{c+2}/q
+ \qquad\text{uniformly in }s.
+\end{equation}
+
+\section{Choosing the parameters and summing the moments}\label{sec:params}
 
 Fix \(0<\eps\le1\) and set \(c=1+\eps/4\), \(a=3+\eps/2\), and
 \(y=\lceil L^a\rceil\). Take an integer \(k>48/\eps+4\).
@@ -354,11 +583,26 @@ summed separately. The individual estimates are:
  \text{regular} & L^{j(c+2)+\eps/4}/q^j .
 \end{array}
 \]
-For the short part choose \(\rho\) so the fixed powers of
-\(1+\log T=O(L^\rho)\) are absorbed. For the exceptional part,
-\(S^{-u}=\exp(-L^{\rho/2}/10)\) beats any fixed power of \(L^{-1}\).
-The regular remainder above \(j(c+2)\), including \(F_j(y)\),
-is absorbed by \(L^{\eps/4}\).
+The four estimates above follow as follows. For large $q$,
+use $V\ll L^C/q$ in \eqref{eq:crude} and take $\ell=1$ in
+\eqref{eq:coarse} to bound $J_j$. The Euler factor
+$F_{j-1}(y)$ costs a fixed power of $1+\log y$, so a fixed
+$D_0$ suffices. For the short set, the bounds on $V$ and
+$J_j$ instead involve powers of $1+\log T=O(L^\rho)$. Take
+$\rho$ small enough that these powers cost at most $L^{1/2}$
+for every $j\le k$; the factor from $F_{j-1}(y)$ is a fixed
+power of $1+\log L$ and is $O(L^{1/2})$.
+
+On the exceptional set retain the crude bound for $V$. For
+$J_j$ use Cauchy--Schwarz with the bound for $\ell=2$ in
+\eqref{eq:coarse} and the harmonic mass bound of the exceptional
+set. This adds the factor $S^{-u/2}=\exp(-L^{\rho/2}/20)$
+to a fixed power of $L$, giving $L^{-D_0}$ for all sufficiently
+large $B$. On the regular set, use the envelope version of
+the moment bound with a constant times $L^{c+2}/q$ from
+\eqref{eq:regular}. Raising it to the $j$th power preserves
+$q^{-j}$, and the remaining factor $F_j(y)$ is
+$O(L^{\eps/4})$.
 
 Summing the \(k\)-th moments uses only
 \(\sum_{q\ge z}q^{-m}\ll z^{-(m-2)}\) for \(m\ge2\), by comparison
@@ -370,8 +614,12 @@ The resulting upper bounds, apart from fixed constants, are
  \frac{L^{-D_0}}{y^{k-3}},\qquad
  \frac{L^{k(c+2)+\eps/4}}{y^{k-2}} .
 \]
-Each is \(O(L^{-2})\); for the last one, the exponent is at most
-\(-k\eps/4+2a+\eps/4\). The dummy \(q=1\), with \(j=1\), gives
+In the first term the exponent is
+$D_0-(k-3)(D_0+2)\le-2$ since $k\ge4$. In the second and
+third terms it is at most $1-a<-2$ and $-D_0-a<-2$, respectively.
+The last exponent is $-k\eps/4+2a+\eps/4<-2$ by the choice of $k$.
+Thus the total is $O(L^{-2})$, and multiplying by the constant
+$\lambda^{-k}$ still gives a bound tending to zero. The dummy \(q=1\), with \(j=1\), gives
 \({\cal D}_1(I_1)=O(L^{3+\eps})\), because the regular exponent is
 \(c+2+\eps/4=3+\eps/2\). Thus \eqref{eq:momentbudget} follows from
 \eqref{eq:moment} with \(H=\max(1,4{\cal D}_1(I_1))\) for large \(B\).
@@ -383,28 +631,113 @@ prime power is at most \(B\), so
  \log M\le y\log B=O(L^{4+\eps}).
 \end{equation}
 
-To finish we use the exact weighted CRT transfer of \cite{weighted}.
-On the surviving fiber let \(F\) be the avoidance indicator.
-A forbidden class is tested by a conjunction of prefix conditions
-on the free prime-power coordinates. Grouping least-significant
-digits into dyadic blocks gives total logarithmic cost \(O(L)\) per
-conjunction; the number of conjunctions is at most \(B^2\). The
-weighted Fourier minorant for this DNF's complement gives \(P\le F\)
-with uniform mean at least \(e^{-4H}-e^{-10H}\), character conductors
-at most \(e^{d_*}\), and total absolute coefficient sum at most
-\(2e^{2d_*}\), where \(d_*=O(L(L+H))\). The pointwise inequality
-permits a comparison against a nonnegative weight on the primes.
+\section{Transfer to primes}
+
+We use the finite-alphabet pointwise approximation lemma of
+\cite[Weighted pointwise minorant]{weighted}. Its precise input is a
+DNF \(g\) with \(m\) terms on independent uniform finite coordinates.
+Give each coordinate a nonnegative cost; suppose that each cost
+and the sum of costs in each term are at most \(W>0\).
+For \(0<\xi\le1\) the lemma gives a real function \(P\le1-g\) with
+\[
+ \E((1-g)-P)\le\xi,\qquad
+ D=O\!\left(W(1+\log(m+2)+\log(1/\xi))\right).
+\]
+Here \(P\) is a sum of functions each depending only on a set of
+coordinates of total cost at most \(D\). The estimate is pointwise,
+not just an \(L^2\) approximation. We now verify these inputs
+and pass explicitly from coordinate cost to character conductor.
+
+On a free \(q\)-power unit group, read the digits from least to
+most significant. The first digit is uniform on \(\{1,\dots,q-1\}\);
+each remaining digit is independently uniform on \(\{0,\dots,q-1\}\).
+Group successive digits into blocks with right endpoints
+\(1,2,4,8,\dots\), truncating the last endpoint at the available
+exponent. A block ending at digit \(h\) costs \(h\log q\) and
+depends only on reduction modulo \(q^h\).
+A class modulo \(q^e\) prescribes a prefix of \(e\) digits. Test the
+blocks meeting that prefix, testing only the relevant part of the
+last block. Their endpoints sum to at most \(4e\): the next
+untruncated endpoint is at most \(2e\), and the preceding geometric
+sum together with it is less than twice that endpoint.
+Consequently a forbidden class modulo \(R\), if compatible with
+the fixed class, gives one term of cost at most \(4\log R\).
+There are at most \(\sum_{R\le B}R\le B^2\) possibilities.
+The union of these terms is exactly the bad set, so \(1-g=F\).
+
+Apply the lemma with \(W=4L\) and \(\xi=e^{-10H}\).
+We obtain \(D=O(L(L+H))\) and
+\(\E P\ge \E F-e^{-10H}\ge e^{-4H}-e^{-10H}\).
+A summand in \(P\) depending on a set of blocks depends only on
+reduction modulo the product of the prime powers determined by
+the largest used endpoint at each prime. Its logarithm is at
+most the sum of the block costs, hence at most \(D\).
+Such a summand has Fourier coefficients only on characters
+factoring through that modulus: averaging along its reduction
+fibers annihilates the characters nontrivial on the kernel.
+Therefore the whole function \(P\) is supported on characters
+of conductor at most \(e^D\).
+
+There are at most \(\sum_{d\le e^D}\varphi(d)\le e^{2D}\)
+such characters, by counting the primitive characters of each
+conductor. Also \(0\le F\le1\), \(P\le F\), and
+\(\E(F-P)\le e^{-10H}\), so
+\(\E|P|\le\E F+\E(F-P)\le2\).
+Each Fourier coefficient is at most this last quantity in
+absolute value. Thus the sum of absolute coefficients is at most
+\(2e^{2D}\). The pointwise inequality permits a comparison against
+nonnegative prime weights.
 
 Dirichlet GRH gives the smoothed progression estimate at each actual
 modulus \(M\cond(\chi)\), through the explicit-formula development in
 \cite{bs,formal}. The normalized total error is bounded by
 \[
- O\!\left(e^{2d_*}Me^{d_*}X^{-1/2}
-          \log^2(2XMe^{d_*})\right).
+ O\!\left(e^{2D}Me^{D}X^{-1/2}
+          \log^2(2XMe^{D})\right).
 \]
+Here is the normalization and the error calculation in detail.
+Use the earlier paper's nonnegative tent-smoothed prime weights
+$w_X(p)$ supported on $(X/2,X]$, with $w_X(p)\le\log X$.
+Write $Y_0=4\lfloor X/4\rfloor$. The progression estimate
+used in the weighted transfer is, for every reduced class $b\bmod D$,
+\[
+ \sum_{p\equiv b\ (D)}w_X(p)
+ =\frac{Y_0}{16\varphi(D)}
+   +O\!\left(\sqrt X\log^2(2XD)\right).
+\]
+The tent of height $Y_0/4$ and base $Y_0/2$ has area $Y_0^2/16$;
+division by $Y_0$ in the prime weight gives the displayed main term.
+The rounding only removes a bounded number of integers near the
+support edges, and those terms are covered by the error.
+This is the GRH input from the companion transfer and its
+explicit-formula development \cite{weighted,bs,formal}.
+
+Let $N=\mathcal M/M$, so $(M,N)=1$. A character of the free unit
+group with conductor $d$ depends only on the class modulo $d\mid N$.
+Primes under consideration exceed $B$ for large $X$, hence are units
+modulo all these moduli. For each unit class $b\bmod d$, combining
+$p\equiv b\bmod d$ with $p\equiv z\bmod M$ gives a single reduced class
+modulo $Md$. Sum the progression estimate over $b$ against the
+character values, whose absolute values are at most one, and multiply
+by $16\varphi(M)/Y_0$. For the main term,
+$\varphi(Md)=\varphi(M)\varphi(d)$, so the result is exactly the
+uniform mean of that character on the unit group modulo $d$.
+This is also its mean on the free group modulo $N$, because
+reduction of units has fibers of equal size.
+The normalized error is
+\[
+ \ll \varphi(M)\varphi(d) X^{-1/2}\log^2(2XMd)
+ \le Md\,X^{-1/2}\log^2(2XMd).
+\]
+Summing this inequality against the absolute Fourier coefficients
+of $P$ gives the displayed error above, since
+$d\le e^{D}$ and their sum is at most $2e^{2D}$.
+In particular, the argument never needs equidistribution modulo
+the full free modulus $N$.
+
 For \(B=B_\alpha(X)\), choose \(0<\eps\le1\) with
 \((4+\eps)\alpha<1\). By \eqref{eq:cost},
-\(d_*+\log M=O((\log X)^{(4+\eps)\alpha})=o(\log X)\);
+\(D+\log M=O((\log X)^{(4+\eps)\alpha})=o(\log X)\);
 the error is \(X^{-1/2+o(1)}=o(e^{-4H})\).
 Undo the normalization by the main term of size
 \(\asymp X/\varphi(M)\), and divide by the maximum prime weight,
@@ -413,7 +746,13 @@ avoiding primes. They are \(1\bmod840\) by the choice of \(z\).
 Using \(\varphi(M)\le M\) and \eqref{eq:cost} proves
 Theorem~\ref{thm:main}.
 
-\section{Formal verification}
+\section{Formal verification and cited inputs}
+
+The proof above spells out the affine estimate and the arithmetic
+step it supplies. The standard prime estimates, the local lemma,
+and the earlier weighted Fourier minorant are cited inputs.
+The Lean development independently checks the formal implication
+from Dirichlet GRH.
 
 The \href{\repository/tree/main/lean/quarter-range}{Lean source and replay
 instructions} accompany this paper. The final declaration is
