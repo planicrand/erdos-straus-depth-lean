@@ -27,27 +27,32 @@ def A (U : Finset Ω) (bad : ι → Ω → Prop) (S : Finset ι) : ℝ :=
 
 def u (U : Finset Ω) (bad : ι → Ω → Prop) (i : ι) : ℝ := mass U (hit U bad i ∅)
 
+omit [DecidableEq ι] [DecidableEq Ω] in
 @[simp] theorem mem_avoid {U : Finset Ω} {bad : ι → Ω → Prop} {S : Finset ι} {x : Ω} :
     x ∈ avoid U bad S ↔ x ∈ U ∧ ∀ i ∈ S, ¬ bad i x := by
   classical
   simp [avoid]
 
+omit [DecidableEq ι] [DecidableEq Ω] in
 @[simp] theorem mem_hit {U : Finset Ω} {bad : ι → Ω → Prop} {i : ι} {S : Finset ι} {x : Ω} :
     x ∈ hit U bad i S ↔ x ∈ avoid U bad S ∧ bad i x := by
   classical
   simp only [hit, Finset.mem_filter]
 
+omit [DecidableEq ι] [DecidableEq Ω] in
 theorem avoid_anti (U : Finset Ω) (bad : ι → Ω → Prop) {S T : Finset ι} (h : S ⊆ T) :
     avoid U bad T ⊆ avoid U bad S := by
   intro x hx
   obtain ⟨hxU,hxT⟩ := mem_avoid.mp hx
   exact mem_avoid.mpr ⟨hxU,fun i hi => hxT i (h hi)⟩
 
+omit [DecidableEq Ω] in
 theorem mass_mono (U : Finset Ω) {V W : Finset Ω} (h : V ⊆ W) :
     mass U V ≤ mass U W := by
   unfold mass
   exact div_le_div_of_nonneg_right (by exact_mod_cast Finset.card_le_card h) (by positivity)
 
+omit [DecidableEq Ω] in
 theorem mass_nonneg (U V : Finset Ω) : 0 ≤ mass U V := by
   unfold mass
   positivity
@@ -190,7 +195,7 @@ theorem additive_local_lemma {ι : Type*} [DecidableEq ι]
   have hprod : ∀ S : Finset ι, S ⊆ I → (∏ i ∈ S, (1-2*p i)) ≤ a S := by
     intro S
     induction S using Finset.induction_on with
-    | empty => intro _; simpa [ha0]
+    | empty => intro _; simp [ha0]
     | @insert i S hiS ih =>
       intro hsub
       have hi := hsub (Finset.mem_insert_self i S)

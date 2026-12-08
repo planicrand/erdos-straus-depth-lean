@@ -17,10 +17,12 @@ def fiberProb (g : T → R) (r : R) (b : T) : ℝ :=
 def fiberAvg (g : T → R) (v : T → ℝ) (r : R) : ℝ :=
   ∑ b, fiberProb g r b * v b
 
+omit [Fintype R] in
 theorem fiberAvg_eq (g : T → R) (v : T → ℝ) (r : R) :
     fiberAvg g v r = ((fiber g r).card:ℝ)⁻¹ * ∑ b ∈ fiber g r, v b := by
   simp only [fiberAvg, fiberProb, fiber, Finset.mul_sum, Finset.sum_filter, ite_mul, mul_ite, zero_mul, mul_zero]
 
+omit [Fintype R] in
 theorem fiberAvg_const_one (g : T → R) (hg : Function.Surjective g) (r : R) :
     fiberAvg g (fun _ => 1) r = 1 := by
   have hn : (fiber g r).Nonempty := by obtain ⟨b,rfl⟩ := hg r; exact ⟨b,by simp [fiber]⟩
@@ -29,6 +31,7 @@ theorem fiberAvg_const_one (g : T → R) (hg : Function.Surjective g) (r : R) :
   rw [fiberAvg_eq]
   simp [hc]
 
+omit [Fintype R] in
 theorem abs_fiberAvg_le_one (g : T → R) (v : T → ℝ) (hv : ∀ b, |v b| ≤ 1) (r : R) :
     |fiberAvg g v r| ≤ 1 := by
   classical
@@ -49,7 +52,6 @@ theorem model_block_sum (g : T → R) (v : T → ℝ) :
   rw [Finset.mul_sum]
   simp_rw [mul_assoc]
   rw [← Finset.mul_sum]
-  congr 1
   simp_rw [fiberAvg_eq, Finset.mul_sum, fiber]
   rw [← Finset.sum_fiberwise Finset.univ g]
   apply Finset.sum_congr rfl
@@ -72,14 +74,17 @@ def blockSign (S : Finset (ι × τ)) (i : ι) (x : τ → Bool) : ℝ :=
 
 def blocks (S : Finset (ι × τ)) : Finset ι := S.image Prod.fst
 
+omit [Fintype ι] [Fintype τ] [DecidableEq τ] in
 theorem blocks_card_le (S : Finset (ι × τ)) : (blocks S).card ≤ S.card :=
   Finset.card_image_le
 
+omit [Fintype ι] in
 theorem blockSign_unused (S : Finset (ι × τ)) {i : ι} (hi : i ∉ blocks S) (x : τ → Bool) :
     blockSign S i x = 1 := by
   have h (j : τ) : (i,j) ∉ S := fun hj => hi (Finset.mem_image_of_mem _ hj)
   simp [blockSign,h]
 
+omit [Fintype ι] in
 theorem abs_blockSign (S : Finset (ι × τ)) (i : ι) (x : τ → Bool) :
     |blockSign S i x| = 1 := by
   unfold blockSign
@@ -113,6 +118,7 @@ theorem expect_tensor (S : Finset (ι × τ)) (w : ι → (τ → Bool) → ℝ)
   exact ((Equiv.curry ι τ Bool).sum_comp
     (fun x => ∏ i, w i (x i) * blockSign S i (x i)))
 
+omit [Fintype τ] [DecidableEq τ] in
 /-- Removing unused coordinates of a tensor product of normalized factors. -/
 theorem product_only_blocks (S : Finset (ι × τ)) (f : ι → ℝ)
     (h : ∀ i, i ∉ blocks S → f i = 1) :

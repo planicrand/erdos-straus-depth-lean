@@ -88,7 +88,7 @@ theorem lower_of_prefix {n m s d : ℕ} (ν : Distribution (Cube n))
   have heq : (fun x => (1-dnf A x)-(1-U x)) = (fun x => U x-dnf A x) := by
     funext x; ring
   rw [heq]
-  convert hgap using 1 <;> ring
+  convert hgap using 1; ring
 
 /-- Replace every wide term by a width-s cylinder containing it.  This is
     a pointwise majorant of the discarded terms, rather than a comparison of
@@ -108,7 +108,7 @@ theorem wide_tail_exists {n m : ℕ} (ν : Distribution (Cube n))
     · obtain ⟨S,hS,hcard⟩ := Finset.exists_subset_card_eq h.le
       let C : Term n := ⟨S,(A i).bits⟩
       refine ⟨fun x => ind (C.holds x),?_,fun x => ind_nonneg _,?_,?_⟩
-      · exact C.ind_degree.weaken (by simpa [C,hcard])
+      · exact C.ind_degree.weaken (by simp [C,hcard])
       · intro x _ hx
         have hh : C.holds x := fun j hj => hx j (hS hj)
         simp [ind,hh]

@@ -11,7 +11,7 @@ def unitAt (d p : ℕ) : (ZMod d)ˣ := by
 
 theorem unitAt_val (d p : ℕ) (hp : p.Coprime d) :
     (unitAt d p : ZMod d) = (p : ZMod d) := by
-  simp only [unitAt, dif_pos hp, IsUnit.unit_spec]
+  simp only [unitAt, dite_eq_left hp, IsUnit.unit_spec]
 
 theorem small_coprime {X B d p : ℕ} (hB : B < X/2) (hd : d ≤ B)
     (hp : X/2 < p) (hpr : p.Prime) (hd0 : 0 < d) : p.Coprime d := by
@@ -66,7 +66,7 @@ theorem partition (X B M a : ℕ) (d : J → ℕ) [NeZero M] [NeZero (modulus M 
       rw [Finset.sum_eq_single (rOf p)]
       · simp [hclass p hp, rOf]
       · intro r _ hr
-        exact if_neg (fun hh => hr (hinj (hh.symm.trans (hclass p hp))))
+        exact ite_eq_right (fun hh => hr (hinj (hh.symm.trans (hclass p hp))))
       · simp
     _ = ∑ r : UnitsTuple d, ∑ p ∈ primeClass X M a,
         if p%Q = ρ r then w p*f r else 0 := Finset.sum_comm

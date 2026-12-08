@@ -4,11 +4,9 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Data.Nat.Totient
 
 /-!
-# Concrete fixed CRT existence, isolated audit target
+# Witness moduli and weighted density
 
-Extracted from ESCDepthStretched_v5.lean before the Fourier/BR section.
-This file and its CRT/LLL dependencies contain no explicit proof holes.
-The integrated v7 verification includes these lemmas.
+Divisor bounds control the weighted density before CRT conditioning.
 -/
 
 namespace ESCDepthStretched
@@ -79,7 +77,7 @@ def weightedDensity (B : ℕ) : ℝ :=
 private theorem witness_denominator_unit (R a t : ℕ) (hR : R % 4 = 3)
     (ht : 0 < t) (hat : a*t ∣ (R+1)/4) : IsUnit (t : ZMod R) := by
   have hR0 : R ≠ 0 := by omega
-  letI : NeZero R := ⟨hR0⟩
+  let : NeZero R := ⟨hR0⟩
   obtain ⟨h,hh⟩ := hat
   have heq : R+1=4*(a*t*h) := by omega
   have hdt : 4*t ∣ R+1 := ⟨a*h,by rw [heq]; ring⟩
@@ -109,7 +107,7 @@ theorem witnessClasses_card_le_divisor_sq (R : ℕ) :
   let f (p : ℕ) : ℕ × ℕ := if hp : p ∈ S then Classical.choose (hchoose p hp) else (0,0)
   have hspec (p : ℕ) (hp : p ∈ S) :
       0 < (f p).1 ∧ 0 < (f p).2 ∧ (f p).1*(f p).2 ∣ n ∧ R ∣ p*(f p).2+(f p).1 := by
-    simpa only [f,dif_pos hp] using Classical.choose_spec (hchoose p hp)
+    simpa only [f,dite_eq_left hp] using Classical.choose_spec (hchoose p hp)
   have hmap : ∀ p ∈ S, f p ∈ n.divisors.product n.divisors := by
     intro p hp
     have hr := (Finset.mem_filter.mp hp).2.1
@@ -126,7 +124,7 @@ theorem witnessClasses_card_le_divisor_sq (R : ℕ) :
     have hr' := Finset.mem_filter.mp hrS
     have hR := hp'.2.1
     have hR0 : R ≠ 0 := by omega
-    letI : NeZero R := ⟨hR0⟩
+    let : NeZero R := ⟨hR0⟩
     obtain ⟨_,ht,hat,hpd⟩ := hspec p hpS
     have hrd := (hspec r hrS).2.2.2
     rw [← hf] at hrd
@@ -173,7 +171,7 @@ private theorem density_card_divisors_mul_le (a b : ℕ) (ha : a ≠ 0) (hb : b 
   calc
     (a*b).divisors.card = ∏ p ∈ S, ((a*b).factorization p+1) := Nat.card_divisors (mul_ne_zero ha hb)
     _ ≤ ∏ p ∈ S, ((a.factorization p+1)*(b.factorization p+1)) := by
-      apply Finset.prod_le_prod'
+      apply Finset.prod_le_prod
       intro p hp
       rw [Nat.factorization_mul ha hb,Finsupp.add_apply]
       nlinarith [Nat.zero_le (a.factorization p * b.factorization p)]
@@ -184,17 +182,17 @@ private theorem density_two_pow_le_divisors (n : ℕ) (hn : n ≠ 0) :
     2^n.primeFactors.card ≤ n.divisors.card := by
   classical
   rw [Nat.card_divisors hn, ← Finset.prod_const]
-  apply Finset.prod_le_prod'
+  apply Finset.prod_le_prod
   intro p hp
   have hne : n.factorization p ≠ 0 := by
     simpa only [← Nat.support_factorization,Finsupp.mem_support_iff] using hp
   omega
 
-private theorem density_totient_bound (n : ℕ) (hn : n ≠ 0) :
+private theorem density_totient_bound (n : ℕ) (_hn : n ≠ 0) :
     n ≤ 2^n.primeFactors.card * n.totient := by
   classical
   have hp : (∏ p ∈ n.primeFactors, p) ≤ ∏ p ∈ n.primeFactors, 2*(p-1) := by
-    apply Finset.prod_le_prod'
+    apply Finset.prod_le_prod
     intro p hp
     have h := (Nat.mem_primeFactors.mp hp).1.two_le
     omega

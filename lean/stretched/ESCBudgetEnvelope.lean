@@ -54,7 +54,7 @@ theorem exp_support_bound (N k : ℕ) (W : ℝ)
 private theorem pow_scale (L α : ℝ) (hL : 0 < L) (m n : ℝ) :
     L^(m*α)*L^(n*α)=L^((m+n)*α) := by rw [← Real.rpow_add hL]; congr 1; ring
 
-/-- Concrete bounds feed from the v3 fields: density 40, CRT 42, degree 82,
+/-- Growth bounds: density exponent 40, CRT exponent 42, degree exponent 82,
 and logged AP/coefficients 83. Q abbreviates H + 1 + log B. -/
 theorem envelope (D K α : ℝ) (hD : 1 ≤ D) (hK : 0 < K) (hα : 0 < α) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (L B M H m : ℝ) (N k : ℕ),

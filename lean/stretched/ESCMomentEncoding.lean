@@ -19,11 +19,13 @@ local instance (i : ι) : NeZero (E.d i) := ⟨(E.hpos i).ne'⟩
 def encoded (i : ι) (b : τ → Bool) : (ZMod (E.d i))ˣ :=
   ((ZMod.isUnit_iff_coprime _ _).mpr (E.hunit i b).2).unit
 
+omit [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] in
 theorem encoded_val (i : ι) (b : τ → Bool) :
     (encoded E i b : ZMod (E.d i)).val = E.g i b := by
   unfold encoded
   rw [IsUnit.unit_spec, ZMod.val_natCast_of_lt (E.hunit i b).1]
 
+omit [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] in
 theorem encoded_surj (i : ι) : Function.Surjective (encoded E i) := by
   intro r
   have hr : ((r : ZMod (E.d i)).val).Coprime (E.d i) := by
@@ -36,6 +38,7 @@ theorem encoded_surj (i : ι) : Function.Surjective (encoded E i) := by
     (encoded_val E i b).trans hb
   simpa only [ZMod.natCast_zmod_val] using congrArg (fun n : ℕ => (n:ZMod (E.d i))) he
 
+omit [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] in
 theorem encoded_eq_iff (i : ι) (b : τ → Bool) (r : (ZMod (E.d i))ˣ) :
     encoded E i b = r ↔ E.g i b = (r:ZMod (E.d i)).val := by
   constructor
@@ -47,6 +50,7 @@ theorem encoded_eq_iff (i : ι) (b : τ → Bool) (r : (ZMod (E.d i))ˣ) :
     simpa only [ZMod.natCast_zmod_val] using
       (congrArg (fun n : ℕ => (n:ZMod (E.d i))) hh)
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem encoded_fiber (i : ι) (r : (ZMod (E.d i))ˣ) :
     fiber (encoded E i) r =
       (Finset.univ : Finset (τ → Bool)).filter (fun b => E.g i b = (r:ZMod (E.d i)).val) := by
@@ -160,9 +164,9 @@ theorem prime_moment_of_AP (X B M a k : ℕ) (S : Finset (ι × τ))
     dsimp [J]
     rw [Fintype.card_coe]
     exact (blocks_card_le S).trans hS
-  letI : NeZero M := ⟨hM.ne'⟩
-  letI : NeZero (modulus M d) := ⟨(modulus_pos M d hM (fun i => E.hpos i)).ne'⟩
-  letI (i : J) : NeZero (d i) := ⟨(E.hpos i).ne'⟩
+  let : NeZero M := ⟨hM.ne'⟩
+  let : NeZero (modulus M d) := ⟨(modulus_pos M d hM (fun i => E.hpos i)).ne'⟩
+  let (i : J) : NeZero (d i) := ⟨(E.hpos i).ne'⟩
   have hpart := ap_moment X B M a k d ha hac hX hB hB1 hin
     (fun i => hd i) (fun i => hc i)
     (fun i j hij => hpairs (fun he => hij (Subtype.ext he))) tent f hf h0 h1 hsupp

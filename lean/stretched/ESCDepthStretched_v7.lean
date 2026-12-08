@@ -8,11 +8,10 @@ import ESCBudgetAssemble
 import Mathlib.Data.Nat.GCD.BigOperators
 
 /-!
-# Stretched-exponential Type II depth: formalization, revision 7 (moment and DNF-LMN integration)
+# Stretched-exponential Type II search depth
 
 Target: Dirichlet GRH implies the counting bound for every 0 < α < 1/83.
-The import is the previously checked endpoint file (rename the repaired source
-or use ESCDepthEndpoint.lean from the public repository).
+The bundled endpoint provides the smoothed progression estimate used below.
 
 This file combines the finite CRT and encoding proofs with the LMN and
 prime-distribution bounds. The final commands audit the combined theorems,
@@ -224,12 +223,12 @@ private theorem cnf_to_terms {ι : Type*} {N : ℕ} (e : ι ≃ Fin N) (F : CNF 
       rintro ⟨cl,hcl,hfail⟩
       obtain ⟨l,hl,heq⟩ := h cl hcl
       exact hfail l hl heq
-    rw [if_pos h, if_neg hh, sub_zero]
+    rw [ite_eq_left h, ite_eq_right hh, sub_zero]
   · have hh : ∃ cl ∈ F, ∀ l ∈ cl,b l.1 ≠ l.2 := by
       have h' := h
       push Not at h'
       exact h'
-    rw [if_neg h, if_pos hh, sub_self]
+    rw [ite_eq_right h, ite_eq_left hh, sub_self]
 
 private def reindexBits {ι : Type*} {N : ℕ} (e : ι ≃ Fin N) :
     Bits ι ≃ _root_.BazziRazborov.Cube N where
@@ -249,13 +248,13 @@ private theorem uniform_reindex {ι : Type*} [Fintype ι] [DecidableEq ι] {N : 
   congr 1
   unfold uniform ESCDepthBRBridge.cubeMass
   rw [Fintype.card_congr (reindexBits e)]
-  simp [_root_.BazziRazborov.Cube,Fintype.card_pi_const]
+  simp [_root_.BazziRazborov.Cube]
 
 private theorem map_finset_back {ι : Type*} {N : ℕ} (e : ι ≃ Fin N)
     (S : Finset (Fin N)) : (S.map e.symm.toEmbedding).map e.toEmbedding = S := by
   classical
   ext j
-  simp [Finset.mem_map]
+  simp
 
 /-- Convert the library's polynomial degree predicate into the ESC Walsh
 representation. The uniform L1 estimate supplies the coefficient cap. -/
@@ -317,7 +316,7 @@ theorem bazzi_razborov_of_prefix (hLMN : ESCDepthBRBridge.QuantitativePrefixAppr
   refine ⟨K,hK,?_⟩
   intro n t F ε hε hε1
   let ι := Fin n × Fin t
-  letI : DecidableEq ι := instDecidableEqProd
+  let : DecidableEq ι := instDecidableEqProd
   let N := Fintype.card ι
   let e : ι ≃ Fin N := Fintype.equivFin ι
   obtain ⟨m,hm,A,hcnf⟩ := cnf_to_terms e F
@@ -360,9 +359,7 @@ theorem bazzi_razborov_of_prefix (hLMN : ESCDepthBRBridge.QuantitativePrefixAppr
       _ = _root_.BazziRazborov.expect ESCDepthBRBridge.cubeMass (fun x => f x-p x) := hRe
       _ ≤ _ := hgap'
 
-/-- The required quantitative prefix approximation follows directly from
-the width-specific, DNF-only LMN theorem. The older general PrefixLMN
-interface is not needed for this application. -/
+/-- The quantitative prefix approximation follows from the width-specific LMN theorem for DNFs. -/
 theorem quantitative_prefix_LMN : ESCDepthBRBridge.QuantitativePrefixApproximation :=
   BazziRazborov.esc_quantitative_prefix
 
@@ -493,7 +490,7 @@ private theorem full_agree (E : Encoding B H c) (x y : ℕ)
     ⟨hm,modEq_product Finset.univ E.d (fun i _ j _ hij => E.hpair i j hij) x y (fun i _ => hd i)⟩
 
 private theorem card_bits (t : ℕ) : Fintype.card (Bits (Fin t)) = 2^t := by
-  simp [Bits,Fintype.card_fun]
+  simp [Bits]
 
 private def bitIndex (t : ℕ) : Bits (Fin t) ≃ Fin (2^t) := Fintype.equivFinOfCardEq (card_bits t)
 private def unitIndex (d : ℕ) : (unitsRange d : Type) ≃ Fin d.totient :=
@@ -550,14 +547,14 @@ private theorem balanced_floor (t d : ℕ) (hd : 0 < d) (a : ℕ) (ha : a < d)
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_univ _,?_⟩
     have hk' : k ∈ Finset.range (T/N) := hk
-    simp only [f,dif_pos hk',balanced,Equiv.apply_symm_apply,z,N]
+    simp only [f,dite_eq_left hk',balanced,Equiv.apply_symm_apply,z,N]
     have hmod : (k*d.totient+j.val)%d.totient=j.val := by
       simp [Nat.add_mod,Nat.mod_eq_of_lt j.isLt]
     simp [hmod,j]
   · intro k hk l hl he
     change f k = f l at he
     have hfval (j : ℕ) (hj : j ∈ Finset.range (T/N)) : (bitIndex t (f j)).val = z j := by
-      simp only [f,dif_pos hj,Equiv.apply_symm_apply]
+      simp only [f,dite_eq_left hj,Equiv.apply_symm_apply]
     have he' := congrArg (fun b => (bitIndex t b).val) he
     change (bitIndex t (f k)).val = (bitIndex t (f l)).val at he'
     rw [hfval k hk,hfval l hl] at he'
@@ -658,7 +655,7 @@ private theorem rejectClause_iff {ι : Type*} (A : Finset ι) (v : A → Bool) (
     exact ⟨(j.val,!(v j)),⟨j,rfl⟩,by cases h : v j <;> simp_all⟩
 
 /-- Only patterns on the prime factors of R are enumerated, never the full cube. -/
-private def forbiddenPatterns {n t : ℕ} (B M a : ℕ) (q d : Fin n → ℕ)
+private def forbiddenPatterns {n t : ℕ} (_B M a : ℕ) (q d : Fin n → ℕ)
     (g : Fin n → Bits (Fin t) → ℕ) (R : ℕ) : Finset (activeBits (t:=t) q R → Bool) :=
   Finset.univ.filter (fun v => ∃ p : ℕ, p%M=a ∧ Witness p R ∧
     ∃ b : Bits (Fin n × Fin t), (∀ i,p%d i=g i (fun j => b (i,j))) ∧
@@ -695,7 +692,7 @@ private theorem makeCNF_accept {n t : ℕ} (B M a : ℕ) (q d : Fin n → ℕ)
       obtain ⟨R,hR,v,hv,rfl⟩ := hc
       apply (rejectClause_iff _ _ _).mpr
       by_contra hn
-      push_neg at hn
+      push Not at hn
       simp only [forbiddenPatterns,Finset.mem_filter,Finset.mem_univ,true_and] at hv
       obtain ⟨x,hx,hw,b',hb',hv⟩ := hv
       have hxy : x ≡ p [MOD R] := hag R hR x p (hx.trans hp.symm) (by
@@ -708,10 +705,10 @@ private theorem makeCNF_accept {n t : ℕ} (B M a : ℕ) (q d : Fin n → ℕ)
       exact h R (density_modulus_mem B R hR).2.1 ((CRTState.witness_congr R x p hxy).mp hw)
   unfold cnfValue
   by_cases h : Good B p
-  · rw [if_pos (hiff.mpr h), if_pos h]
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
   · have hn : ¬ (∀ clause ∈ makeCNF B M a q d g, ∃ l ∈ clause, b l.1 = l.2) :=
       fun hgood => h (hiff.mp hgood)
-    rw [if_neg hn, if_neg h]
+    rw [ite_eq_right hn, ite_eq_right h]
 
 private theorem active_card {n t : ℕ} (q : Fin n → ℕ) (hq : Function.Injective q)
     (hprime : ∀ i,(q i).Prime) (R : ℕ) (hR : 0 < R) :
@@ -748,7 +745,7 @@ private theorem clause_bound {n t : ℕ} (B : ℕ) (H : ℝ) (hB : 840 ≤ B) (h
     intro R hR
     calc
       _ ≤ Fintype.card (activeBits (t:=t) q R → Bool) := Finset.card_le_univ _
-      _ = 2^((activeBits (t:=t) q R).card) := by simp [Fintype.card_fun]
+      _ = 2^((activeBits (t:=t) q R).card) := by simp
       _ ≤ _ := Nat.pow_le_pow_right (by omega) ((active_card q hq hprime R (density_modulus_mem B R hR).1).trans (Nat.mul_le_mul_right t (hK' R hR)))
   have hm : (makeCNF B M a q d g).length ≤ (B+1)*2^(K*t) := by
     unfold makeCNF
@@ -815,13 +812,13 @@ private theorem fixed_factor (c : FixedCRT B H) (p : ℕ) :
     c.M.factorization p = if p ∈ c.M.primeFactors then (Nat.lcmUpto B).factorization p else 0 := by
   classical
   by_cases hp : p ∈ c.M.primeFactors
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     have hpr := Nat.prime_of_mem_primeFactors hp
     have hl := (Nat.factorization_le_iff_dvd c.hM.ne' (Nat.lcmUpto_ne_zero B)).mpr c.hdvd p
     have h := (Nat.factorization_le_iff_dvd (pow_ne_zero _ hpr.ne_zero) c.hM.ne').mpr (c.hfull p hp) p
     rw [Nat.factorization_pow_self hpr,← Nat.factorization_lcmUpto B hpr] at h
     exact le_antisymm hl h
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     exact Finsupp.notMem_support_iff.mp (by rwa [Nat.support_factorization])
 
 private theorem unit_tuple_card (E : Encoding B H c) :
@@ -953,7 +950,7 @@ private theorem survival_identity (E : Encoding B H c) :
       congr 1
       calc
         _ = ∑ r ∈ A,if Good B r then (1:ℝ) else 0 := Finset.sum_congr rfl (fun r hr => hrow r hr)
-        _ = _ := by simp [← Finset.sum_filter,A]
+        _ = _ := by simp [A]
 
 private theorem ratio_of_floors (E : Encoding B H c) (hB : 840 ≤ B) (hH : 1 ≤ H)
     (hT : 2*(B:ℝ)^2 ≤ (2:ℝ)^E.t*Real.exp (-10*H))
@@ -1005,9 +1002,9 @@ private theorem ratio_of_floors (E : Encoding B H c) (hB : 840 ≤ B) (hH : 1 �
       have hm : ((E.fiber i (E.g i (fun j => b (i,j)))).card:ℝ) ≠ 0 := by
         exact_mod_cast (Finset.card_pos.mpr ⟨fun j => b (i,j),by simp [Encoding.fiber]⟩).ne'
       dsimp [f]
-      field_simp [hN,hm,hT0.ne'] <;> ring
+      field_simp [hN,hm,hT0.ne']
     rw [Finset.prod_congr rfl (fun i _ => hterm i),Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-    simp [Bits,Fintype.card_fun,T,← pow_mul,mul_comm,inv_pow]
+    simp [Bits,T,← pow_mul,mul_comm,inv_pow]
   have hm0 : 0 ≤ E.modelWeight b := by unfold Encoding.modelWeight; positivity
   have hu0 : 0 ≤ uniform b := by unfold uniform; positivity
   have hmul : E.modelWeight b*(1-ε/2) ≤ uniform b :=
@@ -1071,11 +1068,11 @@ theorem construct (hB : 840 ≤ B) (hH : 1 ≤ H) :
       by_cases hp : p ∈ c.M.primeFactors
       · have hh : ¬∃ i ∈ (Finset.univ : Finset (Fin n)),q i=p := by
           rintro ⟨i,_,rfl⟩; exact hqM i hp
-        simp only [if_pos hp, if_neg hh, add_zero]
+        simp only [ite_eq_left hp, ite_eq_right hh, add_zero]
       · by_cases hpL : p ∈ L.primeFactors
         · obtain ⟨i,hi⟩ := hall p (Finset.mem_sdiff.mpr ⟨hpL,hp⟩)
           have hh : ∃ i ∈ (Finset.univ : Finset (Fin n)),q i=p := ⟨i,Finset.mem_univ _,hi⟩
-          simp only [if_neg hp, if_pos hh, zero_add]
+          simp only [ite_eq_right hp, ite_eq_left hh, zero_add]
         · have hz : L.factorization p = 0 := Finsupp.notMem_support_iff.mp (by rwa [Nat.support_factorization])
           simp [hp,hz]
     apply Nat.dvd_antisymm
@@ -1101,13 +1098,13 @@ theorem construct (hB : 840 ≤ B) (hH : 1 ≤ H) :
       by_cases hp : p ∈ R.primeFactors
       · have hRLp := hRL p
         by_cases hpm : p ∈ c.M.primeFactors
-        · simp only [if_pos hpm]
+        · simp only [ite_eq_left hpm]
           exact hRLp.trans (Nat.le_add_right _ _)
         · have hpL := CRTState.primeFactors_subset_of_dvd (Nat.lcmUpto_ne_zero B) (CRTState.modulus_dvd_lcm B R hR) hp
           obtain ⟨i,hi⟩ := hall p (Finset.mem_sdiff.mpr ⟨hpL,hpm⟩)
           have his : i ∈ s := by simp [s,hi,Nat.dvd_of_mem_primeFactors hp]
           have hh : ∃ i ∈ s,q i=p := ⟨i,his,hi⟩
-          simpa only [if_neg hpm, if_pos hh, zero_add] using hRLp
+          simpa only [ite_eq_right hpm, ite_eq_left hh, zero_add] using hRLp
       · have hz : R.factorization p = 0 := Finsupp.notMem_support_iff.mp (by rwa [Nat.support_factorization])
         simp [hz]
     exact hh.of_dvd hdvd
@@ -1143,7 +1140,7 @@ theorem construct (hB : 840 ≤ B) (hH : 1 ≤ H) :
 end EncodingProof
 
 
-/-- Obligation ENCODING: balanced surjections, exact product/CRT counting,
+/-- Balanced surjections, exact CRT counts,
     CNF size, and density-ratio estimate. It also supplies normalization of
     the inverse-fiber measures, which is needed when transferring to primes. -/
 theorem encoding_exists (hB : 840 ≤ B) (hH : 1 ≤ H) :
@@ -1187,7 +1184,7 @@ theorem primeMeasure_nonneg (X : ℕ) (E : Encoding B H c)
   exact mul_nonneg (by positivity) (Finset.sum_nonneg (fun p _ =>
     mul_nonneg (primeWeight_nonneg X p) (liftWeight_nonneg E p b)))
 
-/-- Obligation CRT_GRH: each character on ≤k bits reads ≤k blocks. Apply
+/-- Each character on at most k bits reads at most k blocks. Apply
     the unmasked version of the endpoint's `masked_tent_error` to the
     CRT classes mod c.M * ∏ selected d_i; sum ≤ B^k individual errors.
     Rounding costs at most 3 log X before normalization. -/
@@ -1226,7 +1223,7 @@ theorem prime_moment_error (hGRH : DirichletGRH) (X : ℕ)
       |ESCMoment.tentSum tentKernel Y Y Q a -
         (Y:ℝ)/(16*(Q.totient:ℝ))| ≤
       800*Real.sqrt (Y:ℝ)*(Real.log ((Y:ℝ)*(Q:ℝ)))^2 := by
-    letI : NeZero Q := ⟨hQ.ne'⟩
+    let : NeZero Q := ⟨hQ.ne'⟩
     exact ESCDepthEndpoint.Integration.tent_ap_unmasked hGRH Q a Y ha hco
       (by dsimp [Y]; omega) (by dsimp [Y]; omega)
   have hmoment := ESCMoment.prime_moment_of_AP D X B c.M c.a k S hX hB hB1 hS
@@ -1389,7 +1386,10 @@ theorem prime_count_bridge (X : ℕ) (hX : 576 ≤ X) (hB : B < X/2)
 
 theorem scalar_count (T main error mass : ℝ) (hT : 0 < T)
     (herror : error ≤ main/2) (hlo : main-error ≤ mass)
-    (hup : mass ≤ T) : main/2 ≤ T := by linarith
+    (hup : mass ≤ T) : main/2 ≤ T := by
+  by_cases hn : main ≤ 0
+  · linarith [hT]
+  · linarith [herror, hlo, hup]
 
 /-- Numerical exponent bookkeeping: 40α for H, 42α for log M,
     82α for the degree, 83α for the Fourier/AP error budget. -/
@@ -1439,7 +1439,7 @@ theorem count_from_budget (hGRH : DirichletGRH) (α : ℝ) (hα : 0 < α)
   have hc := prime_count_bridge X b.hX b.hB α hα b.hfloor b.E b.hnorm
   linear_combination ht + hc + b.hsurv + b.hmargin
 
-/-- Obligation GROWTH: construct the budget from weighted density, heavy CRT,
+/-- Construct the asymptotic budget from weighted density, CRT conditioning,
     balanced encoding and the precise Bazzi--Razborov degree bound. The
     remaining exponent condition is 83α < 1. The final field is solely a
     comparison of explicit scalar main terms; it does not assert a count. -/
@@ -1530,8 +1530,7 @@ theorem budgets_eventually (hBR : BazziRazborov) (α : ℝ)
 
 #print axioms budgets_eventually
 
-/-- Final conditional theorem with the external complexity theorem explicit.
-    The remaining dependency is checked by the final axiom audit. -/
+/-- Counting bound assuming Dirichlet GRH and the Bazzi–Razborov sandwich theorem. -/
 theorem stretched_counting_from_BR (hGRH : DirichletGRH) (hBR : BazziRazborov) :
     StretchedCountingBound := by
   intro α hα hα'
@@ -1550,7 +1549,7 @@ theorem stretched_counting_from_BR (hGRH : DirichletGRH) (hBR : BazziRazborov) :
     _ ≤ (16*(b.c.M.totient:ℝ)/(roundedX X:ℝ))*Real.log (X:ℝ)*(deepPrimes α X).card := hcount
     _ = _ := mul_comm _ _
 
-/-- GRH-only target; combined build and axiom audit still required. -/
+/-- The counting bound under Dirichlet GRH. -/
 theorem stretched_counting_bound (hGRH : DirichletGRH) : StretchedCountingBound :=
   stretched_counting_from_BR hGRH bazzi_razborov
 

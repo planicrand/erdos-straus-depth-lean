@@ -69,7 +69,7 @@ theorem pair_mass_mul (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
   push_cast
   have hs : (S.card:ℝ) ≠ 0 := by exact_mod_cast hSn.card_pos.ne'
   have ht : (T.card:ℝ) ≠ 0 := by exact_mod_cast hTn.card_pos.ne'
-  field_simp [hs,ht] <;> ring
+  field_simp [hs,ht]
 
 /-- On a CRT rectangle every fiber of the first coordinate has equal size. -/
 theorem pair_singleton_card (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
@@ -134,7 +134,7 @@ theorem hom_uniform_preimage {G K : Type*} [Group G] [Group K]
         apply Finset.sum_congr rfl
         intro y _
         exact homFiber_card_eq f hf y 1
-      _ = _ := by simp [nsmul_eq_mul]
+      _ = _ := by simp
   have hG : Fintype.card G = Fintype.card K*c := by
     simpa using hcard (Finset.univ : Finset K)
   rw [hcard T,hG]
@@ -142,7 +142,7 @@ theorem hom_uniform_preimage {G K : Type*} [Group G] [Group K]
   have hc0 : (c:ℝ) ≠ 0 := by exact_mod_cast hc.ne'
   have hK0 : (Fintype.card K:ℝ) ≠ 0 := by
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card K).ne'
-  field_simp [hc0,hK0] <;> ring
+  field_simp [hc0,hK0]
 
 /-- In particular the uniform distribution of reduced classes modulo L
     projects uniformly to the reduced classes modulo any divisor. -/
@@ -181,11 +181,11 @@ theorem block_factor (L : ℕ) (F : Finset ℕ) (hF : F ⊆ L.primeFactors) (p :
     simp [Finsupp.single_apply,eq_comm]
   rw [Finset.sum_congr rfl hterm]
   by_cases hp : p ∈ F
-  · rw [if_pos hp, Finset.sum_eq_single p]
+  · rw [ite_eq_left hp, Finset.sum_eq_single p]
     · simp
     · intro q _ hq; simp [hq]
     · exact fun h => (h hp).elim
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     apply Finset.sum_eq_zero
     intro q hq
     have h : q ≠ p := fun he => hp (he ▸ hq)
@@ -197,7 +197,7 @@ theorem block_primeFactors (L : ℕ) (F : Finset ℕ) (hF : F ⊆ L.primeFactors
   ext p
   rw [← Nat.support_factorization,Finsupp.mem_support_iff,block_factor L F hF]
   by_cases hp : p ∈ F
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     exact iff_of_true (by simpa only [← Nat.support_factorization,Finsupp.mem_support_iff] using hF hp) hp
   · simp [hp]
 
@@ -246,9 +246,9 @@ theorem dvd_block (L r : ℕ) (hL : L ≠ 0) (hr : r ≠ 0) (hrL : r ∣ L)
   intro p
   rw [block_factor L F hF]
   by_cases hp : p ∈ F
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     exact hd p
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hz : r.factorization p = 0 := by
       apply Finsupp.notMem_support_iff.mp
       rw [Nat.support_factorization]
@@ -298,8 +298,8 @@ theorem reduced_uniform_projection (L R : ℕ) (hL : 0 < L) (hR : 0 < R)
     (((reducedRange L).filter (fun x => P (x%R))).card:ℝ)/(L.totient:ℝ) =
       (((reducedRange R).filter P).card:ℝ)/(R.totient:ℝ) := by
   classical
-  letI : NeZero L := ⟨hL.ne'⟩
-  letI : NeZero R := ⟨hR.ne'⟩
+  let : NeZero L := ⟨hL.ne'⟩
+  let : NeZero R := ⟨hR.ne'⟩
   let T := (Finset.univ : Finset (ZMod R)ˣ).filter (fun u : (ZMod R)ˣ => P (u:ZMod R).val)
   have hval (u : (ZMod L)ˣ) : ((ZMod.unitsMap h u : (ZMod R)ˣ):ZMod R).val =
       (u:ZMod L).val % R := by

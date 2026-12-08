@@ -5,9 +5,8 @@ import Mathlib.NumberTheory.Chebyshev
 /-!
 # Concrete fixed CRT existence, isolated audit target
 
-Extracted from ESCDepthStretched_v5.lean before the Fourier/BR section.
-This file and its CRT/LLL dependencies contain no explicit proof holes.
-See the fixed CRT existence audit in v7-full-build.log.
+Finite CRT fibers, the heavy-coordinate refinement, and the local-lemma
+argument used by the main counting theorem.
 -/
 
 namespace ESCDepthStretched
@@ -44,7 +43,7 @@ theorem potential_drop {ι : Type*} [DecidableEq ι] (s : Finset ι)
       calc
         _ = (4:ℝ)^((d i-1)+1) := by congr 1; have := hd i hi h; omega
         _ = _ := by rw [pow_succ]; ring
-    simp only [h, if_true]
+    simp only [h, ite_true]
     rw [hp]
     nlinarith [mul_le_mul_of_nonneg_left (hv i hi h)
       (show 0 ≤ (4:ℝ)^(d i-1) by positivity)]
@@ -135,7 +134,7 @@ theorem lll_product_exp {ι : Type*} [DecidableEq ι] (s : Finset ι)
     exact (mul_le_mul_of_nonneg_right hloc (Real.exp_pos _).le).trans
       (mul_le_mul_of_nonneg_left (ih hsu) hx)
 
-/-! ## Concrete CRT space; heavy-coordinate selection and LLL obligation -/
+/-! ## Concrete CRT space and heavy-coordinate selection -/
 
 def residueSpace (B M a : ℕ) : Finset ℕ := by
   classical
@@ -229,7 +228,7 @@ theorem prob_le_load (s : CRTState B) (R q : ℕ) (hR : R ∈ witnessModuli B)
   unfold load
   have h := Finset.single_le_sum (f := fun S => if q ∈ s.free S then s.weight S else 0)
     (fun S _ => by split_ifs; exact s.weight_nonneg S; exact le_rfl) hR
-  simpa only [if_pos hq] using h
+  simpa only [ite_eq_left hq] using h
 
 /-- A modulus supported entirely on fixed square coordinates cannot witness. -/
 theorem no_bad_of_free_empty (s : CRTState B) (R r : ℕ)
@@ -329,17 +328,17 @@ theorem neighbour_small (s : CRTState B) (hB : 1 ≤ B) (ht : s.terminal)
         apply Finset.sum_le_sum
         intro S hS
         by_cases h : S ≠ R ∧ s.adjacent R S
-        · rw [if_pos h]
+        · rw [ite_eq_left h]
           obtain ⟨q,hqR,hqS⟩ := h.2
           have hs := Finset.single_le_sum
             (f := fun q => if q ∈ s.free S then s.weight S else 0)
             (fun q _ => by split_ifs; exact s.weight_nonneg S; exact le_rfl) hqR
-          exact (s.prob_le_weight S).trans (by simpa only [if_pos hqS] using hs)
-        · rw [if_neg h]
+          exact (s.prob_le_weight S).trans (by simpa only [ite_eq_left hqS] using hs)
+        · rw [ite_eq_right h]
           apply Finset.sum_nonneg
           intro q _
           split_ifs <;> first | exact s.weight_nonneg S | exact le_rfl
-      _ = _ := by rw [Finset.sum_comm] <;> rfl
+      _ = _ := by rw [Finset.sum_comm]; rfl
   have hlog := Real.log_nonneg (by exact_mod_cast hB : (1:ℝ) ≤ B)
   calc
     _ ≤ ∑ q ∈ s.free R,s.load q := hcount
@@ -481,7 +480,7 @@ theorem split_for_event (s : CRTState B) (R : ℕ) (hR : R ∈ witnessModuli B) 
         omega
       · have hqF : q ∈ F := Finset.mem_sdiff.mpr ⟨hq,hqM⟩
         change R.factorization q ≤ s.M.factorization q+(block L F).factorization q
-        rw [block_factor L F hF,if_pos hqF]
+        rw [block_factor L F hF,ite_eq_left hqF]
         have h := hRL q
         omega
     · have hz : R.factorization q = 0 := by
@@ -648,7 +647,7 @@ theorem crt_refinement_step (model : CRTFiberModel B H) (s : CRTState B)
   let bound := s.pot-(1/2:ℝ)*s.load q
   have hex : ∃ t ∈ V, (next t).pot ≤ bound := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have hlt : (∑ _t ∈ V,bound) < ∑ t ∈ V,(next t).pot := by
       apply Finset.sum_lt_sum_of_nonempty
       · exact hV
@@ -684,7 +683,7 @@ theorem fixed_crt_from_fibers (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (hH : 1 ≤ H
     have he : H/δ = 128*H*L := by
       dsimp [δ,CRTState.threshold,L]
       field_simp [show 1+Real.log (B:ℝ) ≠ 0 by linarith]
-      <;> ring
+     ; ring
     dsimp [n]
     push_cast
     rw [he]
@@ -695,7 +694,7 @@ theorem fixed_crt_from_fibers (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (hH : 1 ≤ H
       ∃ y, step x y ∧ y.pot ≤ x.pot-δ := by
     intro x hx
     unfold CRTState.terminal at hx
-    push_neg at hx
+    push Not at hx
     obtain ⟨q,hq⟩ := hx
     obtain ⟨y,hy,hy'⟩ := crt_refinement_step model x q hq
     refine ⟨y,hy,?_⟩
@@ -833,7 +832,7 @@ private theorem fiber_average (B M : ℕ) (hM : 0 < M) (hd : M ∣ Nat.lcmUpto B
 
 /-- At least half the reduced classes modulo D have Jacobi sign +1 at a
     divisor q. Multiplication by a negative-sign unit injects the complement. -/
-private theorem square_half (D q : ℕ) (hD : 0 < D) (hq : q.Prime) (hqd : q ∣ D) :
+private theorem square_half (D q : ℕ) (hD : 0 < D) (_hq : q.Prime) (hqd : q ∣ D) :
     (reducedRange D).card ≤ 2*((reducedRange D).filter (fun (r : ℕ) => jacobiSym (r:ℤ) q=1)).card := by
   classical
   let A := reducedRange D
@@ -886,7 +885,7 @@ private theorem block_log (B : ℕ) (F : Finset ℕ) (hF : F ⊆ (Nat.lcmUpto B)
       intro h
       have hh := hF hq
       subst B
-      simpa [Nat.lcmUpto] using hh
+      simp [Nat.lcmUpto] at hh
     exact Real.log_le_log (by exact_mod_cast (pow_pos hp.pos (Nat.log q B))) (by exact_mod_cast Nat.pow_log_le_self q hB0)
   · intro q hq
     exact_mod_cast pow_ne_zero _ (Nat.prime_of_mem_primeFactors (hF hq)).ne_zero
@@ -924,7 +923,7 @@ private theorem initial_prob_bound (B : ℕ) (hB : 840 ≤ B) (R : ℕ) (hR : R 
     _ ≤ (((reducedRange L).filter (fun r => Witness r R)).card:ℝ)/((L.totient:ℝ)/(840:ℕ).totient) :=
       div_le_div_of_nonneg_right (by exact_mod_cast Finset.card_le_card hsub) (by positivity)
     _ = (840:ℕ).totient * ((((reducedRange L).filter (fun r => Witness r R)).card:ℝ)/(L.totient:ℝ)) := by
-      field_simp [hφ.ne'] <;> ring
+      field_simp [hφ.ne']
     _ = (840:ℕ).totient * ((((reducedRange R).filter (fun r => Witness r R)).card:ℝ)/(R.totient:ℝ)) := by rw [hp]
     _ ≤ _ := by
       have h := (show ((840:ℕ).totient:ℝ) ≤ 840 by exact_mod_cast Nat.totient_le 840)
@@ -976,7 +975,7 @@ private theorem initial_state (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (hD : weighte
       (by simpa [hFc] using block_log B F hF) (hsquare a ha)
   let s0 := g (Classical.choose hn) (Classical.choose_spec hn)
   let next (a : ℕ) : CRTState B := if ha : a ∈ A then g a ha else s0
-  have hnext (a : ℕ) (ha : a ∈ A) : next a = g a ha := dif_pos ha
+  have hnext (a : ℕ) (ha : a ∈ A) : next a = g a ha := dite_eq_left ha
   have hdata (a : ℕ) (ha : a ∈ A) : (next a).M=M ∧ (next a).a=a ∧ (next a).count=4 := by
     rw [hnext a ha]; exact ⟨rfl,rfl,rfl⟩
   have hU : (reducedRange L).filter (fun r => r%M ∈ A) = residueSpace B 840 1 := by
@@ -1025,7 +1024,7 @@ private theorem initial_state (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (hD : weighte
           _ = _ := by ring
   have hex : ∃ a ∈ A, (next a).pot ≤ H := by
     by_contra hh
-    push_neg at hh
+    push Not at hh
     have hlt : (∑ _a ∈ A,H) < ∑ a ∈ A,(next a).pot :=
       Finset.sum_lt_sum_of_nonempty hn (fun a ha => hh a ha)
     have hle := (div_le_iff₀ hc).mp (hpot.trans hD)
@@ -1137,7 +1136,7 @@ private theorem prob_same_on_complement (s t : CRTState B) (R : ℕ) (hR : R ∈
     ((U.filter (fun x => Witness x R)).card:ℝ)/(U.card:ℝ)
   rw [hhit',hhit,hcardV,hcardU,pair_card D N hD hN hco S' T' hS' hT',pair_card D N hD hN hco S' T hS' hT]
   push_cast
-  field_simp [hSn,hTn,hTn'] <;> ring
+  field_simp [hSn,hTn,hTn']
 
 /-- A heavy coordinate is a free prime, and its complete prime-power
     block can be adjoined to the current saturated modulus. -/
@@ -1160,10 +1159,10 @@ private theorem refinement_states (s : CRTState B) (q : ℕ) (hq : threshold B <
     omega
   have hfree : ∃ R ∈ witnessModuli B, q ∈ s.free R := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have hz : s.load q = 0 := by
       unfold load
-      exact Finset.sum_eq_zero (fun R hR => if_neg (hn R hR))
+      exact Finset.sum_eq_zero (fun R hR => ite_eq_right (hn R hR))
     rw [hz] at hq
     exact (not_lt_of_ge (threshold_pos B hB).le) hq
   obtain ⟨R,hR,hqR⟩ := hfree
@@ -1275,7 +1274,7 @@ private theorem refinement_states (s : CRTState B) (q : ℕ) (hq : threshold B <
   let next (a : ℕ) : CRTState B := if ha : a ∈ A then
     make B M a (s.count+1) hM hML (s.h840.trans hMt) (hA ha) (hbase a ha) hf hlog (hsq a ha) else s
   have hdata (a : ℕ) (ha : a ∈ A) : (next a).M=M ∧ (next a).a=a ∧ (next a).count=s.count+1 := by
-    simp only [next,dif_pos ha]; exact ⟨rfl,rfl,rfl⟩
+    simp only [next,dite_eq_left ha]; exact ⟨rfl,rfl,rfl⟩
   have hdim (a : ℕ) (ha : a ∈ A) (R : ℕ) :
       (next a).dimension R=if q ∈ s.free R then s.dimension R-1 else s.dimension R := by
     have he : (next a).free R = (s.free R).erase q := by
@@ -1284,8 +1283,8 @@ private theorem refinement_states (s : CRTState B) (q : ℕ) (hq : threshold B <
     unfold dimension
     rw [he]
     by_cases h : q ∈ s.free R
-    · rw [if_pos h,Finset.card_erase_of_mem h]
-    · rw [if_neg h,Finset.erase_eq_of_notMem h]
+    · rw [ite_eq_left h,Finset.card_erase_of_mem h]
+    · rw [ite_eq_right h,Finset.erase_eq_of_notMem h]
   have hU : (reducedRange L).filter (fun r => r%M ∈ A0) = residueSpace B s.M s.a := by
     ext r
     simp only [Finset.mem_filter,A0,mem_reduced,residueSpace,Finset.mem_range]
@@ -1342,8 +1341,8 @@ private theorem refinement_states (s : CRTState B) (q : ℕ) (hq : threshold B <
 #print axioms square_half
 end CRTState
 
-/-- All CRT fiber obligations are now constructed from finite counting. -/
-theorem crt_fiber_model (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (hH : 1 ≤ H)
+/-- The CRT fiber model follows from finite counting. -/
+theorem crt_fiber_model (B : ℕ) (hB : 840 ≤ B) (H : ℝ) (_hH : 1 ≤ H)
     (hD : weightedDensity B ≤ H) : Nonempty (CRTFiberModel B H) := by
   exact ⟨⟨CRTState.initial_state B hB H hD,CRTState.refinement_states⟩⟩
 

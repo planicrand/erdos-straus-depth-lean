@@ -126,9 +126,7 @@ private theorem esc_log_two_half : (1:ℝ)/2 ≤ Real.log 2 := by
   norm_num at h ⊢
   linarith
 
-/-- Direct quadratic-log parameter selection for the supplied width-specific
-LMN theorem. This does NOT assert the older, unnecessarily general PrefixLMN
-interface, which had a logarithmic dependence on the width parameter. -/
+/-- Quadratic-log parameters for the width-specific LMN approximation of DNF prefixes. -/
 theorem esc_quantitative_prefix : ESCDepthBRBridge.QuantitativePrefixApproximation := by
   classical
   refine ⟨30000,by norm_num,?_⟩

@@ -12,6 +12,7 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 variable (M : ℕ) (d : J → ℕ)
 def modulus : ℕ := M * ∏ j, d j
 
+omit [DecidableEq J] in
 theorem modulus_pos (hM : 0 < M) (hd : ∀ i, 0 < d i) : 0 < modulus M d :=
   Nat.mul_pos hM (Finset.prod_pos fun i _ => hd i)
 
@@ -27,9 +28,11 @@ abbrev UnitsTuple := ∀ i, (ZMod (d i))ˣ
 def residue (a : ℕ) (r : UnitsTuple d) : ℕ :=
   ((crt M d hbase hpair).symm ((a:ZMod M), fun i => (r i : ZMod (d i)))).val
 
+omit [DecidableEq J] in
 theorem residue_lt [NeZero (modulus M d)] (a : ℕ) (r : UnitsTuple d) :
     residue M d hbase hpair a r < modulus M d := ZMod.val_lt _
 
+omit [DecidableEq J] in
 theorem residue_coprime [NeZero (modulus M d)] (a : ℕ) (ha : a.Coprime M)
     (r : UnitsTuple d) : (residue M d hbase hpair a r).Coprime (modulus M d) := by
   apply (ZMod.isUnit_iff_coprime _ _).mp
@@ -39,6 +42,7 @@ theorem residue_coprime [NeZero (modulus M d)] (a : ℕ) (ha : a.Coprime M)
   exact (Prod.isUnit_iff.mpr ⟨(ZMod.isUnit_iff_coprime _ _).mpr ha,
     (MulEquiv.piUnits.symm r).isUnit⟩)
 
+omit [DecidableEq J] in
 theorem residue_inj [NeZero (modulus M d)] (a : ℕ) :
     Function.Injective (residue M d hbase hpair a) := by
   intro r s h
@@ -50,12 +54,14 @@ theorem residue_inj [NeZero (modulus M d)] (a : ℕ) :
   funext i
   exact Units.ext (congrFun hh i)
 
+omit [DecidableEq J] in
 theorem residue_projection [NeZero (modulus M d)] (a : ℕ) (r : UnitsTuple d) :
     crt M d hbase hpair (residue M d hbase hpair a r : ℕ) =
       ((a : ZMod M),fun i => (r i : ZMod (d i))) := by
   unfold residue
   rw [ZMod.natCast_zmod_val, RingEquiv.apply_symm_apply]
 
+omit [DecidableEq J] in
 theorem residue_spec [NeZero (modulus M d)] (a : ℕ) (r : UnitsTuple d) (p : ℕ) :
     p % modulus M d = residue M d hbase hpair a r ↔
     ((p:ZMod M) = (a:ZMod M) ∧ ∀ i, (p:ZMod (d i)) = (r i : ZMod (d i))) := by
@@ -90,11 +96,12 @@ theorem totient_modulus [NeZero M] [NeZero (modulus M d)] [∀ i, NeZero (d i)] 
   simpa only [Fintype.card_prod, Fintype.card_pi, ZMod.card_units_eq_totient] using
     Fintype.card_congr (unitsEquiv M d hbase hpair).toEquiv
 
+omit [DecidableEq J] in
 theorem modulus_le (B k : ℕ) (hB : 1 ≤ B) (hd : ∀ i, d i ≤ B)
     (hk : Fintype.card J ≤ k) : modulus M d ≤ M*B^k := by
   unfold modulus
   apply Nat.mul_le_mul_left
-  exact ((Finset.prod_le_prod' fun i _ => hd i).trans_eq (by simp)).trans
+  exact ((Finset.prod_le_prod fun i _ => hd i).trans_eq (by simp)).trans
     (Nat.pow_le_pow_right (by omega) hk)
 
 #print axioms residue_spec

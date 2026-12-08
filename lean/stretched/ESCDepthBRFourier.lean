@@ -19,7 +19,7 @@ theorem cubeMass_prod {ι : Type*} [Fintype ι] [DecidableEq ι] (f : ι → Boo
   rw [← Finset.mul_sum]
   rw [← Fintype.prod_sum f]
   have hbool (g : Bool → ℝ) : (∑ b, g b) = g false+g true := by
-    simp [Fintype.sum_bool,add_comm]
+    simp [add_comm]
   simp_rw [hbool]
   simp only [div_eq_mul_inv,Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,inv_pow]
   ring
@@ -37,7 +37,7 @@ theorem fairCube_fair (n k : ℕ) : KWiseFair k (fairCube n) := by
   let f : Fin n → Bool → ℝ := fun i v => if i ∈ S then ind (v=b i) else 1
   have hpoint (x : Cube n) : ind (∀ i ∈ S,x i=b i) = ∏ i, f i (x i) := by
     by_cases h : ∀ i ∈ S,x i=b i
-    · rw [show ind (∀ i ∈ S,x i=b i) = 1 by unfold ind; exact if_pos h]
+    · rw [show ind (∀ i ∈ S,x i=b i) = 1 by unfold ind; exact ite_eq_left h]
       symm
       apply Finset.prod_eq_one
       intro i _
@@ -51,7 +51,7 @@ theorem fairCube_fair (n k : ℕ) : KWiseFair k (fairCube n) := by
   simp_rw [hpoint]
   rw [cubeMass_prod]
   have havg (i : Fin n) : (f i false+f i true)/2 = if i ∈ S then (1/2:ℝ) else 1 := by
-    by_cases hi : i ∈ S <;> cases hb : b i <;> simp [f,hi,hb,ind] <;> norm_num
+    by_cases hi : i ∈ S <;> cases hb : b i <;> simp [f,hi,hb,ind]
   simp_rw [havg]
   rw [← Finset.prod_filter]
   have heq : (Finset.univ.filter (fun i : Fin n => i ∈ S)) = S := by ext i; simp
@@ -91,11 +91,11 @@ theorem walsh_orthogonal {ι : Type*} [Fintype ι] [DecidableEq ι] (S T : Finse
   rw [cubeMass_prod]
   by_cases h : S=T
   · subst T
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     apply Finset.prod_eq_one
     intro i _
     by_cases hi : i ∈ S <;> norm_num [f,hi,sign]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ i, ¬ (i ∈ S ↔ i ∈ T) := by
       by_contra hn
       push Not at hn

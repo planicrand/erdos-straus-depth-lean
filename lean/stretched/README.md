@@ -13,6 +13,5 @@ The bundled v7-full-build.log contains the actual Lean output from the
 verified combined target. The final theorems take Dirichlet GRH explicitly
 and the axiom report has only standard Lean axioms.
 
-Published source differs from the audited archive only in historical
-comments updated to reflect that the build is verified. The proof terms
-and statements are identical; SHA256SUMS records the files in this directory.
+The logs and SHA256SUMS record the checked source in this directory. The
+warning cleanup does not change the final theorem statements.

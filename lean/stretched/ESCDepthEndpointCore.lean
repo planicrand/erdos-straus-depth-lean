@@ -22,12 +22,12 @@ private theorem jacobi_neg_one_mod4 (b : ℕ) (hb : b % 2 = 1) :
   by_cases h : b % 4 = 3
   · have hc : (b : ZMod 4) = (3 : ZMod 4) :=
       (ZMod.natCast_eq_natCast_iff' b 3 4).2 (by simpa using h)
-    rw [hc, if_pos h]
+    rw [hc, ite_eq_left h]
     decide
   · have h1 : b % 4 = 1 := by omega
     have hc : (b : ZMod 4) = (1 : ZMod 4) :=
       (ZMod.natCast_eq_natCast_iff' b 1 4).2 (by simpa using h1)
-    rw [hc, if_neg h]
+    rw [hc, ite_eq_right h]
     decide
 
 /-- If 4a divides R+1, then a has Jacobi symbol +1 modulo R.
@@ -55,7 +55,7 @@ theorem jacobi_div_four_succ (R a : ℕ) (hR : R % 4 = 3)
     have hez : (a : ℤ) % 2 = 0 := by exact_mod_cast he
     have hhalf : (a : ℤ) / 2 = ((a/2 : ℕ) : ℤ) := by omega
     have h := jacobiSym.even_odd hez hr2
-    rw [hr8, if_neg (by decide), hhalf, hsmall] at h
+    rw [hr8, ite_eq_right (by decide), hhalf, hsmall] at h
     exact h.symm
   · have ha2 : a % 2 = 1 := by omega
     have hkz : (R : ℤ)+1 = 4*(a : ℤ)*(k : ℤ) := by exact_mod_cast hk
@@ -82,7 +82,7 @@ theorem witness_jacobi (p R : ℕ) (hw : Witness p R) :
   have ja := jacobi_div_four_succ R a hR ha hda
   have jt := jacobi_div_four_succ R t hR ht hdt
   have jn : jacobiSym (-1) R = -1 := by
-    rw [jacobi_neg_one_mod4 R (by omega), if_pos hR]
+    rw [jacobi_neg_one_mod4 R (by omega), ite_eq_left hR]
   obtain ⟨d, hd⟩ := hp
   have hdz : (p : ℤ)*(t : ℤ)+(a : ℤ) = (R : ℤ)*(d : ℤ) := by
     exact_mod_cast hd
