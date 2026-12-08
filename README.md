@@ -18,8 +18,7 @@ disproof of the Erdős–Straus conjecture.
 - [Verified Lean source](ESCDepthEndpoint.lean)
 - [Lean 4.36.0 build and axiom audit](ESCDepthEndpoint_build_log.txt)
 
-The source is byte-for-byte identical to the file used for the logged check. The older
-work-in-progress comment in the embedded sieve core predates that check.
+The linked log records a clean exit and the axiom audit for this exact source.
 The main theorem, `ESCDepthEndpoint.Integration.endpoint_counting_bound`,
 depends only on the standard Lean axioms `propext`, `Classical.choice`,
 and `Quot.sound`. Dirichlet GRH is a theorem hypothesis, not a declared axiom.

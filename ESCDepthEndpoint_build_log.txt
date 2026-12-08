@@ -1,135 +1,18 @@
-Verified at 2026-12-08 03:44:06 UTC
+Verified at 2026-12-08 04:10:28 UTC
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 BachSorenson: 748ccada55268ab97125c80c1a21bc2d1b9f8521
 Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Reproduction command (inside the pinned Lake project): lake env lean -j2 ESCDepthEndpoint.lean
+Command (inside the pinned Lake project): lake env lean -j2 ESCDepthEndpoint.lean
 Exit status: 0
-The source was renamed for publication without changing its bytes.
-Diagnostic paths below reflect the publication filename.
-abcd95550ab66fadd6e67f0b0373426fadd9de5fb8ec7b95007c2e09a7e7815f  ESCDepthEndpoint.lean
+Source warnings: 10 (before cleanup: 166)
+3c46800767f010bdd320b78fb76e74716a845c137366f09d6dca6b511f90803f  ESCDepthEndpoint.lean
 
-ESCDepthEndpoint.lean:33:46: warning: This simp argument is unused:
-  zero_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [h0, Complex.zero_re, mul_zero]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ESCDepthEndpoint.lean:95:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:95:49: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:117:36: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:117:32: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:117:36: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:193:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:210:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:215:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:193:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:210:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:215:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCAnalyticBridge.primeCesaro_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:322:48: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
-
-Hint: Replace the deprecated name:
-  Finset.prod_le_prod'̵
 'ESCDepthDivisorBounds.exponent_block_bound' depends on axioms: [propext, Quot.sound]
 'ESCDepthDivisorBounds.card_divisors_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthDivisorBounds.divisor_pairs_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthDivisorBounds.divisor_pairs_rpow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:764:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:769:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:797:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:824:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:1090:25: warning: `List.Sublist.cons₂` has been deprecated: Use `List.Sublist.cons_cons` instead
-
-Hint: Replace the deprecated name:
-  List.Sublist.cons₂̵_̲c̲o̲n̲s̲
-ESCDepthEndpoint.lean:1144:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:1341:78: warning: Unused tactic linter: `try` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:1650:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:2069:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2069:45: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2095:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2095:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2205:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2205:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2205:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2232:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2205:18: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2205:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2205:45: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2232:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+ESCDepthEndpoint.lean:1341:77: warning: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCDepthMain.concrete_crt_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -154,104 +37,15 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCDepthMain.moment_error_from_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.parameters_to_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.depth_lower_bound_from_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:2562:33: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2556:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:2556:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2562:29: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2562:33: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCDepthMain.weighted_sieve_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.weighted_sieve_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.tent_piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.tent_count_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.tent_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:2657:36: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2657:32: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2657:36: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2665:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:2675:35: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2675:31: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2675:35: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2733:34: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2733:30: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2733:34: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2784:48: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2784:44: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2784:48: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:2846:77: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:2846:77: warning: Unused tactic linter: `exact abs_sum_le_sum_abs _ _` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 '_private._stdin.0.ESCDepthMain.grh_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
 '_private._stdin.0.ESCDepthMain.weighted_moment_from_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.depth_lower_bound_from_external_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.depth_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:3051:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3051:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3051:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3078:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3051:18: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3051:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3051:45: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3078:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 ESCDepthEndpoint.lean:3279:18: warning: Variable name `hU` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -264,48 +58,6 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hH
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ESCDepthEndpoint.lean:3287:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3292:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3297:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3301:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3287:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3292:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3297:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3301:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3340:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3340:49: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3445:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3451:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:3445:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:3451:60: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCDepthMain.quantitative_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.weighted_sieve_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthMain.depth_counting_multiples_four_external' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -317,22 +69,6 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hyq
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ESCDepthEndpoint.lean:3624:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:3625:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 ESCDepthEndpoint.lean:3789:51: warning: Variable name `hs` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -367,43 +103,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _v
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ESCDepthEndpoint.lean:4022:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 ESCDepthEndpoint.lean:4100:51: warning: Variable name `hm` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hm
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ESCDepthEndpoint.lean:4153:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:4157:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:4168:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:4175:19: warning: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-ESCDepthEndpoint.lean:4157:22: warning: This simp argument is unused:
-  if_neg
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [f, hj]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 Try this:
   [apply] ring_nf
   
@@ -413,346 +118,24 @@ Try this:
 'ESCDepthEndpoint.global_density_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.strong_global_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.global_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:4567:46: warning: This simp argument is unused:
-  zero_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [h0, Complex.zero_re, mul_zero]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ESCDepthEndpoint.lean:4583:19: warning: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-ESCDepthEndpoint.lean:4583:29: warning: `if_true` has been deprecated: Use `ite_true` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-ESCDepthEndpoint.lean:4615:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:4611:41: warning: This simp argument is unused:
-  Complex.div_re
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [him, Complex.div_im]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ESCDepthEndpoint.lean:4611:57: warning: This simp argument is unused:
-  Complex.div_im
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [him, Complex.div_re]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ESCDepthEndpoint.lean:4611:77: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:4611:73: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:4611:77: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:4647:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4648:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 ESCDepthEndpoint.lean:4682:25: warning: Variable name `hd` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hd
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ESCDepthEndpoint.lean:4735:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4736:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4779:4: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4780:4: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4898:30: warning: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-ESCDepthEndpoint.lean:4896:12: warning: This simp argument is unused:
-  hn
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, h']
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ESCDepthEndpoint.lean:4952:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:4952:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:4955:31: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:4955:27: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:4955:31: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:4971:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:4979:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:4980:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-ESCDepthEndpoint.lean:4982:4: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:4983:4: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:5032:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5032:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5034:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5034:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5038:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5038:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5042:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5042:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5042:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5088:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'ESCDepthEndpoint.QuadraticBridge.primeTwist_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.QuadraticBridge.quadratic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.QuadraticBridge.mixedMoment_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.QuadraticBridge.mixedMoment_eq_primeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.QuadraticBridge.maskedCesaro_error_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.QuadraticBridge.maskedCesaro_product_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-ESCDepthEndpoint.lean:5188:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:5412:36: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:5412:32: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5412:36: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5490:91: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:5490:87: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5490:91: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5563:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5563:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5563:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5564:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-ESCDepthEndpoint.lean:5564:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5564:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5565:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5565:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ESCDepthEndpoint.lean:5585:2: warning: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-ESCDepthEndpoint.lean:5607:129: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:5609:51: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:5614:76: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:5607:125: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5607:129: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5609:47: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5609:51: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5614:76: warning: Unused tactic linter: `exact abs_sum_le_sum_abs _ _` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5803:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:5803:49: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ESCDepthEndpoint.lean:5832:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:5837:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:5832:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5837:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5959:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:5972:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ESCDepthEndpoint.lean:5959:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:5972:77: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:6249:58: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-ESCDepthEndpoint.lean:6249:54: warning: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ESCDepthEndpoint.lean:6249:58: warning: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'ESCDepthEndpoint.Integration.endpoint_budget_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.Integration.lcmBase_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCDepthEndpoint.Integration.endpoint_counting_from_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

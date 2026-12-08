@@ -30,7 +30,7 @@ private theorem principal_upper (hGRH : DirichletLNonvanishingRightOfHalf)
     simp [h1]
   · have h0 : ((1 : DirichletCharacter ℂ q) n) = 0 :=
       MulChar.map_nonunit _ (fun h => hc ((ZMod.isUnit_iff_coprime n q).1 h))
-    simp only [h0, Complex.zero_re, mul_zero, zero_mul]
+    simp only [h0, Complex.zero_re, mul_zero]
     positivity
 
 /-- Companion upper bound to BachSorenson.totient_mul_classSum_ge. -/
@@ -92,7 +92,7 @@ theorem primePower_difference (q : ℕ) (a : ZMod q) (x : ℕ) :
     obtain ⟨hw0, hw1⟩ := weight_mem (mem_range.mp hn)
     have hΛ : (0 : ℝ) ≤ Λ n := vonMangoldt_nonneg
     by_cases hp : n.Prime <;> by_cases ha : (n : ZMod q) = a <;>
-      simp [hp, ha, vonMangoldt_apply_prime, hΛ] <;>
+      simp [hp, ha, vonMangoldt_apply_prime, hΛ];
       nlinarith [mul_le_mul_of_nonneg_left hw1 hΛ]
 
 /-- Explicit two-sided bound, with no new analytic assumption. -/
@@ -114,7 +114,7 @@ theorem primeCesaro_error_explicit (hGRH : DirichletLNonvanishingRightOfHalf)
   have hlo := BachSorenson.totient_mul_classSum_ge hGRH ha x hx
   have hhi := totient_mul_classSum_le hGRH ha x hx
   have hmain : (q.totient : ℝ) * ((x:ℝ)/(2*(q.totient:ℝ))) = (x:ℝ)/2 := by
-    field_simp [ne_of_gt hphip] <;> ring
+    field_simp [ne_of_gt hphip]
   have hbase : 0 ≤ Real.sqrt x/20+3+(q.primeFactors.card:ℝ)*Real.log x := by positivity
   have hleft : -E ≤ BachSorenson.classSum q a x - (x:ℝ)/(2*(q.totient:ℝ)) := by
     apply (mul_le_mul_iff_right₀ hphip).mp
@@ -190,7 +190,7 @@ theorem explicitError_le (q x : ℕ) (hq : 0 < q) (hx : 144 ≤ x) :
     change (s+2+3/(x:ℝ)) * (2/3*(Real.log q+5/3)) + (Real.log x+1)+0.6 ≤ _
     calc
       _ ≤ (4*s)*(2/3*(l+5/3)) + (l+1) + 0.6 := by
-        gcongr <;> linarith
+        gcongr; linarith
       _ ≤ _ := by nlinarith
   have hpow3 : (x:ℝ)^((1:ℝ)/3) ≤ s := by
     dsimp [s]; rw [Real.sqrt_eq_rpow]
@@ -207,12 +207,12 @@ theorem explicitError_le (q x : ℕ) (hq : 0 < q) (hx : 144 ≤ x) :
     have hlog4 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)
     calc
       _ ≤ 3*(s+s+s*(2*l)) := by
-        gcongr <;> linarith
+        gcongr; linarith
       _ ≤ _ := by nlinarith
   have homega := omega_log_bound q hq
   have hom : (q.primeFactors.card:ℝ)*Real.log x ≤ 2*l^2 := by
     calc
-      _ ≤ (2*l)*l := by gcongr <;> linarith
+      _ ≤ (2*l)*l := by gcongr; linarith
       _ = _ := by ring
   change explicitError q x ≤ 200*s*l^2
   unfold explicitError
@@ -319,7 +319,7 @@ theorem card_divisors_pow_le (m k : ℕ) (hm : m ≠ 0) (hk : 0 < k) :
     m.divisors.card^k = ∏ p ∈ S, (m.factorization p+1)^k := by
       rw [Nat.card_divisors hm]
       simp [S, Finset.prod_pow]
-    _ ≤ ∏ p ∈ S, c p * p^(m.factorization p) := Finset.prod_le_prod' hlocal
+    _ ≤ ∏ p ∈ S, c p * p^(m.factorization p) := Finset.prod_le_prod hlocal
     _ = (∏ p ∈ S, c p) * m := by rw [Finset.prod_mul_distrib, hprod]
     _ ≤ divisorConstant k*m := Nat.mul_le_mul_right _ hc
 
@@ -374,10 +374,10 @@ end ESCDepthDivisorBounds
 /-!
 # ESC depth lower bound: finite sieve core and precise analytic interface
 
-WORK IN PROGRESS, NOT A COMPLETED FORMAL PROOF.
+This section supplies the finite sieve core for the conditional results below.
 This file makes Dirichlet GRH the sole explicit hypothesis of the target theorem.
 Historical note: revision 6 separated the AP-conditional finite sieve from its analytic input. The current file connects the analytic input to Dirichlet GRH below.
-This source has not been run through Lean in the authoring environment.
+The final endpoint theorem and its axiom audit appear at the end of this file.
 -/
 
 namespace ESCDepthMain
@@ -761,12 +761,12 @@ private theorem jacobi_neg_one_mod4 (b : ℕ) (hb : b % 2 = 1) :
   by_cases h : b % 4 = 3
   · have hc : (b : ZMod 4) = (3 : ZMod 4) :=
       (ZMod.natCast_eq_natCast_iff' b 3 4).2 (by simpa using h)
-    rw [hc, if_pos h]
+    rw [hc, ite_eq_left h]
     decide
   · have h1 : b % 4 = 1 := by omega
     have hc : (b : ZMod 4) = (1 : ZMod 4) :=
       (ZMod.natCast_eq_natCast_iff' b 1 4).2 (by simpa using h1)
-    rw [hc, if_neg h]
+    rw [hc, ite_eq_right h]
     decide
 
 /-- If 4a divides R+1, then a has Jacobi symbol +1 modulo R.
@@ -794,7 +794,7 @@ theorem jacobi_div_four_succ (R a : ℕ) (hR : R % 4 = 3)
     have hez : (a : ℤ) % 2 = 0 := by exact_mod_cast he
     have hhalf : (a : ℤ) / 2 = ((a/2 : ℕ) : ℤ) := by omega
     have h := jacobiSym.even_odd hez hr2
-    rw [hr8, if_neg (by decide), hhalf, hsmall] at h
+    rw [hr8, ite_eq_right (by decide), hhalf, hsmall] at h
     exact h.symm
   · have ha2 : a % 2 = 1 := by omega
     have hkz : (R : ℤ)+1 = 4*(a : ℤ)*(k : ℤ) := by exact_mod_cast hk
@@ -821,7 +821,7 @@ theorem witness_jacobi (p R : ℕ) (hw : Witness p R) :
   have ja := jacobi_div_four_succ R a hR ha hda
   have jt := jacobi_div_four_succ R t hR ht hdt
   have jn : jacobiSym (-1) R = -1 := by
-    rw [jacobi_neg_one_mod4 R (by omega), if_pos hR]
+    rw [jacobi_neg_one_mod4 R (by omega), ite_eq_left hR]
   obtain ⟨d, hd⟩ := hp
   have hdz : (p : ℤ)*(t : ℤ)+(a : ℤ) = (R : ℤ)*(d : ℤ) := by
     exact_mod_cast hd
@@ -1087,7 +1087,7 @@ private theorem pick_sublist {s qs : List ℕ} (h : Pick s qs) : s.Sublist qs :=
   induction h with
   | nil => exact List.Sublist.slnil
   | skip q _ ih => exact List.Sublist.cons q ih
-  | take q _ ih => exact List.Sublist.cons₂ q ih
+  | take q _ ih => exact List.Sublist.cons_cons q ih
 
 private theorem dvd_list_product (s : List ℕ) (q : ℕ) (hq : q ∈ s) : q ∣ s.prod := by
   induction s with
@@ -1141,7 +1141,7 @@ private theorem witness_coprime (p R : ℕ) (hw : Witness p R) : Nat.Coprime p R
   by_contra hn
   have hj := witness_jacobi p R hw
   have hR : R ≠ 0 := by have := hw.1; omega
-  letI : NeZero R := ⟨hR⟩
+  let : NeZero R := ⟨hR⟩
   have hz : jacobiSym (p : ℤ) R = 0 := by
     apply jacobiSym.eq_zero_iff_not_coprime.mpr
     simpa [Nat.Coprime, Int.gcd_natCast_natCast] using hn
@@ -1338,7 +1338,7 @@ private theorem intervalAP_card (L X Q a : ℕ) (hLX : L ≤ X) (ha : a < Q) :
     ext p
     simp only [U, V, primeWindow, Finset.mem_filter, Finset.mem_range, Finset.mem_union,
       Finset.mem_Ioc, Nat.mod_eq_of_lt ha]
-    by_cases hp : Nat.Prime p <;> by_cases hm : p % Q = a <;> (simp [hp, hm]; try omega)
+    by_cases hp : Nat.Prime p <;> by_cases hm : p % Q = a <;> (simp [hp, hm] <;> omega)
   have hd : Disjoint U V := by
     apply Finset.disjoint_left.mpr
     intro p hp hq
@@ -1647,7 +1647,7 @@ private theorem witness_mem_projectedPairClasses (p R q : ℕ)
     (hq : Nat.Prime q) (hd : q ∣ R) (hw : Witness p R) :
     p % q ∈ projectedPairClasses q R := by
   classical
-  letI : Fact (Nat.Prime q) := ⟨hq⟩
+  let : Fact (Nat.Prime q) := ⟨hq⟩
   obtain ⟨hR, a, t, ha, ht, hat, hpt⟩ := hw
   let m := (R+1)/4
   have hm0 : m ≠ 0 := by dsimp [m]; omega
@@ -2066,7 +2066,7 @@ private theorem growth_crt_error (K : ℝ) (hK : 0 < K) (X B y : ℕ)
     _ = (8*K*T^2)*Real.exp (17*T/32) := by
       rw [show 17*T/32 = T/32+T/2 by ring, Real.exp_add]; ring
     _ ≤ Real.exp (3*T/32)*Real.exp (17*T/32) := mul_le_mul_of_nonneg_right hsmall (by positivity)
-    _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+    _ = _ := by rw [← Real.exp_add]; congr 1; ring
 
 private theorem growth_main_lower (X y : ℕ) (T : ℝ) (hT : 0 < T)
     (hTX : T = Real.log (X:ℝ)) (hL : 2 ≤ X/2)
@@ -2092,7 +2092,7 @@ private theorem growth_main_lower (X y : ℕ) (T : ℝ) (hT : 0 < T)
   calc
     _ ≤ Real.exp (7*T/8)*Real.exp (T/32)*Real.exp (T/16) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hphile (by positivity)) hsmall (by positivity) (by positivity)
-    _ = Real.exp (31*T/32) := by rw [← Real.exp_add, ← Real.exp_add]; congr 1 <;> ring
+    _ = Real.exp (31*T/32) := by rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
     _ ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith)
 
 set_option maxHeartbeats 2500000 in
@@ -2202,7 +2202,7 @@ theorem concrete_growth_envelopes (A : ℝ) (hA : 0 < A) (hA2 : A < 2)
       calc
         _ = ((B:ℝ)^b)^2 := by
           rw [← Real.rpow_mul_natCast hBr.le]
-          congr 1 <;> norm_num <;> dsimp [b] <;> ring
+          congr 1; norm_num; dsimp [b]; ring
         _ ≤ _ := pow_le_pow_left₀ (Real.rpow_nonneg hBr.le b) hylo 2
     have hBeta : 4*C ≤ (B:ℝ)^eta := by
       apply hTeta.trans
@@ -2229,7 +2229,7 @@ theorem concrete_growth_envelopes (A : ℝ) (hA : 0 < A) (hA2 : A < 2)
     have ht := Real.rpow_le_rpow_of_exponent_le hT1 hrhalf
     have hroot' : (B:ℝ)^((1:ℝ)/2) ≤ 2*T^r := by
       apply hroot.trans
-      have ht' : T^(A*((1:ℝ)/2)) ≤ T^r := by convert ht using 2 <;> ring
+      have ht' : T^(A*((1:ℝ)/2)) ≤ T^r := by convert ht using 2; ring
       exact mul_le_mul h2 ht' (by positivity) (by norm_num)
     change mu ≤ 2*C₂*(B:ℝ)^((1:ℝ)/2) at h
     calc
@@ -2553,13 +2553,13 @@ theorem tent_error (X phi F0 F1 F2 E : ℝ)
   have h2' := abs_le.mp h2
   have heq : X^2/(2*phi) - 2*((3*X/4)^2/(2*phi)) +
       (X/2)^2/(2*phi) = X*(X/(16*phi)) := by
-    field_simp [ne_of_gt hphi] <;> ring
+    field_simp [ne_of_gt hphi]; ring
   have habs : |F0-2*F1+F2-X*(X/(16*phi))| ≤ 4*E := by
     rw [abs_le]
     constructor <;> linarith [h0'.1, h0'.2, h1'.1, h1'.2, h2'.1, h2'.2, heq]
   have hd : (F0-2*F1+F2)/X - X/(16*phi) =
       (F0-2*F1+F2-X*(X/(16*phi)))/X := by
-    field_simp [ne_of_gt hX] <;> ring
+    field_simp [ne_of_gt hX]
   rw [hd, abs_div, abs_of_pos hX]
   exact div_le_div_of_nonneg_right habs hX.le
 
@@ -2654,7 +2654,7 @@ private theorem integrated_Cesaro (X Q a Z : ℕ) (hZ : 0 < Z)
       have hpZ : p < Z := Finset.mem_range.mp (Finset.mem_filter.mp hp).1
       have hr : (p:ℝ) ≤ Z := by exact_mod_cast hpZ.le
       rw [max_eq_left (by linarith)]
-      field_simp [ne_of_gt hzr] <;> ring
+      field_simp [ne_of_gt hzr]
 
 private theorem integrated_Cesaro_error
     (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)
@@ -2662,7 +2662,7 @@ private theorem integrated_Cesaro_error
     (hZ : 144 ≤ Z) (hZX : Z ≤ X) :
     |integratedCount (fullPrimeClass X Q a) (fun p => Real.log p) (Z:ℝ) -
       (Z:ℝ)^2/(2*(Q.totient:ℝ))| ≤ (X:ℝ)*apError 200 X Q := by
-  letI : NeZero Q := ⟨ne_of_gt hQ⟩
+  let : NeZero Q := ⟨ne_of_gt hQ⟩
   have hu := (ZMod.isUnit_iff_coprime a Q).mpr hcop
   have h := ESCAnalyticBridge.primeCesaro_error hGRH hu Z hZ
   have hz : (0:ℝ) ≤ Z := by positivity
@@ -2672,7 +2672,7 @@ private theorem integrated_Cesaro_error
       (Z:ℝ)^2/(2*(Q.totient:ℝ)) =
       (Z:ℝ)*(ESCAnalyticBridge.primeCesaro Q (a:ZMod Q) Z -
         (Z:ℝ)/(2*(Q.totient:ℝ))) := by
-    field_simp [ne_of_gt hphi] <;> ring
+    field_simp [ne_of_gt hphi]
   rw [heq, abs_mul, abs_of_nonneg hz]
   have hE := error_mono 200 (by norm_num) (show 1 ≤ Z by omega) hZX hQ
   exact mul_le_mul (by exact_mod_cast hZX) (h.trans hE) (abs_nonneg _) (by positivity)
@@ -2730,7 +2730,7 @@ private theorem unscaled_window_error
   rw [window_tent_identity X Q a h4 hX]
   refine (tent_error (X:ℝ) (Q.totient:ℝ) _ _ _ _ hXr hphi h0 h1 h2).trans ?_
   have heq : 4*((X:ℝ)*apError 200 X Q)/(X:ℝ) = 4*apError 200 X Q := by
-    field_simp [ne_of_gt hXr] <;> ring
+    field_simp [ne_of_gt hXr]
   rw [heq]
 
 -- Normalization preserves the main term and hence reuses the old growth proof.
@@ -2781,7 +2781,7 @@ private theorem actual_window_error
   have h := unscaled_window_error hGRH X Q a h4 hL hQ ha hcop
   have hmain : scaleWeight X * ((X:ℝ)/(16*(Q.totient:ℝ))) = intervalLi (X/2) X/(Q.totient:ℝ) := by
     unfold scaleWeight
-    field_simp [ne_of_gt hX, ne_of_gt hphi] <;> ring
+    field_simp [ne_of_gt hX, ne_of_gt hphi]
   simp only [actualWeight, ← Finset.mul_sum]
   rw [← hmain, ← mul_sub, abs_mul, abs_of_nonneg hs0]
   calc
@@ -2843,7 +2843,7 @@ private theorem weighted_moment_from_GRH
   change |(∑ a ∈ S, f a) - (S.card:ℝ)*m| ≤ (S.card:ℝ)*apError 12800 X Q
   calc
     _ = |∑ a ∈ S, (f a-m)| := by rw [Finset.sum_sub_distrib]; simp
-    _ ≤ ∑ a ∈ S, |f a-m| := by first | exact Finset.abs_sum_le_sum_abs _ _ | exact abs_sum_le_sum_abs _ _
+    _ ≤ ∑ a ∈ S, |f a-m| := by exact Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a ∈ S, apError 12800 X Q := by
       apply Finset.sum_le_sum
       intro a ha
@@ -3048,7 +3048,7 @@ theorem quantitative_growth (A beta : ℝ) (hA : 0 < A)
       calc
         _ = ((B:ℝ)^b)^2 := by
           rw [← Real.rpow_mul_natCast hBr.le]
-          congr 1 <;> norm_num <;> dsimp [b] <;> ring
+          congr 1; norm_num; dsimp [b]; ring
         _ ≤ _ := pow_le_pow_left₀ (Real.rpow_nonneg hBr.le b) hylo 2
     have hBeta : 4*C ≤ (B:ℝ)^eta := by
       apply hTeta.trans
@@ -3075,7 +3075,7 @@ theorem quantitative_growth (A beta : ℝ) (hA : 0 < A)
     have ht := Real.rpow_le_rpow_of_exponent_le hT1 hrhalf
     have hroot' : (B:ℝ)^((1:ℝ)/2) ≤ 2*T^r := by
       apply hroot.trans
-      have ht' : T^(A*((1:ℝ)/2)) ≤ T^r := by convert ht using 2 <;> ring
+      have ht' : T^(A*((1:ℝ)/2)) ≤ T^r := by convert ht using 2; ring
       exact mul_le_mul h2 ht' (by positivity) (by norm_num)
     change mu ≤ 2*C₂*(B:ℝ)^((1:ℝ)/2) at h
     calc
@@ -3284,21 +3284,21 @@ private theorem count_scalar_lower (T U C V H e : ℝ)
     (4*T)*Real.exp (T-6*U) ≤ C*V-H*e := by
   have hCV : Real.exp (T-5*U) ≤ C*V := by
     calc
-      _ = Real.exp (T-2*U)*Real.exp (-3*U) := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = Real.exp (T-2*U)*Real.exp (-3*U) := by rw [← Real.exp_add]; congr 1; ring
       _ ≤ _ := mul_le_mul hC hV (Real.exp_pos _).le ((Real.exp_pos _).le.trans hC)
   have hHE : H*e ≤ Real.exp (T-6*U) := by
     calc
       _ ≤ Real.exp (T/16)*Real.exp (5*T/8) := mul_le_mul hHup heup he (by positivity)
-      _ = Real.exp (11*T/16) := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = Real.exp (11*T/16) := by rw [← Real.exp_add]; congr 1; ring
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
   have hhalf : 2*Real.exp (T-6*U) ≤ Real.exp (T-5*U) := by
     calc
       _ ≤ Real.exp U*Real.exp (T-6*U) := mul_le_mul_of_nonneg_right h2 (by positivity)
-      _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
   have hmain : 8*T*Real.exp (T-6*U) ≤ Real.exp (T-5*U) := by
     calc
       _ ≤ Real.exp U*Real.exp (T-6*U) := mul_le_mul_of_nonneg_right h8 (by positivity)
-      _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
   have hsub : H*e ≤ Real.exp (T-5*U)/2 := by linarith
   linarith
 
@@ -3337,7 +3337,7 @@ theorem depth_counting_multiples_four_external
     have h3 : 2*Real.exp (-3*U) ≤ Real.exp (-2*U) := by
       calc
         _ ≤ Real.exp U*Real.exp (-3*U) := mul_le_mul_of_nonneg_right h2 (by positivity)
-        _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+        _ = _ := by rw [← Real.exp_add]; congr 1; ring
     linarith
   have hcount : Real.exp (T-6*U) ≤ (S.card:ℝ) := by
     have hs := count_scalar_lower T U (concreteMain (X/2) X y)
@@ -3442,13 +3442,13 @@ theorem depth_counting_from_external_GRH
   have hdouble : 2*Real.exp (T-8*U) ≤ Real.exp (T-7*U) := by
     calc
       _ ≤ Real.exp U*Real.exp (T-8*U) := mul_le_mul_of_nonneg_right hExpU (by positivity)
-      _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
   have hfinal : Real.exp (T-8*U) ≤ (deepPrimes A X).card := by
     linarith [hcompare.trans (hlargeY.trans hround)]
   change (X:ℝ)*Real.exp (-8*U) ≤ _
   calc
     _ = Real.exp T * Real.exp (-8*U) := by rw [show Real.exp T = (X:ℝ) from Real.exp_log hXp]
-    _ = Real.exp (T-8*U) := by rw [← Real.exp_add]; congr 1 <;> ring
+    _ = Real.exp (T-8*U) := by rw [← Real.exp_add]; congr 1; ring
     _ ≤ _ := hfinal
 
 /-- The counting theorem in the original critical-strip GRH formulation. -/
@@ -3621,8 +3621,8 @@ theorem compatible_negative (B y q b : ℕ) (hq : Nat.Prime q) (hyq : y < q)
 theorem compatible_card_half (B y q : ℕ) (hq : Nat.Prime q) (hyq : y < q) :
     2*(compatibleClasses B y q).card ≤ q-1 := by
   classical
-  letI : Fact (Nat.Prime q) := ⟨hq⟩
-  letI : NeZero q := ⟨hq.ne_zero⟩
+  let : Fact (Nat.Prime q) := ⟨hq⟩
+  let : NeZero q := ⟨hq.ne_zero⟩
   let A := compatibleClasses B y q
   let S := A.image (fun b : ℕ => (b : ZMod q))
   have hinj : Set.InjOn (fun b : ℕ => (b : ZMod q)) ↑A := by
@@ -4019,7 +4019,7 @@ private theorem compatible_subset_pairCover (B K y q : ℕ) (hq : Nat.Prime q)
     (hK : ∀ n : ℕ, n^3 ≤ B^2 → n ≤ K) :
     compatibleClasses B y q ⊆ pairCover B K q := by
   classical
-  letI : Fact (Nat.Prime q) := ⟨hq⟩
+  let : Fact (Nat.Prime q) := ⟨hq⟩
   intro b hb
   obtain ⟨_,s,p,k,hs,hsy,hqs,hpk,hw,hmod⟩ := Finset.mem_filter.mp hb
   -- Extract the original witness, so that the same a,t are used throughout.
@@ -4150,11 +4150,11 @@ private theorem progression_weight (B z m s : ℕ) (hz : 1 ≤ z) (hm : 0 < m) :
     have hzR : (0:ℝ) < z := by exact_mod_cast (show 0 < z by omega)
     have hmR : (0:ℝ) < m := by exact_mod_cast hm
     by_cases hj : q/m=0
-    · simp only [f,hj,if_pos]
+    · simp only [f,hj,ite_eq_left]
       apply (div_le_div_iff₀ (by linarith : 0 < (q:ℝ)-1) hzR).2
       have hh : (z:ℝ)+1 ≤ q := by exact_mod_cast (show z+1 ≤ q by omega)
       linarith
-    · simp only [f,hj,if_neg]
+    · simp only [f,hj]
       have hjR : (0:ℝ) < (q/m:ℕ) := by exact_mod_cast (Nat.pos_of_ne_zero hj)
       have hmul : (m:ℝ)*(q/m:ℕ) ≤ (q:ℝ) := by
         exact_mod_cast (show m*(q/m) ≤ q by rw [Nat.mul_comm]; exact Nat.div_mul_le_self q m)
@@ -4165,14 +4165,14 @@ private theorem progression_weight (B z m s : ℕ) (hz : 1 ≤ z) (hm : 0 < m) :
     have hrange : Finset.range (B+1) = insert 0 (Finset.Icc 1 B) := by
       ext j; simp; omega
     rw [hrange,Finset.sum_insert (by simp)]
-    simp only [f,if_pos,eq_self]
+    simp only [f,ite_eq_left,eq_self]
     congr 1
     unfold harmonicReal
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
     have hj0 : j ≠ 0 := by have := (Finset.mem_Icc.mp hj).1; omega
-    simp only [hj0,if_false]
+    simp only [hj0,ite_false]
     ring
   change (∑ q ∈ P, _) ≤ _
   calc
@@ -4564,7 +4564,7 @@ private theorem bach_one_upper (hGRH : DirichletLNonvanishingRightOfHalf)
     simp [h1]
   · have h0 : ((1 : DirichletCharacter ℂ D) n) = 0 :=
       MulChar.map_nonunit _ (fun h => hc ((ZMod.isUnit_iff_coprime n D).1 h))
-    simp only [h0, Complex.zero_re, mul_zero, zero_mul]
+    simp only [h0, Complex.zero_re, mul_zero]
     positivity
 
 /-- Removing non-prime prime powers costs at most the upstream ppSum. -/
@@ -4580,7 +4580,7 @@ theorem primeTwist_difference {D : ℕ} [NeZero D]
   have hwc : (1-(n:ℂ)/x) = ((1-(n:ℝ)/x : ℝ):ℂ) := by push_cast; ring
   by_cases hp : n.Prime
   · simp [hp, vonMangoldt_apply_prime]
-  · simp only [hp, if_false, if_true, not_false_eq_true, sub_zero]
+  · simp only [hp, ite_false, ite_true, not_false_eq_true, sub_zero]
     rw [hwc, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
       Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hΛ, abs_of_nonneg hw0]
     have hχ := DirichletCharacter.norm_le_one χ (n : ZMod D)
@@ -4608,11 +4608,11 @@ theorem primeTwist_error (hGRH : DirichletLNonvanishingRightOfHalf)
       rw [show twistMain (1 : DirichletCharacter ℂ D) x = (x:ℂ)/2 by simp [twistMain]]
       have hre : bachSum (1 : DirichletCharacter ℂ D) x - (x:ℂ)/2 =
           (((bachSum (1 : DirichletCharacter ℂ D) x).re - (x:ℝ)/2 : ℝ):ℂ) := by
-        apply Complex.ext <;> simp [him, Complex.div_re, Complex.div_im] <;> ring
+        apply Complex.ext <;> simp [him]
       rw [hre, Complex.norm_real, Real.norm_eq_abs, abs_le]
       have hlogCard := mul_nonneg (show 0 ≤ (D.primeFactors.card:ℝ) by positivity) hl
       constructor <;> linarith
-    · rw [twistMain, if_neg hχ, sub_zero]
+    · rw [twistMain, ite_eq_right hχ, sub_zero]
       exact (BachSorenson.norm_bachSum_le_charBound hGRH χ hχ x hx).trans (by
         linarith [Real.sqrt_nonneg (x:ℝ), mul_nonneg (show 0 ≤ (D.primeFactors.card:ℝ) by positivity) hl])
   calc
@@ -4644,8 +4644,8 @@ private theorem lift_nat {Q D : ℕ} (hd : Q ∣ D)
 theorem liftQuadratic_apply {D q : ℕ} (hq : Nat.Prime q) (hd : q ∣ D)
     (n : ℕ) (hn : Nat.Coprime n D) :
     liftQuadratic hq hd (n : ZMod D) = (jacobiSym (n:ℤ) q : ℂ) := by
-  letI : Fact (Nat.Prime q) := ⟨hq⟩
-  letI : NeZero q := ⟨hq.ne_zero⟩
+  let : Fact (Nat.Prime q) := ⟨hq⟩
+  let : NeZero q := ⟨hq.ne_zero⟩
   unfold liftQuadratic
   rw [lift_nat hd _ n hn, MulChar.ringHomComp_apply]
   rw [← jacobiSym.legendreSym.to_jacobiSym q (n:ℤ)]
@@ -4732,8 +4732,8 @@ theorem quadratic_separation {D Q : ℕ} [NeZero D] (hd : Q ∣ D)
     Separates hd I ψ := by
   intro i hi
   obtain ⟨hip,hi2⟩ := hpr i hi
-  letI : Fact (Nat.Prime i) := ⟨hip⟩
-  letI : NeZero i := ⟨hip.ne_zero⟩
+  let : Fact (Nat.Prime i) := ⟨hip⟩
+  let : NeZero i := ⟨hip.ne_zero⟩
   have hc2 : ringChar (ZMod i) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; omega
   obtain ⟨b,hb⟩ := quadraticChar_exists_neg_one hc2
   have hb0 : b ≠ 0 := by intro h; rw [h,quadraticChar_zero] at hb; norm_num at hb
@@ -4776,8 +4776,8 @@ theorem quadratic_separation {D Q : ℕ} [NeZero D] (hd : Q ∣ D)
       simpa [legendreSym, hnZ] using hb
     rw [hL]; norm_num
   · intro j hj hji
-    letI : Fact (Nat.Prime j) := ⟨(hpr j hj).1⟩
-    letI : NeZero j := ⟨(hpr j hj).1.ne_zero⟩
+    let : Fact (Nat.Prime j) := ⟨(hpr j hj).1⟩
+    let : NeZero j := ⟨(hpr j hj).1.ne_zero⟩
     rw [hψ j hj, liftQuadratic_apply (hpr j hj).1 (hdiv j hj) n hnco,
       ← jacobiSym.legendreSym.to_jacobiSym j ((n:ℕ):ℤ)]
     simp [legendreSym, hncast j (hother i hi j hj hji)]
@@ -4893,9 +4893,9 @@ theorem mixed_pointwise {D Q : ℕ} [NeZero Q] [NeZero D]
     by_cases h : (n : ZMod Q) = a
     · simp [hn,h]
     · have h' : a ≠ (n : ZMod Q) := Ne.symm h
-      simp [hn,h,h']
+      simp [h, h']
   · have hu : ¬ IsUnit (n : ZMod D) := fun h => hn ((ZMod.isUnit_iff_coprime n D).mp h)
-    simp only [hn, false_and, if_false]
+    simp only [hn, false_and, ite_false]
     apply Finset.sum_eq_zero
     intro χ hχ
     apply Finset.sum_eq_zero
@@ -4949,10 +4949,10 @@ theorem mixedMoment_eq_primeSum {D Q : ℕ} [NeZero Q] [NeZero D]
     ring
   rw [hf, mixed_pointwise hd a ha I ψ n]
   by_cases h : Nat.Coprime n D ∧ (n:ZMod Q)=a
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     unfold normalizer
     push_cast
-    field_simp [hphi,htwo] <;> ring
+    field_simp [hphi,htwo]
   · simp [h]
 
 /-- On units, the normalized quadratic product is exactly a Boolean mask. -/
@@ -4968,7 +4968,7 @@ private theorem quadratic_mask {D : ℕ} [NeZero D] (I : Finset ℕ)
     intro i hi
     rw [hψ i hi, liftQuadratic_apply (hpr i hi).1 (hdiv i hi) n hn]
   by_cases h : ∀ i ∈ I, jacobiSym (n:ℤ) i = 1
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hp : (∏ i ∈ I, (1+ψ i (n:ZMod D))) = ∏ _i ∈ I, (2:ℂ) := by
       apply Finset.prod_congr rfl
       intro i hi
@@ -4976,11 +4976,11 @@ private theorem quadratic_mask {D : ℕ} [NeZero D] (I : Finset ℕ)
       norm_num
     rw [hp,Finset.prod_const]
     exact div_self (pow_ne_zero _ (by norm_num))
-  · rw [if_neg h]
-    push_neg at h
+  · rw [ite_eq_right h]
+    push Not at h
     obtain ⟨i,hi,hne⟩ := h
-    letI : Fact (Nat.Prime i) := ⟨(hpr i hi).1⟩
-    letI : NeZero i := ⟨(hpr i hi).1.ne_zero⟩
+    let : Fact (Nat.Prime i) := ⟨(hpr i hi).1⟩
+    let : NeZero i := ⟨(hpr i hi).1.ne_zero⟩
     have hnc : Nat.Coprime n i := hn.coprime_dvd_right (hdiv i hi)
     have hunit := (ZMod.isUnit_iff_coprime n i).mpr hnc
     have hq := quadraticChar_dichotomy hunit.ne_zero
@@ -5029,17 +5029,17 @@ theorem maskedCesaro_error (hGRH : DirichletLNonvanishingRightOfHalf)
     intro n hn
     by_cases hp : n.Prime
     · by_cases hc : Nat.Coprime n D ∧ (n:ZMod Q)=a
-      · rw [if_pos hp,if_pos hc,quadratic_mask I hpr hdiv ψ hψ n hc.1]
+      · rw [ite_eq_left hp,ite_eq_left hc,quadratic_mask I hpr hdiv ψ hψ n hc.1]
         by_cases hm : ∀ i ∈ I, jacobiSym (n:ℤ) i = 1
-        · rw [if_pos hm, if_pos (show n.Prime ∧ Nat.Coprime n D ∧ (n:ZMod Q)=a ∧ _ from ⟨hp,hc.1,hc.2,hm⟩)]
+        · rw [ite_eq_left hm, ite_eq_left (show n.Prime ∧ Nat.Coprime n D ∧ (n:ZMod Q)=a ∧ _ from ⟨hp,hc.1,hc.2,hm⟩)]
           simp
         · have hbad : ¬ (n.Prime ∧ Nat.Coprime n D ∧ (n:ZMod Q)=a ∧
                 ∀ i ∈ I, jacobiSym (n:ℤ) i = 1) := fun hh => hm hh.2.2.2
-          rw [if_neg hm, if_neg hbad]
+          rw [ite_eq_right hm, ite_eq_right hbad]
           simp
       · have hbad : ¬ (n.Prime ∧ Nat.Coprime n D ∧ (n:ZMod Q)=a ∧
               ∀ i ∈ I, jacobiSym (n:ℤ) i = 1) := fun hh => hc ⟨hh.2.1,hh.2.2.1⟩
-        rw [if_pos hp, if_neg hc, if_neg hbad]
+        rw [ite_eq_left hp, ite_eq_right hc, ite_eq_right hbad]
         simp
     · simp [hp]
   rw [heq] at h
@@ -5085,7 +5085,7 @@ theorem maskedCesaro_product_error (hGRH : ESCDepthMain.DirichletGRH)
     dsimp [D]
     exact Nat.mul_pos (Nat.pos_of_ne_zero (NeZero.ne Q))
       (Finset.prod_pos fun i hi => (hpr i hi).1.pos)
-  letI : NeZero D := ⟨hD.ne'⟩
+  let : NeZero D := ⟨hD.ne'⟩
   have hd : Q ∣ D := dvd_mul_right _ _
   have hsplit : ∀ i ∈ I, D = (Q * ∏ j ∈ I.erase i, j)*i := by
     intro i hi
@@ -5185,7 +5185,7 @@ private theorem coprime_list_product (q : ℕ) (s : List ℕ)
 
 private theorem compatible_reduced (B y q : ℕ) (hq : Nat.Prime q) (hyq : y < q)
     (a : ℕ) (ha : a ∈ compatibleClasses B y q) : Nat.Coprime a q := by
-  letI : NeZero q := ⟨hq.ne_zero⟩
+  let : NeZero q := ⟨hq.ne_zero⟩
   by_contra h
   have hz : jacobiSym (a:ℤ) q = 0 := by
     apply jacobiSym.eq_zero_iff_not_coprime.mpr
@@ -5409,7 +5409,7 @@ private theorem integrated_masked (D Q a : ℕ) (I : Finset ℕ) (X Z : ℕ)
       have hpZ : p < Z := Finset.mem_range.mp (Finset.mem_filter.mp hp).1
       have hr : (p:ℝ) ≤ Z := by exact_mod_cast hpZ.le
       rw [max_eq_left (by linarith)]
-      field_simp [ne_of_gt hzr] <;> ring
+      field_simp [ne_of_gt hzr]
 
 private theorem integrated_masked_error (hGRH : DirichletGRH)
     (Q a : ℕ) [NeZero Q] (I : Finset ℕ)
@@ -5487,7 +5487,7 @@ theorem masked_tent_error (hGRH : DirichletGRH)
   rw [half_cast X h4] at h2
   rw [window_identity _ _ _ _ X h4]
   refine (tent_error (X:ℝ) (normalizer Q I) _ _ _ _ hXr hphi h0 h1 h2).trans ?_
-  rw [show 4*((X:ℝ)*apError 200 X D)/(X:ℝ) = 4*apError 200 X D by field_simp [hXr.ne'] <;> ring]
+  rw [show 4*((X:ℝ)*apError 200 X D)/(X:ℝ) = 4*apError 200 X D by field_simp [hXr.ne']]
 
 private def candidate (M : ℕ) (I : Finset ℕ) (X : ℕ) : Finset ℕ :=
   maskedWindow (M * ∏ i ∈ I,i) M 1 I X
@@ -5560,9 +5560,9 @@ private theorem moment_partition (X B y M : ℕ) (I : Finset ℕ) (s : List ℕ)
     tauto
   by_cases h1 : maskPred (M * ∏ i ∈ I,i) M 1 I p
   · by_cases h2 : ∀ q ∈ s,bad B y p q = true
-    · rw [if_pos h1, if_pos h2, if_pos (he3.mpr ⟨h1,h2⟩), mul_one]
-    · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 (he3.mp h).2), mul_zero]
-  · rw [if_neg h1, if_neg (fun h => h1 (he3.mp h).1)]
+    · rw [ite_eq_left h1, ite_eq_left h2, ite_eq_left (he3.mpr ⟨h1,h2⟩), mul_one]
+    · rw [ite_eq_left h1, ite_eq_right h2, ite_eq_right (fun h => h2 (he3.mp h).2), mul_zero]
+  · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (he3.mp h).1)]
 
 private def mainTerm (X M : ℕ) (I : Finset ℕ) : ℝ := (X:ℝ)/(16*normalizer M I)
 
@@ -5582,7 +5582,7 @@ theorem compatible_moment_GRH (hGRH : DirichletGRH)
   let D := Q * ∏ i ∈ I,i
   let S := crtClasses B y M s
   have hQ : 0 < Q := modulus_pos M hM s (fun q hq => (hpr q hq).1)
-  letI : NeZero Q := ⟨hQ.ne'⟩
+  let : NeZero Q := ⟨hQ.ne'⟩
   have hcop : ∀ i ∈ I, Nat.Coprime Q i := by
     intro i hi
     apply Nat.Coprime.symm
@@ -5604,14 +5604,14 @@ theorem compatible_moment_GRH (hGRH : DirichletGRH)
     change _ / (16*((M.totient:ℝ)*2^I.card)) * _ = _
     -- factor out X/(16*2^|I|) before using the exact CRT density.
     calc
-      _ = ((X:ℝ)/(16*2^I.card)) * ((1/(M.totient:ℝ))*prodMoment (compatibleWeight B y) s) := by field_simp [hh.ne',htwo.ne'] <;> ring
+      _ = ((X:ℝ)/(16*2^I.card)) * ((1/(M.totient:ℝ))*prodMoment (compatibleWeight B y) s) := by field_simp [hh.ne',htwo.ne']
       _ = ((X:ℝ)/(16*2^I.card)) * ((S.card:ℝ)/(Q.totient:ℝ)) := by rw [← hden]
-      _ = _ := by field_simp [hq.ne',htwo.ne'] <;> ring
+      _ = _ := by field_simp [hq.ne',htwo.ne']
   rw [hmain]
   change |(∑ a ∈ S,f a) - (S.card:ℝ)*m| ≤ (S.card:ℝ)*(4*apError 200 X D)
   calc
     _ = |∑ a ∈ S,(f a-m)| := by rw [Finset.sum_sub_distrib]; simp
-    _ ≤ ∑ a ∈ S,|f a-m| := by first | exact Finset.abs_sum_le_sum_abs _ _ | exact abs_sum_le_sum_abs _ _
+    _ ≤ ∑ a ∈ S,|f a-m| := by exact Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _a ∈ S,4*apError 200 X D := by
       apply Finset.sum_le_sum
       intro a ha
@@ -5800,7 +5800,7 @@ theorem count_of_budget (hGRH : DirichletGRH) (delta : ℝ) (X : ℕ)
     have h2 : 2*Real.exp (-3*b.U) ≤ Real.exp (-2*b.U) := by
       calc
         _ ≤ Real.exp b.U*Real.exp (-3*b.U) := mul_le_mul_of_nonneg_right b.h2 (by positivity)
-        _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+        _ = _ := by rw [← Real.exp_add]; congr 1; ring
     linarith
   have hs := scalar_endpoint (Real.log (X:ℝ)) b.U (mainTerm X b.M b.I)
     (trunc (b.qs.map (compatibleWeight b.B b.y)) (2*b.n+1)) (termCount b.qs (2*b.n+1)) b.e
@@ -5829,12 +5829,12 @@ theorem endpoint_counting_four_from_growth (hGRH : DirichletGRH)
       Real.exp (Real.log (X:ℝ)-6*(C*Real.log (X:ℝ)/(Real.log (Real.log (X:ℝ)))^(delta/2))) := by
     calc
       _ = Real.exp (Real.log (X:ℝ))*Real.exp (-6*C*Real.log (X:ℝ)/(Real.log (Real.log (X:ℝ)))^(delta/2)) := by rw [Real.exp_log hp]
-      _ = _ := by rw [← Real.exp_add]; congr 1 <;> ring
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
   have hmul : (X:ℝ)*Real.exp (-6*C*Real.log (X:ℝ)/(Real.log (Real.log (X:ℝ)))^(delta/2)) ≤
       Real.exp (Real.log (X:ℝ)-6*b.U) := by
     rw [hh]
     exact Real.exp_le_exp.mpr (by linarith)
-  convert hmul.trans (count_of_budget hGRH delta X h4 b) using 2 <;> ring
+  convert hmul.trans (count_of_budget hGRH delta X h4 b) using 2; ring
 
 
 /-! ## Concrete parameter construction: use Chebyshev, not factorial growth. -/
@@ -5956,7 +5956,7 @@ private theorem log_class_error (X B y M : ℕ) (I : Finset ℕ) (s : List ℕ)
     exact one_le_mul_of_one_le_of_one_le h1 h2)
   have hsqrt : Real.sqrt (X:ℝ) = Real.exp (T/2) := by
     rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hXp]
-    congr 1 <;> ring
+    congr 1; ring
   have he : 4*apError 200 X D ≤ 200000*T^4*Real.exp (T/2) := by
     unfold apError
     rw [hsqrt]
@@ -5969,7 +5969,7 @@ private theorem log_class_error (X B y M : ℕ) (I : Finset ℕ) (s : List ℕ)
       mul_le_mul hc he (by unfold apError; positivity) (by positivity)
     _ ≤ Real.exp (T/64)*(Real.exp (T/16)*Real.exp (T/2)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hpoly (by positivity)) (by positivity)
-    _ = Real.exp (37*T/64) := by rw [← Real.exp_add,← Real.exp_add]; congr 1 <;> ring
+    _ = Real.exp (37*T/64) := by rw [← Real.exp_add,← Real.exp_add]; congr 1; ring
     _ ≤ _ := Real.exp_le_exp.mpr (by dsimp [T]; linarith)
 
 private theorem main_budget (X M : ℕ) (I : Finset ℕ) (hX : 0 < X) (hM : 1 < M) (U : ℝ)
@@ -6246,7 +6246,7 @@ theorem endpoint_budget_growth : EndpointBudgetGrowth := by
       apply (div_eq_iff (pow_ne_zero _ htrp.ne')).2
       linarith only [hh, mul_comm (t^(1-delta)) ((t^r)^2)]
     calc
-      _ = T^2*(t/(t^r)^2) := by field_simp [htrp.ne'] <;> ring
+      _ = T^2*(t/(t^r)^2) := by field_simp [htrp.ne']
       _ = _ := by rw [hquot]
   let e := Real.exp (5*T/8)
   refine ⟨{
