@@ -12,6 +12,11 @@ lower bound of logarithmic order under GRH for the same modulus.
 The result is a lower bound for this search under GRH, not a proof or
 disproof of the Erdős–Straus conjecture, and it does not establish A = 2.
 
+## Preprint
+
+[Read the preprint (PDF)](preprint/erdos-straus-depth.pdf), by Teruaki Murakami,
+December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
+
 ## Reproduce the Lean check
 
 Use Lean 4.36.0 (set by the dependency's lean-toolchain file), with Lake
