@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\U}{\mathcal U}
+\title[Stretched-exponential Type II search depth]{Stretched-exponential lower bounds for Type II search depth in the Erd\H{o}s--Straus equation}
+\author{Teruaki Murakami}
+\date{December 8, 2026}
+\subjclass[2020]{11D68, 11N13, 11N36}
+\keywords{Erd\H{o}s--Straus equation, Type II solutions, Dirichlet GRH, sieve, Boolean Fourier analysis}
+\begin{document}
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+For each fixed \(0<\alpha<1/83\), we show that every sufficiently large interval \((X/2,X]\) contains at least \(X\exp(-C_\alpha(\log X)^{42\alpha})\) primes \(p\equiv1\bmod840\) for which every Type II witness modulus exceeds \(\exp((\log p)^\alpha)\).
+We first condition the Chinese remainder model on a reduced residue class chosen by a decreasing potential, then apply a local lemma. A Boolean encoding and a low-degree polynomial transfer this survival bound from the model to primes, using a smoothed progression estimate under GRH.
+The counting theorem is formalized in Lean~4 with Dirichlet GRH as its only additional mathematical hypothesis.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The Erd\H{o}s--Straus conjecture asserts that \(4/n\) is a sum of three positive unit fractions for every \(n\ge2\). For primes, solutions are commonly organized according to how many denominators are divisible by the prime; Type~II refers to the case of two such denominators. See Elsholtz and Tao \cite{et} for the Type~I/II distinction and the counting problem for solutions. We study how large a modulus must be before it can certify a Type~II solution by a congruence criterion.
+\begin{definition}\label{def:w}
+For a positive integer \(p\), a \emph{Type II witness modulus} is a positive integer \(R\equiv3\bmod4\) for which there are positive integers \(a,t\) satisfying
+\[
+ at\mid (R+1)/4,\qquad R\mid pt+a.
+\]
+Let \(G_B(p)\) be the indicator of the absence of any such \(R\le B\).
+\end{definition}
+This \(R\) is the divisor \(s\) in Dahan's criterion \cite[Theorem~3.9(ii)]{dahan}, after relabeling the two parameters. It is not the denominator shift, nor is the bound on \(R\) the same as bounding both parameters in that criterion. In particular, a lower bound for this search does not assert the absence of Type~II solutions. Dahan's work \cite{dahan,dahancomposite} studies other quantitative sieve questions, including searches with the two parameters bounded and upper bounds on exceptional sets. The question here is a lower bound on the number of primes avoiding all small witness moduli, including composite moduli.
+\begin{theorem}\label{th:main}
+Assume Dirichlet GRH. Fix \(0<\alpha<1/83\). There exist \(C_\alpha>0\) and \(X_\alpha\in\N\) such that for each integer \(X\ge X_\alpha\) at least
+\[
+ X\exp\!\left(-C_\alpha(\log X)^{42\alpha}\right)
+\]
+primes \(p\in(X/2,X]\) satisfy \(p\equiv1\bmod840\), and every Type~II witness modulus at any such \(p\) exceeds \(\exp((\log p)^\alpha)\).
+\end{theorem}
+\begin{corollary}
+For \(\alpha=1/100\) the exponent in the counting loss is \(21/50\).
+For each fixed admissible \(\alpha\), the count is at least \(X^{1-o(1)}\).
+Also \(\exp((\log p)^\alpha)\) eventually exceeds \((\log p)^A\) for every fixed \(A>0\).
+\end{corollary}
+For the same witness modulus, Dahan \cite[Theorem~9.7(a)]{dahancomposite} proves a logarithmic lower bound along an infinite sequence of primes, with coefficient \(1/5-o(1)\) unconditionally and \(1/2-o(1)\) under GRH. The companion Lean endpoint theorem \cite{code}, also under Dirichlet GRH, gives a lower bound of
+\[
+ X\exp\!\left(-C_\delta\frac{\log X}{(\log\log X)^{\delta/2}}\right)
+\]
+for the count in \((X/2,X]\) at the smaller depth \((\log p)^2(\log\log p)^{1-\delta}\), for each fixed \(0<\delta\le1\). The exponent \(2\) there is a power of \(\log p\), not the stretched-exponential parameter \(\alpha\). Theorem~\ref{th:main} gives a larger depth and, for fixed admissible parameters, a stronger lower bound on the count. It does not reach \(\alpha=1/83\) or assert a positive proportion of primes.
+
+\section{Witness classes and an initial density bound}
+Write \(\omega(R)\) for the number of distinct prime divisors, \(\tau(R)\) for the divisor function, and \(\varphi(R)\) for the totient. Let \(W_R\) be the set of classes modulo \(R\) satisfying the witness condition. For \(R\equiv3\bmod4\), put \(n_R=(R+1)/4\).
+\begin{lemma}\label{lem:jac}
+If \(r\bmod R\) belongs to \(W_R\), then \(r\) is a unit modulo \(R\) and \(\left(\frac rR\right)=-1\).
+Moreover, \(|W_R|\le \tau(n_R)^2\).
+\end{lemma}
+\begin{proof}
+If \(d\mid n_R\), then \(R\equiv-1\bmod4d\), so \(\gcd(d,R)=1\) and \((d/R)=1\). Indeed, for each odd prime \(\ell\mid d\), quadratic reciprocity gives \((\ell/R)=(R/\ell)(-1)^{(\ell-1)/2}=1\) since \(R\equiv3\bmod4\) and \(R\equiv-1\bmod\ell\); if \(2\mid d\), then \(R\equiv7\bmod8\) and \((2/R)=1\). Hence \(rt\equiv-a\bmod R\) implies \((r/R)=( {-1}/R)=-1\). Each pair of divisors \(a,t\) of \(n_R\) determines at most one \(r\bmod R\), since \(t\) is invertible. This proves the estimate, allowing pairs that fail \(at\mid n_R\).
+\end{proof}
+Set \(\ell_B=1+\log B\). The initial density bound, including a factor for conditioning on the class \(1\bmod840\), is
+\begin{equation}\label{eq:density}
+ 840\sum_{\substack{R\le B\\R\equiv3\ (4)}}4^{\omega(R)}
+                  \frac{|W_R|}{\varphi(R)} \ \le 840\ell_B^{40}.
+\end{equation}
+To see this, use \(R/\varphi(R)\le 2^{\omega(R)}\le\tau(R)\) and Lemma~\ref{lem:jac}. The summand without \(840\) is at most \(\tau(R)^3\tau(n_R)^2/R\). For \(j\ge0\) the harmonic moment satisfies
+\[
+ \sum_{n\le B}\frac{\tau(n)^j}{n}\le\ell_B^{2^j}.
+\]
+This follows by induction: \(h_j(n)=\tau(n)^j/n\) satisfies \(h_{j+1}\le h_j*h_j\), since for every factorization \(de=n\) one has \(\tau(n)\le\tau(d)\tau(e)\); the initial harmonic sum is at most \(\ell_B\). Cauchy--Schwarz yields the power \(40=(64+16)/2\) from the sixth and fourth moments. In the fourth moment one can replace \(1/R\) by \(1/n_R\), because \(n_R\le R\) and \(R\mapsto n_R\) is injective on the moduli being summed.
+
+\section{Conditioning the Chinese remainder model}
+Let \(L_B=\lcm(1,\dots,B)\), and take \(B\ge840\). The unit group of \(L_B\) is the product of the unit groups at the prime powers \(d_q=q^{\lfloor\log B/\log q\rfloor}\). The event \(E_R=\{r\bmod R\in W_R\}\) depends only on the blocks indexed by primes dividing \(R\). Put \(H=840\ell_B^{40}\).
+\begin{lemma}\label{lem:crt}
+One can fix a collection of full prime-power blocks and a unit \(b\bmod M\), where \(M\) is their product, so that
+\[
+ 840\mid M,\qquad b\equiv1\bmod840,\qquad \log M\le204H\ell_B^2,
+\]
+and
+\[
+ \Prob(G_B(r)=1\mid r\equiv b\bmod M)\ge e^{-4H}.
+\]
+The probability is for a uniform unit modulo \(L_B\).
+\end{lemma}
+\begin{proof}
+Condition first on \(1\bmod840\). For each \(R\), the conditional probability of \(E_R\) is at most \(840|W_R|/\varphi(R)\), since the conditioning event has measure \(1/\varphi(840)\). Next fix the full blocks \(2,3,5,7\), choosing a lift with potential at most its average when weighted by \(4^{\omega(R)}\). Every such lift is square modulo each of \(3,5,7\) and is \(1\bmod8\). These four blocks cost at most \(4\log B\) in \(\log M\).
+    
+At any stage let \(U_R\) be the free prime blocks on which \(E_R\) can depend, \(u_R=\Prob(E_R)\) in the current product model, and put
+\[
+ \Phi=\sum_R 4^{|U_R|}u_R,\qquad
+ \lambda_q=\sum_{R:\,q\in U_R}4^{|U_R|}u_R.
+\]
+Initially \(\Phi\le H\), by \eqref{eq:density}. If \(\lambda_q>1/(64\ell_B)\), fix this block at a unit which is a quadratic residue modulo \(q\). All such \(q\) are odd. Half of the available units have this property, so averaging over this half multiplies each affected \(u_R\) by at most \(2\), while the factor \(4^{|U_R|}\) drops by \(4\). Unaffected events do not change. Some choice therefore decreases \(\Phi\) by at least \(\lambda_q/2\). Positivity of \(\Phi\) bounds the number of iterations by \(128H\ell_B\), and the initial and subsequent block costs are bounded by \(204H\ell_B^2\).
+
+In the terminal product model, an event with no free blocks is impossible by Lemma~\ref{lem:jac}, since all its odd prime factors are fixed at quadratic residues. All other \(u_R\) are at most \(1/(64\ell_B)\); and the sum of probabilities of the neighbors of \(E_R\) in the dependency graph (join events sharing a free block) is at most \(|U_R|/(64\ell_B)\le1/4\), using \(|U_R|\le 2\log B\). Apply the asymmetric local lemma with \(x_R=2u_R\). Indeed, \(\prod_{S\sim R}(1-2u_S)\ge1-2\sum_{S\sim R}u_S\ge1/2\). Its product lower bound for avoidance is \(\prod_R(1-2u_R)\ge \exp(-4\sum_R u_R)\ge e^{-4H}\), using \(u_R\le1/4\) and \(\sum_R u_R\le\Phi\le H\).
+\end{proof}
+
+\section{A Boolean model and a one-sided polynomial}
+Fix the class from Lemma~\ref{lem:crt}; write \(d_i\) for the free prime powers. There are \(n\le B\) free blocks. For each \(i\) encode units modulo \(d_i\) by a surjection \(g_i:\{0,1\}^t\to(\mathbb Z/d_i\mathbb Z)^\times\) with fibers whose sizes differ by at most one. For example, index the units and assign the \(2^t\) binary strings consecutively in nearly equal groups. Choose \(t=\lceil (10H+2\log(2B))/\log 2\rceil\); then \(t=O(H+\log B)\).
+The model distribution \(\nu\) draws a unit independently in each block and then chooses a uniform string in its fiber. If the cube-uniform distribution is \(U\), this gives
+\begin{equation}\label{eq:ratio}
+ \nu(x)\le(1+\eps)U(x),\qquad \eps=e^{-10H}.
+\end{equation}
+Indeed \(j_i=\varphi(d_i)\le B\) and each fiber has size at least \(2^t/j_i-1\). The single-block density ratio is at most \((1-B/2^t)^{-1}\), and \(B/2^t\le \eps/(4B)\). Thus the total ratio is at most \(\exp(\eps/2)\le1+\eps\).
+
+There is a conjunctive normal form \(F\) (taking values \(0,1\)) which equals \(G_B\) on the decoded CRT class: for each \(R\) and each forbidden bit pattern on its free blocks, include the clause which rejects that pattern. Any extension of the pattern determines \(r\bmod R\), so acceptance is independent of how a class is represented. With \(m\) clauses and \(N=nt\) bits we have
+\begin{equation}\label{eq:formula}
+ \log(m+2)\ll (H+\ell_B)\ell_B,\qquad N\ll B(H+\ell_B),\qquad
+ \E_\nu F\ge e^{-4H}.
+\end{equation}
+For the size bound, each \(R\) reads at most \(2\log B\) blocks, hence contributes at most \(2^{2t\log B}\) clauses, and there are at most \(B\) moduli.
+
+The Bazzi--Razborov theorem for DNFs, applied to \(1-F\), gives a multilinear Fourier polynomial \(P\) such that
+\begin{equation}\label{eq:br}
+ P\le F,\quad \E_U(F-P)\le\eps,\qquad
+ k=\deg P\ll\bigl(\log(m+2)+\log(1/\eps)\bigr)^2.
+\end{equation}
+Here we use the one-sided sandwich formulation of bounded-independence fooling \cite{bazzi,razborov}. Equivalently, finite linear-programming duality maximizes \(\E_U P\) among degree-\(k\) polynomials minorizing \(F\), with dual the minimum expectation of \(F\) among probability measures with the uniform moments through degree \(k\). The constructive Lean development obtains the required sandwich via a quantitative DNF Fourier tail bound of Linial--Mansour--Nisan type \cite{lmn}. Writing \(P=\sum_S \widehat P(S)\chi_S\), where \(\chi_S\) is the Boolean parity on \(S\), we have \(|\widehat P(S)|\le \E_U|P|\le1+\eps\le2\), since \(|P|\le F+(F-P)\). In particular,
+\begin{equation}\label{eq:l1}
+ \|\widehat P\|_1\le 2(N+1)^k.
+\end{equation}
+
+\section{Smoothed prime moments and counting}
+Assume Dirichlet GRH, meaning all zeros in the open critical strip of the Dirichlet \(L\)-functions lie on its critical line. For \(Y\) divisible by \(4\), define the tent
+\[
+ T_Y(u)=(Y-u)_+-2(3Y/4-u)_++(Y/2-u)_+.
+\]
+It is nonnegative, supported on \([Y/2,Y]\), with area \(Y^2/16\). The following smoothed, prime-only progression estimate is the analytic input:
+\begin{equation}\label{eq:ap}
+ \sum_{\substack{Y/2<p\le Y\\p\equiv a\bmod Q}}
+       \log p\,T_Y(p)/Y
+   =\frac{Y}{16\varphi(Q)}+O\big(\sqrt{Y}\log^2(2YQ)\big)
+   \quad(\gcd(a,Q)=1).
+\end{equation}
+For completeness, one may use the standard GRH progression estimate for the von Mangoldt sum, \(\psi(u;Q,a)=u/\varphi(Q)+O(\sqrt u\log^2(2uQ))\), obtained by the Dirichlet explicit formula and character orthogonality (see also Bach and Sorenson \cite{bs} for the smoothed analytic method). Removing prime powers costs \(O(\sqrt u\log^2(2u))\) by summing over exponents. Partial summation against \(T_Y/Y\), whose total variation is at most \(1/2\), gives \eqref{eq:ap}. The formal version instead uses the explicitly bounded tent estimate imported from the endpoint project, formed from three integrated weights; see the certification notes below.
+
+For integer \(X\), take \(Y=4\lfloor X/4\rfloor\) and suppose \(B<X/2\). Give each prime \(X/2<p\le X\) with \(p\equiv b\bmod M\) weight
+\[
+ \frac{16\varphi(M)}{Y}\frac{\log p\,T_Y(p)}{Y}.
+\]
+Lift this weight to the cube by a uniform choice of string representing \(p\bmod d_i\) in each block. This defines a nonnegative finite measure \(\mu\), not assumed to have mass one. The lifting makes sense since \(p>B\) and \(d_i\le B\).
+
+Take any \(\chi_S\) with \(|S|\le k\) and let \(I\) be the set of blocks it reads. The conditional average of \(\chi_S\) given the corresponding free residues has absolute value at most \(1\). Write it as a function of those residues and group the sum over primes by classes modulo \(Q=M\prod_{i\in I}d_i\le MB^k\). There are \(\prod_{i\in I}\varphi(d_i)\le B^k\) classes, each with main-term weight
+\[
+ \frac{16\varphi(M)}{Y}\frac{Y}{16\varphi(Q)}
+     =\frac1{\prod_{i\in I}\varphi(d_i)}.
+\]
+This is exactly the model weight on that tuple. The discrepancy is bounded by summing \eqref{eq:ap} and allowing for at most three omitted integers below \(X/2\) in the \(Y\)-window. Thus uniformly for \(|S|\le k\),
+\begin{equation}\label{eq:moment}
+ |\E_\mu\chi_S-\E_\nu\chi_S|
+ \ll\frac{MB^k}{\sqrt X}\big(1+\log(2XMB^k)\big)^2 =: O(e).
+\end{equation}
+Here \(\E_\mu\) denotes integration, not normalization. By \eqref{eq:ratio}, \eqref{eq:br} and the coefficient bound,
+\begin{equation}\label{eq:transfer}
+ \E_\mu F\ge \E_\mu P
+ \ge e^{-4H}-(1+\eps)\eps-O\big(\|\widehat P\|_1e\big).
+\end{equation}
+The pointwise inequality gives the first step for this nonnegative measure, regardless of its total mass.
+
+Put \(L=\log X\) and \(B=\lfloor\exp(L^\alpha)\rfloor\). Then \(840\le B<X/2\) eventually. From \eqref{eq:density}--\eqref{eq:l1}, the growth bounds are
+\[
+ \begin{gathered}
+ H=O(L^{40\alpha}),\quad \log M=O(L^{42\alpha}),\quad
+ \log(m+2)=O(L^{41\alpha}),\\
+ k=O(L^{82\alpha}),\quad \log(N+1)=O(L^\alpha).
+ \end{gathered}
+\]
+Consequently \(\log(MB^k)=O(L^{83\alpha})\) and
+\(\|\widehat P\|_1 e\le \exp(-L/2+O(L^{83\alpha}+\log L))\). Since \(83\alpha<1\), the total error in \eqref{eq:transfer} is eventually at most \(\tfrac12 e^{-4H}\). The arithmetic loss therefore depends on \(83\alpha\), whereas the counting loss below depends on \(42\alpha\).
+
+Each surviving prime has \(G_B(p)=1\) and \(p\equiv1\bmod840\). Any witness is an integer \(R>B\), hence \(R>\exp(L^\alpha)\ge\exp((\log p)^\alpha)\). Because all lift strings at that prime evaluate \(F\) identically, the integral \(\E_\mu F\) is just the sum of the prime weights for these survivors. As each weight is at most \(16\varphi(M)\log X/Y\), the count is at least
+\[
+ \frac{Y}{32\varphi(M)\log X}\, e^{-4H}
+    \ \ge\ X\exp\!\big(-C_\alpha L^{42\alpha}\big)
+\]
+for a sufficiently large \(C_\alpha\); here \(Y\asymp X\) and \(\varphi(M)\le M\). This proves Theorem~\ref{th:main}.
+
+\section{Formal verification and reproducibility}
+The checked Lean declaration is
+\begin{center}
+ \texttt{ESCDepthStretched.stretched\_counting\_bound}.
+\end{center}
+It takes \texttt{DirichletGRH} explicitly and returns \texttt{StretchedCountingBound}; the instance \(\alpha=1/100\) is \texttt{stretched\_counting\_100} in the same namespace.
+
+The audit found only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} as axioms of both results. This is a conditional proof, not a proof of GRH or of the Erd\H{o}s--Straus conjecture. No bounded-independence hypothesis remains in the final statement. The DNF argument uses a Lean development drawing on TCSlib; the analytic dependency is the pinned Bach--Sorenson formalization. See the \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/stretched}{stretched-depth source and audit materials} in the companion repository \cite{code} for dependency pins and attribution.
+    
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Proof step & Principal Lean declaration\\
+\hline
+Divisor moments & \texttt{weighted\_density\_polylog}\\
+CRT conditioning and local lemma & \texttt{fixed\_crt\_exists}\\
+Balanced Boolean encoding & \texttt{encoding\_exists}\\
+One-sided Fourier approximation & \texttt{bazzi\_razborov}\\
+Prime moments & \texttt{prime\_moment\_error}\\
+Asymptotic error bounds & \texttt{budgets\_eventually}
+\end{tabular}
+\end{center}
+The audited build uses Lean~4.36.0 and Mathlib revision \texttt{fc4f59e577f}; its Bach--Sorenson project is pinned at \texttt{748ccada552}. In the verified bundle, \texttt{build\_new.sh} builds the integrated project and \texttt{audit-target.sh} checks the final declarations after the dependencies have been built.
+
+\section*{AI-use disclosure}
+ChatGPT assisted in drafting and revising the text throughout the manuscript, and in preparing, debugging and checking the Lean formalization. This draft is for author review.
+
+\begin{thebibliography}{8}
+\bibitem{bs} E.~Bach and J.~Sorenson, Explicit bounds for primes in residue classes,
+\emph{Math. Comp.} \textbf{65} (1996), 1717--1735.
+\href{https://doi.org/10.1090/S0025-5718-96-00763-6}{doi:10.1090/S0025-5718-96-00763-6}.
+\bibitem{bazzi} L.~M.~Bazzi, Polylogarithmic independence can fool DNF formulas,
+\emph{SIAM J. Comput.} \textbf{38} (2009), 2220--2272.
+\href{https://doi.org/10.1137/070691954}{doi:10.1137/070691954}.
+\bibitem{dahan} B.~Dahan, Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, \(n\equiv1\bmod24\), preprint (2026), \href{https://arxiv.org/abs/2608.24035}{arXiv:2608.24035}.
+\bibitem{dahancomposite} B.~Dahan, Composite witness sieves, Kneser--Plancherel containers, and the exponent \(5/7\) for the Erd\H{o}s--Straus conjecture, preprint (2026), \href{https://arxiv.org/abs/2611.08717}{arXiv:2611.08717}.
+\bibitem{et} C.~Elsholtz and T.~Tao, Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions, \emph{J. Aust. Math. Soc.} \textbf{94} (2013), 50--105.
+\href{https://doi.org/10.1017/S1446788712000468}{doi:10.1017/S1446788712000468}.
+\bibitem{lmn} N.~Linial, Y.~Mansour, and N.~Nisan, Constant depth circuits, Fourier transform, and learnability, \emph{J. ACM} \textbf{40} (1993), 607--620.
+\href{https://doi.org/10.1145/174130.174138}{doi:10.1145/174130.174138}.
+\bibitem{code} T.~Murakami, Erd\H{o}s--Straus Type II search depth, companion Lean formalizations and verification materials, \url{https://github.com/planicrand/erdos-straus-depth-lean}.
+\bibitem{razborov} A.~A.~Razborov, A simple proof of Bazzi's theorem,
+\emph{ACM Trans. Comput. Theory} \textbf{1} (2009), Article 3.
+\href{https://doi.org/10.1145/1490270.1490273}{doi:10.1145/1490270.1490273}.
+\end{thebibliography}
+\end{document}

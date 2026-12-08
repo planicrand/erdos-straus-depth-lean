@@ -9,6 +9,7 @@ have every Type II witness modulus \(R\) strictly larger than
 \(\exp((\log p)^\alpha)\). This concerns the same witness modulus as the
 endpoint theorem below; it does not prove or disprove the Erdős–Straus conjecture.
 
+- [Stretched-exponential preprint (PDF)](preprint/erdos-straus-stretched-depth.pdf) and [LaTeX source](preprint/erdos-straus-stretched-depth.tex)
 - [Verified Lean sources and reproduction instructions](lean/stretched/README.md)
 - [Final build log](lean/stretched/v7-full-build.log) and [axiom audit](lean/stretched/v7-final-axioms.txt)
 
@@ -38,7 +39,7 @@ The main theorem, `ESCDepthEndpoint.Integration.endpoint_counting_bound`,
 depends only on the standard Lean axioms `propext`, `Classical.choice`,
 and `Quot.sound`. Dirichlet GRH is a theorem hypothesis, not a declared axiom.
 
-## Preprint
+## Endpoint preprint
 
 [Read the revised preprint (PDF)](preprint/erdos-straus-depth.pdf) or
 [download the LaTeX source](preprint/erdos-straus-depth.tex).
