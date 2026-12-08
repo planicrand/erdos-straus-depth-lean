@@ -1,0 +1,33 @@
+PrimeAvoidanceV9.local_safety_noncovering_complete : ∀ (W : PrimeAvoidanceV9.Family) (S : PrimeAvoidanceV9.SafetyFamily)
+  (η c K α : ℝ),
+  ESCDepthMain.DirichletGRH →
+    0 < η →
+      1 / η < c →
+        0 ≤ K →
+          0 < α →
+            α < 1 / (max K 1 + 2) →
+              PrimeAvoidanceV9.LocalSafety S η →
+                PrimeAvoidanceV9.SafetyBarrier W S →
+                  PrimeAvoidanceV9.DensityBound W c K → PrimeAvoidanceV9.CountingConclusion W K α
+PrimeAvoidanceV9.es_counting_one_sixth_complete : ESCDepthMain.DirichletGRH →
+  ∀ (α : ℝ),
+    0 < α →
+      α < 1 / 6 →
+        ∃ ε,
+          0 < ε ∧
+            ε ≤ 1 ∧
+              α < 1 / (6 + ε) ∧
+                ∃ C,
+                  0 < C ∧
+                    ∃ X₀,
+                      ∀ (X : ℕ),
+                        X₀ ≤ X →
+                          ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤ ↑(ESCDensityK7.esGoodPrimes α X).card
+'PrimeAvoidanceV9.local_safety_descent_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.nested_crt_interval_encoding_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.inflated_event_weighted_lll_from_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.balancedBlock_model_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.complete_libraries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.local_safety_noncovering_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.es_counting_one_sixth_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

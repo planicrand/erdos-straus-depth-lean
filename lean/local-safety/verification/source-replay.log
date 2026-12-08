@@ -1,0 +1,275 @@
+Lean 4.36.0; pinned upstream dependency artifacts available.
+All 88 distributed Lean sources match the replay directory byte-for-byte.
+The project theorem dependency graph was rebuilt from source in an initially clean project directory.
+This does not claim a cache-free rebuild of Mathlib and the upstream analytic projects.
+Baseline and final replay exit codes: 0, 0.
+
+--- Baseline ---
+building BazziRazborov
+building CRTNoncover.FiberInflation
+building CRTNoncover.InflatedEventWeightedLLL
+result 0 CRTNoncover.FiberInflation
+building CRTNoncover.NestedCRTIntervalEncoding
+result 0 BazziRazborov
+building CRTNoncover.ProductIndependence
+result 0 CRTNoncover.InflatedEventWeightedLLL
+building ESCBudgetGrowth
+result 0 CRTNoncover.NestedCRTIntervalEncoding
+building ESCDepthBRBridge
+result 0 CRTNoncover.ProductIndependence
+building CRTNoncover.WeightedProductLLL
+result 0 CRTNoncover.WeightedProductLLL
+building ESCDepthEndpointCore
+result 0 ESCBudgetGrowth
+building ESCBudgetEnvelope
+result 0 ESCDepthEndpointCore
+building ESCDepthDensity_v5
+result 0 ESCDepthBRBridge
+building ESCDepthBRFourier
+result 0 ESCBudgetEnvelope
+building ESCBudgetAssemble
+result 0 ESCDepthDensity_v5
+building ESCDepthEndpoint
+result 0 ESCDepthBRFourier
+building ESCDepthFiniteLLL
+result 0 ESCBudgetAssemble
+building ESCMomentCRT
+result 0 ESCMomentCRT
+building ESCMomentError
+result 0 ESCDepthFiniteLLL
+building ESCDepthCRTCounting
+result 0 ESCDepthCRTCounting
+building ESCDepthFixedCRT_v5
+result 0 ESCMomentError
+building ESCMomentAP
+result 0 ESCMomentAP
+building ESCMomentFinite
+result 0 ESCMomentFinite
+building ESCMomentEncoding
+result 0 ESCDepthFixedCRT_v5
+building ESCRankinPrimeEstimates
+result 0 ESCMomentEncoding
+building PrimeAvoidanceV9DyadicBridge
+result 0 ESCRankinPrimeEstimates
+building TCSlib.BooleanAnalysis.Basic
+result 0 PrimeAvoidanceV9DyadicBridge
+building TCSlib.BooleanAnalysis.DecisionTree
+result 0 TCSlib.BooleanAnalysis.DecisionTree
+building TCSlib.Complexity.CircuitComplexity.Basic
+result 0 TCSlib.BooleanAnalysis.Basic
+building TCSlib.BooleanAnalysis.LMN.DecisionTreeFourier
+result 0 TCSlib.Complexity.CircuitComplexity.Basic
+building TCSlib.Complexity.CircuitComplexity.Formulas
+result 0 TCSlib.BooleanAnalysis.LMN.DecisionTreeFourier
+result 0 TCSlib.Complexity.CircuitComplexity.Formulas
+building TCSlib.BooleanAnalysis.Switching.Restriction
+result 0 TCSlib.BooleanAnalysis.Switching.Restriction
+building TCSlib.BooleanAnalysis.Switching.BernoulliRestriction
+building TCSlib.BooleanAnalysis.Switching.CanonicalDTree
+result 0 TCSlib.BooleanAnalysis.Switching.BernoulliRestriction
+building TCSlib.BooleanAnalysis.LMN.BernoulliCost
+result 0 TCSlib.BooleanAnalysis.Switching.CanonicalDTree
+building TCSlib.BooleanAnalysis.LMN.RestrictionCompose
+result 0 TCSlib.BooleanAnalysis.LMN.RestrictionCompose
+building TCSlib.BooleanAnalysis.LMN.RestrictionFourier
+result 0 TCSlib.BooleanAnalysis.LMN.BernoulliCost
+building TCSlib.BooleanAnalysis.Switching.Encoding
+result 0 TCSlib.BooleanAnalysis.LMN.RestrictionFourier
+building TCSlib.BooleanAnalysis.LMN.RestrictionCardTail
+result 0 TCSlib.BooleanAnalysis.Switching.Encoding
+building TCSlib.BooleanAnalysis.Switching.EncodingProperties
+result 0 TCSlib.BooleanAnalysis.LMN.RestrictionCardTail
+building TCSlib.BooleanAnalysis.LMN.FourierConcentration
+result 0 TCSlib.BooleanAnalysis.LMN.FourierConcentration
+result 0 TCSlib.BooleanAnalysis.Switching.EncodingProperties
+building TCSlib.BooleanAnalysis.Switching.RoundTrip
+result 0 TCSlib.BooleanAnalysis.Switching.RoundTrip
+building TCSlib.BooleanAnalysis.Switching
+result 0 TCSlib.BooleanAnalysis.Switching
+building TCSlib.BooleanAnalysis.LMN.SwitchingBernoulli
+result 0 TCSlib.BooleanAnalysis.LMN.SwitchingBernoulli
+building LMNBridge
+result 0 LMNBridge
+building LMNPrefix
+result 0 LMNPrefix
+building ESCDepthLMNAdapter
+result 0 ESCDepthLMNAdapter
+result 0 ESCDepthEndpoint
+building ESCDepthStretched_v7
+result 0 ESCDepthStretched_v7
+building PrimeAvoidanceWidthSandwich
+building PrimeCongruenceAvoidanceV8Spec
+result 0 PrimeCongruenceAvoidanceV8Spec
+building ESCDensityK7
+building GeneralCRTConfig
+result 0 PrimeAvoidanceWidthSandwich
+building PrimeAvoidanceV9Spec
+result 0 GeneralCRTConfig
+building GeneralCRTFinite
+result 0 ESCDensityK7
+building PrimeCongruenceAvoidanceV8
+result 0 PrimeAvoidanceV9Spec
+building PrimeAvoidanceV9CRT
+result 0 GeneralCRTFinite
+building GeneralCRTEncoding
+result 0 PrimeCongruenceAvoidanceV8
+building PrimeAvoidanceV9Library
+result 0 PrimeAvoidanceV9CRT
+building PrimeAvoidanceV9
+result 0 PrimeAvoidanceV9Library
+building PrimeAvoidanceV9StateBridge
+result 0 GeneralCRTEncoding
+building GeneralCRTProducerProof
+result 0 PrimeAvoidanceV9
+result 0 PrimeAvoidanceV9StateBridge
+result 0 GeneralCRTProducerProof
+building GeneralCRTIntegration
+result 0 GeneralCRTIntegration
+building ESCDensityShifted
+result 0 ESCDensityShifted
+building ESCShiftedRankin
+building ESCShiftedSieveBridge
+building PrimeAvoidanceV9ES
+result 0 PrimeAvoidanceV9ES
+result 0 ESCShiftedSieveBridge
+result 0 ESCShiftedRankin
+building ESCShiftedRankinArithmetic
+result 0 ESCShiftedRankinArithmetic
+building ESCShiftedRankinCover
+result 0 ESCShiftedRankinCover
+building ESCShiftedRankinEuler
+result 0 ESCShiftedRankinEuler
+building ESCShiftedRankinUniform
+result 0 ESCShiftedRankinUniform
+building ESCShiftedRankinComplete
+result 0 ESCShiftedRankinComplete
+building ESCShiftedRankinMain
+result 0 ESCShiftedRankinMain
+building PrimeAvoidanceV9Integrated
+result 0 PrimeAvoidanceV9Integrated
+
+--- Final modules and independent import ---
+cached BazziRazborov
+cached CRTNoncover.FiberInflation
+cached CRTNoncover.InflatedEventWeightedLLL
+cached CRTNoncover.NestedCRTIntervalEncoding
+cached CRTNoncover.ProductIndependence
+building CRTNoncover.WeightedLocalSafetyDescent
+cached CRTNoncover.WeightedProductLLL
+cached ESCBudgetGrowth
+cached ESCDepthBRBridge
+cached ESCDepthBRFourier
+cached ESCDepthEndpointCore
+cached ESCDepthFiniteLLL
+cached ESCMomentCRT
+cached ESCMomentError
+cached ESCMomentFinite
+cached ESCRankinPrimeEstimates
+cached PrimeAvoidanceV9DyadicBridge
+cached TCSlib.BooleanAnalysis.Basic
+cached TCSlib.BooleanAnalysis.DecisionTree
+cached TCSlib.BooleanAnalysis.LMN.DecisionTreeFourier
+cached TCSlib.Complexity.CircuitComplexity.Basic
+cached TCSlib.Complexity.CircuitComplexity.Formulas
+cached ESCBudgetEnvelope
+cached ESCDepthCRTCounting
+cached ESCDepthDensity_v5
+cached ESCDepthEndpoint
+cached ESCDepthFixedCRT_v5
+cached ESCMomentAP
+cached ESCMomentEncoding
+cached TCSlib.BooleanAnalysis.Switching.Restriction
+result 0 CRTNoncover.WeightedLocalSafetyDescent
+cached ESCBudgetAssemble
+cached TCSlib.BooleanAnalysis.Switching.BernoulliRestriction
+cached TCSlib.BooleanAnalysis.Switching.CanonicalDTree
+cached TCSlib.BooleanAnalysis.Switching.Encoding
+cached TCSlib.BooleanAnalysis.Switching.EncodingProperties
+cached TCSlib.BooleanAnalysis.Switching.RoundTrip
+cached TCSlib.BooleanAnalysis.LMN.BernoulliCost
+cached TCSlib.BooleanAnalysis.LMN.RestrictionCompose
+cached TCSlib.BooleanAnalysis.LMN.RestrictionFourier
+cached TCSlib.BooleanAnalysis.Switching
+cached TCSlib.BooleanAnalysis.LMN.RestrictionCardTail
+cached TCSlib.BooleanAnalysis.LMN.SwitchingBernoulli
+cached TCSlib.BooleanAnalysis.LMN.FourierConcentration
+cached LMNBridge
+cached LMNPrefix
+cached ESCDepthLMNAdapter
+cached ESCDepthStretched_v7
+cached PrimeAvoidanceWidthSandwich
+cached PrimeCongruenceAvoidanceV8Spec
+cached ESCDensityK7
+cached GeneralCRTConfig
+cached GeneralCRTFinite
+cached PrimeAvoidanceV9Spec
+cached PrimeAvoidanceV9StateBridge
+cached PrimeCongruenceAvoidanceV8
+cached GeneralCRTEncoding
+cached GeneralCRTProducerProof
+building PrimeAvoidanceV9Balance
+building PrimeAvoidanceV9CNF
+cached PrimeAvoidanceV9CRT
+building PrimeAvoidanceV9Descent
+cached PrimeAvoidanceV9Library
+cached GeneralCRTIntegration
+cached PrimeAvoidanceV9
+cached ESCDensityShifted
+cached ESCShiftedRankin
+cached ESCShiftedRankinArithmetic
+cached ESCShiftedRankinCover
+cached ESCShiftedSieveBridge
+cached PrimeAvoidanceV9ES
+cached ESCShiftedRankinEuler
+cached ESCShiftedRankinUniform
+cached ESCShiftedRankinComplete
+cached ESCShiftedRankinMain
+cached PrimeAvoidanceV9Integrated
+result 0 PrimeAvoidanceV9CNF
+building PrimeAvoidanceV9EncoderArithmetic
+result 0 PrimeAvoidanceV9Descent
+result 0 PrimeAvoidanceV9Balance
+building PrimeAvoidanceV9EncoderMass
+result 0 PrimeAvoidanceV9EncoderMass
+result 0 PrimeAvoidanceV9EncoderArithmetic
+building PrimeAvoidanceV9EncoderBounds
+result 0 PrimeAvoidanceV9EncoderBounds
+building PrimeAvoidanceV9EncoderBoxes
+result 0 PrimeAvoidanceV9EncoderBoxes
+building PrimeAvoidanceV9Encoder
+result 0 PrimeAvoidanceV9Encoder
+building PrimeAvoidanceV9Complete
+result 0 PrimeAvoidanceV9Complete
+PrimeAvoidanceV9.local_safety_noncovering_complete : ∀ (W : PrimeAvoidanceV9.Family) (S : PrimeAvoidanceV9.SafetyFamily)
+  (η c K α : ℝ),
+  ESCDepthMain.DirichletGRH →
+    0 < η →
+      1 / η < c →
+        0 ≤ K →
+          0 < α →
+            α < 1 / (max K 1 + 2) →
+              PrimeAvoidanceV9.LocalSafety S η →
+                PrimeAvoidanceV9.SafetyBarrier W S →
+                  PrimeAvoidanceV9.DensityBound W c K → PrimeAvoidanceV9.CountingConclusion W K α
+PrimeAvoidanceV9.es_counting_one_sixth_complete : ESCDepthMain.DirichletGRH →
+  ∀ (α : ℝ),
+    0 < α →
+      α < 1 / 6 →
+        ∃ ε,
+          0 < ε ∧
+            ε ≤ 1 ∧
+              α < 1 / (6 + ε) ∧
+                ∃ C,
+                  0 < C ∧
+                    ∃ X₀,
+                      ∀ (X : ℕ),
+                        X₀ ≤ X →
+                          ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤ ↑(ESCDensityK7.esGoodPrimes α X).card
+'PrimeAvoidanceV9.local_safety_descent_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.nested_crt_interval_encoding_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.inflated_event_weighted_lll_from_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.balancedBlock_model_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.complete_libraries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.local_safety_noncovering_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.es_counting_one_sixth_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

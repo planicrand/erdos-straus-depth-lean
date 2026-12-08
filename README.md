@@ -1,5 +1,75 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Local-safety prime avoidance and the Type II 1/6 bound
+
+**[Preprint (PDF)](preprint/local-safety-prime-avoidance.pdf) · [LaTeX](preprint/local-safety-prime-avoidance.tex) · [Lean source, replay instructions and audit](lean/local-safety/)**
+
+Under Dirichlet GRH, for every fixed `0 < α < 1/6`, there are `ε, C > 0` with
+`α < 1/(6+ε)` such that, for all sufficiently large integers `X`, at least
+`X exp(−C (log X)^((5+ε)α))` primes in `(X/2, X]` have no Type II witness
+modulus at or below `⌊exp((log X)^α)⌋`. The counted primes are **not**
+restricted to `p ≡ 1 (mod 840)`.
+
+### What the paper contributes mathematically
+
+1. **A prime avoidance theorem with a more general hypothesis.** Let
+   `W_R` be forbidden reduced classes and let `H_c(B)` be the sum of
+   `c^ω(R) |W_R| / φ(R)` over `2 ≤ R ≤ B`. Each prime `q` may have
+   an arbitrary safe subset of at least an `η` fraction of its units.
+   Each forbidden class must fall outside that subset at some
+   `q | R`. If `c > 1/η` and `H_c(B) = O((1+log B)^K)`, the theorem
+   counts at least `X exp(−C (log X)^((K+1)α))` avoiding primes for
+   `0 < α < 1/(max(K,1)+2)`. This is not confined to a Jacobi sign:
+   the paper gives an example that forbids `1 mod q` at odd primes.
+2. **A quantitative construction that makes the prime count possible.**
+   Weighted coordinate fixing leaves a single reduced class modulo
+   `M` with `log M = O(H L)`, where `H = max(1,H_c(B))` and
+   `L = 1+log B`. Ordering prime-power units by low digits first
+   makes each coarser residue a contiguous interval. Its outer
+   binary-prefix cover can reject extra residues but cannot accept
+   a forbidden one. The expansion of each event is at most a fixed
+   factor per unfixed coordinate, which the weighted local lemma
+   absorbs. Both clause width and log clause count are `O(L)`
+   rather than the quadratic bounds used in the previous general
+   construction. The resulting Fourier degree is `O(L(L+H))`.
+   A term of degree `k` uses modulus at most `MB^k`; this is how the
+   finite construction changes the GRH counting range. This package
+   of bounds, not a new theorem about CRT or the local lemma alone,
+   is the main contribution.
+3. **A direct same-family improvement for the Type II criterion.** Using
+   the *same* shifted-density estimate, the earlier **all-prime**
+   Rankin result goes from `α < 1/7` to `α < 1/6`, and its
+   logarithmic loss changes from `(6+ε)α` to `(5+ε)α`. The separate
+   earlier `1 mod 840` theorem stays in place and is **not** superseded
+   by this comparison.
+
+### Prior work and what is actually verified
+
+[Dahan's Theorem 3.9(ii)](https://arxiv.org/html/2608.24035v2) supplies
+the Type II divisibility criterion; [his Theorem 9.7(a)](https://arxiv.org/html/2611.08717v1)
+gives a logarithmic lower bound for the same divisor modulus along an
+infinite prime sequence. [Hough's work on covering systems](https://annals.math.princeton.edu/2015/181-1/p06)
+is a precedent for using the local lemma in congruence avoidance.
+The Fourier approximation uses the earlier width-sensitive
+[Bazzi–Razborov](https://people.cs.uchicago.edu/~razborov/files/bazzi.pdf)-style
+development, and the shifted mean belongs to the
+[Nair–Tenenbaum / Henriot](https://arxiv.org/abs/1102.1643) line of estimates.
+The new result concerns the combination and the resulting prime-counting
+bounds, not priority for these individual ingredients.
+
+The two final Lean declarations are
+[`PrimeAvoidanceV9.local_safety_noncovering_complete` and
+`PrimeAvoidanceV9.es_counting_one_sixth_complete`](lean/local-safety/PrimeAvoidanceV9Complete.lean).
+The [separate import audit](lean/local-safety/verification/reimport-audit.log)
+reports only `propext`, `Classical.choice`, and `Quot.sound`.
+GRH is an explicit hypothesis, not a declared axiom. Lean checks the
+stated congruence-avoidance theorem; Dahan's link to the unit-fraction
+equation is cited, not separately formalized in this release.
+No claim is made about the `α = 1/6` endpoint, optimality, algorithmic
+running time, or proving or disproving the Erdős–Straus conjecture.
+The preprint has not been peer reviewed.
+
+
 ## Rankin refinement for Type II search depth
 
 Under Dirichlet GRH, for each fixed \(0<\alpha<1/7\) there exist

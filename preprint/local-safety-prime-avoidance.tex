@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title{Prime Congruence Avoidance from Local Safety\\and an Application to Type II Search Depth}
+\author{Teruaki Murakami}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $W_R$ be a family of forbidden reduced residue classes. Suppose each
+prime has a set of safe nonzero residues of positive uniform relative
+density, and every forbidden class violates safety at at least one prime
+dividing its modulus. If the weighted cumulative density is
+$O((1+\log B)^K)$, we show under Dirichlet GRH that, for
+$0<\alpha<1/(\max\{K,1\}+2)$, at least
+$X\exp(-C(\log X)^{(K+1)\alpha})$ primes in $(X/2,X]$ avoid all the
+classes of modulus at most $B=\lfloor\exp((\log X)^\alpha)\rfloor$.
+We obtain this by combining weighted coordinate fixing with a
+lower-digit-first CRT encoding that has logarithmic clause width and
+bounded per-coordinate probability inflation. For the Type II congruence
+criterion associated with the Erd\H{o}s--Straus equation, the result gives
+$0<\alpha<1/6$ over all primes. Both counting theorems are verified in
+Lean 4. The application is a lower bound on the congruence search
+parameter, not on the existence of a unit-fraction decomposition.
+\end{abstract}
+
+\section{Statements and comparison}
+For each $R\ge2$ let $W_R\subseteq(\Z/R\Z)^\times$ and put
+\begin{align*}
+ H_c(B)&=\sum_{2\le R\le B}c^{\omega(R)}
+                  \frac{|W_R|}{\varphi(R)},\\
+ E_W(X,B)&=\#\{X/2<p\le X:\ p\text{ prime},\ p\bmod R\notin W_R                 (2\le R\le B)\}.
+\end{align*}
+Here $\omega(R)$ counts distinct prime divisors. Say that the family admits
+\emph{local safety} with parameter $\eta>0$ if for each prime $q$ there is
+$S_q\subseteq(\Z/q\Z)^\times$ with $|S_q|\ge\eta(q-1)$, and for every
+$r\in W_R$ there is a $q\mid R$ with $r\bmod q\notin S_q$.
+No subgroup or character structure is required of $S_q$.
+
+\begin{theorem}[Local-safety prime avoidance]\label{thm:general}
+Assume Dirichlet GRH, local safety with parameter $\eta$, and
+$H_c(B)\ll (1+\log B)^K$ for some $c>1/\eta$ and $K\ge0$.
+For each $0<\alpha<1/(\max\{K,1\}+2)$ there are $C>0$ and $X_0$ such that
+for all integers $X\ge X_0$,
+\[
+ E_W\!\left(X,\left\lfloor\exp((\log X)^\alpha)\right\rfloor\right)
+ \ge X\exp\!\left(-C(\log X)^{(K+1)\alpha}\right).
+\]
+\end{theorem}
+
+The Erd\H{o}s--Straus conjecture asks whether $4/n$ is a sum of three
+positive unit fractions for each integer $n\ge2$. A Type II solution at
+a prime $p$ has exactly two denominators divisible by $p$.
+For a prime $p$, call $R$ a Type II witness modulus if $R\equiv3\pmod4$
+and there are positive $a,t$ with $at\mid(R+1)/4$ and $R\mid pt+a$.
+This is Dahan's divisor $s$ in \cite[Theorem 3.9(ii)]{dahan1}, with his
+$(u,a)$ equal to our $(a,t)$. It measures the divisor modulus, not the
+denominator shift or computational running time.
+
+\begin{corollary}[Type II modulus search]\label{cor:es}
+Assume Dirichlet GRH and let $0<\alpha<1/6$. There are
+$0<\eps\le1$ with $\alpha<1/(6+\eps)$ and $C>0$ such that, for all
+sufficiently large integers $X$, at least
+\[
+ X\exp\!\left(-C(\log X)^{(5+\eps)\alpha}\right)
+\]
+primes in $(X/2,X]$ have no Type II witness modulus at most
+$\lfloor\exp((\log X)^\alpha)\rfloor$.
+\end{corollary}
+
+\paragraph{What changes.}
+Dahan obtains a logarithmic lower bound for the same divisor modulus
+along an infinite sequence, with a stronger constant under GRH
+\cite[Theorem 9.7(a)]{dahan2}. The preceding Rankin proof in this
+project \cite{rankin} gives $\alpha<1/7$ both over all primes and, in a
+separate theorem, within $p\equiv1\pmod{840}$. On the all-prime family the
+present corollary raises $1/7$ to $1/6$ and lowers the logarithmic loss
+exponent from $(6+\eps)\alpha$ to $(5+\eps)\alpha$, using the same
+shifted mean estimate. It does not improve the stated bound within the
+class $1\pmod{840}$: that restriction is absent here. The exponent $1/6$
+itself, optimality, and bounds on actual Type II solutions are not claimed.
+
+\paragraph{Mathematical contribution.}
+Local-lemma arguments for congruence noncoverage have precedents, notably
+Hough's work on covering systems \cite{hough}. Here the goal is to count
+\emph{primes} avoiding a weighted family up to a growing cutoff. Fixing
+all local coordinates gives at least one safe CRT class, but its modulus
+can be too large for the needed prime count. The proof keeps the fixed
+modulus small and encodes the remaining conditions by short binary
+prefixes, in a way that preserves enough mass and never accepts a
+forbidden residue. This simultaneously lowers the fixed-modulus cost
+and the Fourier degree needed by the prime-counting step. Neither CRT,
+the local lemma, the Fourier approximation machinery, nor the shifted
+mean is claimed as new by itself.
+
+\begin{example}[A non-Jacobi input]
+Take $W_q=\{1\}$ for each odd prime $q$, and $W_R=\varnothing$ otherwise.
+Take $S_q=(\Z/q\Z)^\times\setminus\{1\}$ at odd primes and all units
+at $2$. Then $\eta=1/2$, and for fixed $c>2$ even the bound by the full
+harmonic sum gives $H_c(B)=O(1+\log B)$. Theorem~\ref{thm:general}
+applies with $K=1$; the earlier negative-Jacobi criterion does not
+apply, since $1$ has Jacobi symbol $+1$. This example illustrates the
+broader hypothesis, without claiming that the resulting lower bound
+is best for this family.
+\end{example}
+
+\section{Conditioning on safe CRT coordinates}
+Put $L=1+\log B$, $H=\max(1,H_c(B))$, and write
+$d_q=q^{\lfloor \log B/\log q\rfloor}$ for $q\le B$ prime. On the
+reduced residue space modulo $\lcm(1,\ldots,B)$ the uniform law is the
+product of the uniform laws on $(\Z/d_q\Z)^\times$. A bad event
+$A_R$ is membership in $W_R$ after reduction modulo $R$; initially
+its probability is $|W_R|/\varphi(R)$ by surjectivity with equal fibers.
+At any stage fix some coordinates to safe values. Let $u_R$ be the
+remaining conditional probability and $D_R$ the set of unfixed prime
+divisors of $R$. Define
+\[
+ \Phi=\sum_R x_R,\qquad x_R=c^{|D_R|}u_R,\qquad
+ \Lambda_q=\sum_{R:q\in D_R}x_R .
+\]
+Initially $\Phi\le H$. A uniformly chosen lift of $S_q$ occupies at
+least an $\eta$ fraction of coordinate $q$. On averaging over those
+fixed values, the new probability of any incident event is at most
+$u_R/\eta$. Its support loses $q$, reducing its weight by a factor
+at least $c\eta$ in expectation. Nonincident terms are unchanged.
+Thus some safe choice decreases $\Phi$ by at least
+$(1-1/(c\eta))\Lambda_q$.
+
+Fix $1<\beta<c$ and a constant
+$0<\lambda\le\min(1/4,\tfrac12\log(c/\beta))$.
+Continue while some $\Lambda_q>\lambda$. Nonnegativity gives
+$O_{c,\eta,\lambda}(H)$ fixed coordinates. Their product $M$ satisfies
+$\log M=O(HL)$, since each $d_q\le B$. The chosen fixed values give
+one reduced class $a\bmod M$. In the final product space
+$\sum_R x_R\le H$, all remaining loads are at most $\lambda$, and
+events with $D_R=\varnothing$ have probability zero: a fully fixed
+forbidden tuple would contradict local safety.
+
+\section{One-sided compression and survival}
+\subsection{Intervals and binary prefixes}
+Order the units modulo $q^a$ by their base-$q$ digits, starting with the
+least significant digit. A unit class modulo $q^e$ ($1\le e\le a$)
+occupies a single block of $q^{a-e}$ consecutive units. Partition
+$[0,1)$ into $\varphi(q^a)$ half-open rank intervals of equal length.
+The block occupies a single interval of length $1/\varphi(q^e)$.
+Cover it by all intersecting half-open dyadic cells of depth
+\[
+ \ell_{q,e}=\max\!\left(0,\left\lceil
+           \log_2\frac{2\varphi(q^e)}{\beta-1}\right\rceil\right).
+\]
+The added length is at most $2^{1-\ell_{q,e}}$, so the covered mass is
+at most $\beta/\varphi(q^e)$, and $\ell_{q,e}\le\log_2\varphi(q^e)+O_\beta(1)$.
+Use a block of $t=O(L)$ bits for each unfixed coordinate, with
+$t\ge\ell_{q,e}$ everywhere and $D=2^t\ge16B^2$.
+Decode address $j$ by the unit interval containing its left endpoint
+$j/D$. A genuine forbidden tuple always lies in the enlarged binary
+event $\widetilde A_R$.
+
+Distinct compatible classes modulo $R$ represent disjoint product
+conditions on the unfixed prime-power components of $R$. Each
+expanded box has uniform bit mass at most $\beta^{|D_R|}$ times the
+original conditional product mass; summing over those conditions gives
+$\Pr_U(\widetilde A_R)\le\beta^{|D_R|}u_R$. Each box is a union
+of combinations of binary prefixes. For a particular $R$ the total
+number of distinct forbidden prefix patterns is at most
+$2^{\sum_{q\in D_R}\ell_{q,v_q(R)}}$. Negating each pattern yields a
+clause in the avoidance CNF $F$. Its maximum width $w$ and size $s$
+satisfy
+\[
+ w\le \max_{R\le B}\sum_{q\in D_R}\ell_{q,v_q(R)}
+       \le\log_2 B+O_\beta(\max_{R\le B}\omega(R))=O(L),
+ \qquad \log(s+2)=O(L).
+\]
+In particular the full decoding resolution does not enter the clause
+width. Acceptance implies avoidance for the decoded residues; some
+truly safe inputs may be rejected.
+
+\subsection{Local lemma and balanced lifting}
+Join nonzero events that share an unfixed coordinate. Each such event
+has $x_R\le\lambda\le1/4$ and
+$\sum_{T\sim R}x_T\le|D_R|\lambda$. Since
+$\log(1-x)\ge-2x$ on $[0,1/2]$,
+\[
+ \Pr_U(\widetilde A_R)\le (\beta/c)^{|D_R|}x_R
+ \le x_R e^{-2\lambda|D_R|}
+ \le x_R\prod_{T\sim R}(1-x_T).
+\]
+Events of zero mass can be omitted. The asymmetric Lov\'{a}sz local lemma
+gives $\E_U F\ge\prod_R(1-x_R)\ge e^{-2H}$.
+
+In each block, a rank interval contains either $\lfloor D/N_q\rfloor$
+or $\lceil D/N_q\rceil$ addresses, where $N_q=\varphi(d_q)\le B$.
+Let $\mu$ first choose each unit uniformly and then lift it uniformly
+to its address fiber. Its pointwise block density ratio to uniform
+bits lies between $(1+B/D)^{-1}$ and $(1-B/D)^{-1}$. As there are at
+most $B$ blocks, the product ratio lies between $1/2$ and $2$.
+For instance, $(1-B/D)^B\ge1-B^2/D$ by Bernoulli, and
+$(1+B/D)^B\le e^{B^2/D}$. Thus $\E_\mu F\ge e^{-2H}/2$.
+The balanced lift gives exactly uniform \emph{arithmetic} residues;
+the density comparison is used only on the bit model.
+
+\section{A one-sided polynomial and transfer to primes}
+\paragraph{Boolean approximation.}
+We use the width-sensitive DNF approximation and pointwise
+Bazzi--Razborov construction proved in the preceding development
+\cite{rankin,lmn,bazzi,razborov}. In the form needed here, a CNF with $s$
+clauses of width at most $w$ admits a real Walsh polynomial $P\le F$
+of degree
+\[
+ k=O\big((w+1)(\log(s+2)+\log(1/\xi))\big),\qquad
+ \E_U(F-P)\le\xi\quad (0<\xi<1).
+\]
+The width-sensitive $L^2$ bound for the complementary DNF gives a
+polynomial $A$ with $\E_U(A-(1-F))^2\le\rho$ and degree
+$O((w+1)(\log(s+2)+\log(1/\rho)))$. For the pointwise step write
+$g=1-F$, let $C_j$ be its term indicators and take
+\[
+ Q=(1+z)A^2+(1+z^{-1})\sum_j C_j(1-A)^2.
+\]
+Then $Q\ge0$ and $Q\ge1$ when a term holds, by Cauchy--Schwarz, so
+$P=1-Q\le F$. Since $C_j\le g$, the mean gap is at most
+$z+(1+z)(2\sqrt\rho+\rho)+(1+z^{-1})s\rho$. Taking
+$z=\xi/4$ and $\rho=(\xi/(100(s+1)))^2$ proves the required
+degree and error bounds. Tal's general Fourier tail theorem
+\cite{tal} is relevant background, but the Lean proof uses the
+width-sensitive construction, not an assumed Tal theorem.
+
+Take $\xi=e^{-10H}$. The ratio bound and $P\le F$ give
+$\E_\mu P\ge e^{-2H}/2-2e^{-10H}\gg e^{-2H}$. Since $0\le F\le1$,
+$\E_U|P|\le1+\xi$ and every Walsh coefficient has absolute value
+at most $2$. With $N=O(BL)$ total bits we have
+\[
+ k=O(L(L+H)),\qquad
+ \log(1+\|\widehat P\|_1)=O(k\log(N+1)+1)=O(kL+1).
+\]
+
+\paragraph{Arithmetic transfer.}
+For fixed $p\equiv a\pmod M$ in the prime window, average $P$ over
+address fibers of its residues. Since $P\le F$ and acceptance implies
+avoidance, this average is bounded above by $\mathbf 1_{\{p\text{ avoids}\}}$.
+A Walsh monomial uses at most $k$ CRT blocks. Its lifted average is a
+function of absolute value at most one on tuples of units in those
+blocks. Including the fixed class, the modulus is
+$Q=M\prod_{q\text{ used}}d_q\le MB^k$. CRT identifies its reduced
+classes over $a$ with these tuples. The number of tuples is
+$\varphi(Q)/\varphi(M)$.
+
+Use the standard Dirichlet-GRH prime count in a reduced class with a
+nonnegative tent weight supported on $(X/2,X]$, bounded by $\log X$.
+Its main term is $\asymp X/\varphi(Q)$ with the same numerator for all
+classes and error $O(\sqrt X\log^2(2XQ))$ per class. Equivalently a
+dyadic interval count with weight $\log p$ follows from the usual
+Dirichlet explicit formula. The formal proof uses the tent version
+from the pinned explicit-formula development \cite{bs,formal}.
+After collecting the classes, dividing by the main-term scale
+$\asymp X/\varphi(M)$, and summing over Walsh coefficients, the error
+is bounded by
+\[
+ \ll \|\widehat P\|_1\,MB^k X^{-1/2}
+              \log^2(2XMB^k).
+\]
+The main term is exactly the model expectation $\E_\mu P$ multiplied
+by the common scale, because each arithmetic tuple has equal weight.
+Now $\log M=O(HL)$ and $kL=O(L^{\max\{K,1\}+2})=o(\log X)$ by the
+restriction on $\alpha$. The normalized error is $X^{-1/2+o(1)}$,
+which is $o(e^{-2H})$. The count is therefore
+$\gg X e^{-2H}/(\varphi(M)\log X)$.
+Using $\varphi(M)\le M$ and absorbing $\log\log X$ into
+$O((\log X)^{(K+1)\alpha})$ proves Theorem~\ref{thm:general}.
+
+\section{The Type II specialization}
+For $R\equiv3\pmod4$ let $W_R$ consist of the classes
+$-a/t\bmod R$ with $at\mid(R+1)/4$; let $W_R$ be empty otherwise.
+The inverses exist, and quadratic reciprocity gives
+$(\frac{a}{R})=(\frac{t}{R})=1$ whenever
+$4a,4t\mid R+1$ (see also \cite[Theorem 2.4(b)]{dahan2}).
+Consequently $(\frac{-a/t}{R})=-1$ and some prime divisor sees a
+nonsquare. Take $S_q$ to be the nonzero squares at odd primes, and
+all units at $2$, with $\eta=1/2$.
+
+For $R=4m-1$ the number of possible pairs is $\tau_3(m)$, the
+number of ordered factorizations into three positive factors.
+The Rankin shifted estimate proved in \cite{rankin} and reused in the
+Lean development states, for $2<c\le3$,
+\[
+ \sum_{1\le m\le T}
+ c^{\omega(4m-1)}\frac{4m-1}{\varphi(4m-1)}\,\tau_3(m)
+ \ll_c T(1+\log T)^{c+1}.
+\]
+This is of the type studied by Nair--Tenenbaum and Henriot
+\cite{nt,henriot}; the present contribution does not claim a new
+general shifted-mean theorem. Partial summation, with weight
+$1/(4m-1)\ll 1/m$, gives $H_c(B)\ll_c L^{c+2}$. Put
+$c=2+\eps$ with $0<\eps\le1$ and $\alpha<1/(6+\eps)$.
+Theorem~\ref{thm:general} then gives Corollary~\ref{cor:es}.
+The arithmetic predicate in Lean is literally the divisibility
+criterion above. The correspondence with the unit-fraction equation
+is from Dahan, not a separate Lean theorem about the equation.
+
+\section{Formal verification and scope}
+The companion \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/local-safety}{Lean source and replay instructions}
+identify the two final declarations:
+\begin{quote}
+\small\ttfamily
+PrimeAvoidanceV9.local\_safety\_noncovering\_complete\par
+PrimeAvoidanceV9.es\_counting\_one\_sixth\_complete
+\end{quote}
+The separate import audit reports only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. Dirichlet GRH is an
+explicit hypothesis; the general theorem also has the stated local
+safety and weighted-density hypotheses. The ES theorem proves these
+inputs using the square-safety and Rankin developments. In particular there
+is no extra encoding, approximation, or prime-counting axiom.
+
+The general theorem can be evaluated independently of the ES
+application: it gives a count for arbitrary local safe sets meeting the
+barrier condition. The analytic budget behind $1/6$ is sufficient,
+not a sharpness argument. The statement counts primes over the full
+window; it does not assert that the primes belong to a fixed hard
+residue class, that they admit no Type II solution, or that any
+particular algorithm has a running-time lower bound.
+
+\paragraph{Disclosure.} Prepared with ChatGPT. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{10}
+\bibitem{dahan1} B. Dahan, \emph{Sieve dimension and search depth for the
+Erd\H{o}s--Straus conjecture, $n\equiv1\pmod{24}$},
+\href{https://arxiv.org/abs/2608.24035v2}{arXiv:2608.24035v2}, 2026.
+\bibitem{dahan2} B. Dahan, \emph{Composite witness sieves,
+Kneser--Plancherel containers, and the exponent $5/7$ for the
+Erd\H{o}s--Straus conjecture},
+\href{https://arxiv.org/abs/2611.08717v1}{arXiv:2611.08717v1}, 2026.
+\bibitem{rankin} T. Murakami, \emph{A Rankin bound for stretched-exponential Type II search depth
+in the Erd\H{o}s--Straus equation}, companion preprint,
+\href{https://github.com/planicrand/erdos-straus-depth-lean/blob/eb68806aeb6c3cd1553f907abc47eea3f96f0960/preprint/erdos-straus-rankin-depth.pdf}{GitHub snapshot}, 2026.
+\bibitem{hough} B. Hough, \emph{Solution of the minimum modulus problem for
+covering systems}, Ann. of Math. 181 (2015), 361--382,
+\href{https://annals.math.princeton.edu/2015/181-1/p06}{publisher}.
+\bibitem{nt} M. Nair and G. Tenenbaum, \emph{Short sums of certain arithmetic
+functions}, Acta Math. 180 (1998), 119--144,
+\href{https://doi.org/10.1007/BF02392880}{DOI}.
+\bibitem{henriot} K. Henriot, \emph{Nair--Tenenbaum bounds uniform with
+respect to the discriminant}, Math. Proc. Cambridge Philos. Soc. 152 (2012),
+405--424; \href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643}; see also
+the \href{https://doi.org/10.1017/S0305004114000280}{erratum}.
+\bibitem{lmn} N. Linial, Y. Mansour, and N. Nisan,
+\emph{Constant depth circuits, Fourier transform, and learnability},
+J. ACM 40 (1993), 607--620,
+\href{https://doi.org/10.1145/174130.174138}{DOI}.
+\bibitem{bazzi} L. Bazzi, \emph{Polylogarithmic independence can fool DNF
+formulas}, SIAM J. Comput. 38 (2009), 2220--2272,
+\href{https://doi.org/10.1137/070691954}{DOI}.
+\bibitem{razborov} A. A. Razborov, \emph{A simple proof of Bazzi's theorem},
+ACM Trans. Comput. Theory 1 (2009), article 3,
+\href{https://people.cs.uchicago.edu/~razborov/files/bazzi.pdf}{author's copy}.
+\bibitem{tal} A. Tal, \emph{Tight bounds on the Fourier spectrum of $\mathrm{AC}^0$},
+CCC 2017, LIPIcs 79, 15:1--15:31,
+\href{https://doi.org/10.4230/LIPIcs.CCC.2017.15}{DOI}.
+\bibitem{bs} E. Bach and J. Sorenson, \emph{Explicit bounds for primes in residue
+classes}, Math. Comp. 65 (1996), 1717--1735.
+\bibitem{formal} Bach--Sorenson GRH formalization,
+\href{https://github.com/senamakel/bach-sorenson-grh/tree/748ccada55268ab97125c80c1a21bc2d1b9f8521}{pinned Lean source}.
+\end{thebibliography}
+\end{document}

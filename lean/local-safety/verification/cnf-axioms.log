@@ -1,0 +1,12 @@
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.catalog_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.address_prefix_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.cnfValue_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.compile_width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.compile_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.eventMass_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.eventMass_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.compile_log_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.sum_depth_mul_log_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeAvoidanceV9.PrefixCNF.PrefixBox.total_residue_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]

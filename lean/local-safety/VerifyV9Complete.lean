@@ -1,0 +1,13 @@
+import PrimeAvoidanceV9Complete
+
+-- Inspect the compiled end-to-end declarations, not the conditional wrappers.
+#check @PrimeAvoidanceV9.local_safety_noncovering_complete
+#check @PrimeAvoidanceV9.es_counting_one_sixth_complete
+#print axioms PrimeAvoidanceV9.local_safety_descent_complete
+#print axioms PrimeAvoidanceV9.nested_crt_interval_encoding_complete
+#print axioms PrimeAvoidanceV9.inflated_event_weighted_lll_from_library
+#print axioms PrimeAvoidanceV9.balancedBlock_model_ratio
+#print axioms PrimeAvoidanceV9.complete_libraries
+#print axioms PrimeAvoidanceV9.local_safety_noncovering_complete
+#print axioms PrimeAvoidanceV9.es_counting_one_sixth_complete
+#print axioms ESCShiftedRankin.shifted_mean
