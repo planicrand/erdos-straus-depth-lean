@@ -1,5 +1,26 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Weighted CRT and the Type II (1/5) bound
+
+**[Preprint (PDF)](preprint/weighted-crt-prime-avoidance.pdf) · [LaTeX](preprint/weighted-crt-prime-avoidance.tex) · [Lean source, build instructions and axiom audit](lean/weighted-crt/V10_README.md)**
+
+Under Dirichlet GRH, for every fixed `0 < α < 1/5`, for suitable `ε, C > 0`
+with `α < 1/(5+ε)` and all sufficiently large integers `X`, at least
+`X exp(−C (log X)^((5+ε)α))` primes `p ∈ (X/2, X]` in the progression
+`p ≡ 1 (mod 840)` avoid every Type II witness modulus at or below
+`⌊exp((log X)^α)⌋`. The same lower bound for all primes follows as a
+corollary. The assertion concerns the Type II congruence search modulus,
+not the existence of an Egyptian-fraction decomposition.
+
+The proof uses exact mixed-radix CRT digit tests and a weighted one-sided
+Fourier approximation. It transfers that approximation to primes via the
+conductors of the characters that actually occur, so the quantitative
+GRH argument saves one power of `1 + log B` relative to the previous
+binary-encoding transfer. These are the changes behind the exponent
+increase from `1/6` to `1/5`; the shifted-density estimate is inherited.
+The final Lean declarations were reimported and audited with explicit
+Dirichlet GRH, no `sorryAx`, and only the three standard logical axioms.
+
 ## Local-safety prime avoidance and the Type II 1/6 bound
 
 **[Preprint (PDF)](preprint/local-safety-prime-avoidance.pdf) · [LaTeX](preprint/local-safety-prime-avoidance.tex) · [Lean source, replay instructions and audit](lean/local-safety/)**

@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\cond}{cond}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\unit}[1]{(\Z/#1\Z)^{\times}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\repository}{https://github.com/planicrand/erdos-straus-depth-lean}
+\hypersetup{pdftitle={A one-fifth exponent for Type II witness moduli in the Erdos-Straus equation},pdfauthor={Teruaki Murakami}}
+\title{A one-fifth exponent for Type II witness moduli\\ in the Erd\H{o}s--Straus equation}
+\author{Teruaki Murakami}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the generalized Riemann hypothesis for Dirichlet \(L\)-functions,
+fix \(0<\alpha<1/5\) and \(0<\eps\le 1\) with \((5+\eps)\alpha<1\).
+For all sufficiently large \(X\), at least
+\(X\exp(-C(\log X)^{(5+\eps)\alpha})\) primes \(p\in(X/2,X]\) with
+\(p\equiv1\pmod{840}\) have no Type II witness modulus
+\(R\le\lfloor\exp((\log X)^\alpha)\rfloor\).
+This improves the preceding \(1/6\) exponent on the same progression.
+The key change is an exact product encoding of prime-power residues
+with a cost for each digit block that bounds the conductor in which it is
+visible. Weighted Fourier truncation and a pointwise minorant then allow
+the prime-counting estimate to be applied at the individual conductors
+rather than at the full CRT modulus. The modulo-\(840\) theorem and its
+unrestricted corollary have been checked in Lean 4.
+\end{abstract}
+
+\section{Statement and scope}
+The Erd\H{o}s--Straus conjecture asks for a representation of \(4/n\)
+as a sum of three positive unit fractions for each integer \(n\ge2\).
+At a prime \(p\), the Type II case has two denominators divisible by
+\(p\). Call a positive integer \(R\) a \emph{Type II witness modulus}
+at \(p\) if
+\begin{equation}\label{eq:witness}
+ R\equiv3\pmod4,\qquad
+ at\mid(R+1)/4,\qquad R\mid pt+a
+ \quad\text{for some \(a,t\ge1\)}.
+\end{equation}
+This is the divisor \(s\) in Dahan's criterion
+\cite[Theorem~3.9(ii)]{dahan1}, with his pair \((u,a)\) corresponding
+to \((a,t)\) here. We bound the divisor modulus in this criterion;
+we do not impose the same cutoff on the shift parameters,
+and do not obtain a lower bound on an algorithm's running time.
+
+Write \(B_\alpha(X)=\lfloor\exp((\log X)^\alpha)\rfloor\), and let
+\(E_{840}(X,B)\) count primes \(p\in(X/2,X]\), \(p\equiv1\pmod{840}\),
+with no witness modulus \(R\le B\).
+
+\begin{theorem}\label{thm:main}
+Assume Dirichlet GRH. Let \(0<\alpha<1/5\). For any
+\(0<\eps\le1\) such that \((5+\eps)\alpha<1\), there are constants
+\(C>0\) and \(X_0\) such that for every integer \(X\ge X_0\),
+\[
+ E_{840}(X,B_\alpha(X))
+ \ge X\exp\!\bigl(-C(\log X)^{(5+\eps)\alpha}\bigr).
+\]
+The Lean statement gives, for each \(\alpha\), the existence of
+such an \(\eps\) and corresponding constants.
+\end{theorem}
+
+\begin{corollary}\label{cor:unrestricted}
+The same lower bound holds when the condition \(p\equiv1\pmod{840}\)
+is omitted from the definition of the counted set.
+\end{corollary}
+\begin{proof}
+Omitting the condition enlarges the set.
+\end{proof}
+
+Dahan obtains a logarithmic lower bound for the same divisor modulus
+along an infinite sequence of primes, with an improved constant
+conditional on GRH \cite[Theorem~9.7(a)]{dahan2}. The preceding
+Rankin and local-safety arguments give \(\alpha<1/7\) and
+\(\alpha<1/6\), respectively, including on the progression
+\(1\pmod{840}\) \cite{rankin,localsafety}. The present argument
+keeps the Rankin input and the fixed-modulus budget from the
+local-safety proof. It improves the admissible exponent, while
+retaining the same loss exponent \((5+\eps)\alpha\) as the
+\(1/6\) result. Neither the endpoint \(1/5\) nor optimality
+is claimed. The result does not exclude larger witness moduli or
+resolve the Erd\H{o}s--Straus conjecture.
+
+\section{Safe fixing on a CRT product}
+Let \(L=1+\log B\), \(T=\lcm(1,\ldots,B)\), and write
+\(d_q=q^{b_q}\), where \(b_q=\lfloor\log B/\log q\rfloor\)
+for each prime \(q\le B\). For an application beyond
+\eqref{eq:witness}, let \(W_R\subseteq\unit R\) be a family of
+forbidden classes, empty for even \(R\), such that
+\begin{equation}\label{eq:jac}
+ \left(\frac{v}{R}\right)=-1 \quad(v\in W_R).
+\end{equation}
+We use the weighted sum
+\[
+ H_c(B)=\sum_{2\le R\le B}c^{\omega(R)}
+              \frac{|W_R|}{\varphi(R)}\qquad(c>2),
+\]
+where \(\omega(R)\) counts distinct prime divisors. We show that
+if \(H_c(B)\ll L^K\) for a fixed \(K\ge0\), the same method
+counts primes avoiding \(W_R\) for all \(R\le B_\alpha(X)\)
+when \(\alpha<1/(\max\{K,1\}+1)\), with count
+\(X\exp(-C(\log X)^{(K+1)\alpha})\) on \(1\pmod{840}\).
+The argument uses the negative Jacobi condition, not the full
+arbitrary local-safety hypothesis of \cite{localsafety}.
+
+\begin{lemma}[A surviving fixed class]\label{lem:crt}
+Suppose \(B\ge840\) and let \(H=\max(1,192H_c(B))\).
+There are coprime \(M,N\) such that \(MN=T\), and a reduced
+class \(a\bmod M\) with \(840\mid M\) and \(a\equiv1\pmod{840}\).
+They can be chosen so that \(\log M=O_c(HL)\) and the
+uniform CRT fiber above \(a\) has avoidance probability at
+least \(e^{-2H}\).
+\end{lemma}
+\begin{proof}
+Uniform units modulo \(T\) are independent uniform units on the
+prime-power factors. Condition on \(1\bmod840\), an event of
+probability \(1/\varphi(840)=1/192\). Average over the full
+coordinates \(d_q\) for \(q=2,3,5,7\) above that class.
+If \(D_R\) denotes the as-yet unfixed prime divisors of \(R\),
+and \(u_R\) the conditional probability of the event \(A_R\) of
+landing in \(W_R\), define
+\[
+ x_R=c^{|D_R|}u_R,\qquad
+ \Phi=\sum_R x_R,\qquad
+ \Lambda_q=\sum_{R:q\in D_R}x_R.
+\]
+The average of \(u_R\) at initialization is at most
+\(192|W_R|/\varphi(R)\), so some choice of full initial coordinates
+has \(\Phi\le H\). At each odd prime already fixed the class is a
+nonzero square modulo the prime.
+
+Fix an unfixed prime \(q\) with \(\Lambda_q>1/64\).
+Average the new potential over the lifts of square units modulo
+\(q\) (all units at \(q=2\)). This set has density at least \(1/2\).
+The expected probability of each incident event rises by at most
+two, and its support loses \(q\). Hence some choice lowers
+\(\Phi\) by at least \((1-2/c)\Lambda_q\). After \(O_c(H)\)
+steps every load is at most \(\lambda=1/64\). If \(D_R\)
+is empty, then \(A_R\) is impossible by \eqref{eq:jac}.
+Otherwise \(x_R\le\lambda\), and the sum of \(x_S\) over
+neighbors in the variable-dependency graph is at most
+\(\lambda|D_R|\). Therefore
+\[
+ \prod_{S\sim R}(1-x_S)\ge e^{-2\lambda |D_R|}
+ \ge c^{-|D_R|}.
+\]
+The asymmetric Lov\'asz local lemma applies to the actual CRT
+events and gives \(\Prob(\bigcap_R A_R^c)\ge\prod_R(1-x_R)
+\ge e^{-2H}\). Finally, each fixed prime-power factor is at most
+\(B\), and every refinement retains \(1\bmod840\). The
+unfixed factors have product \(N\).
+\end{proof}
+
+\section{Exact digits and the weighted minorant}
+\subsection{Prime-power prefixes}
+Take the uniform product on the unfixed factors \(\unit{d_q}\).
+Use the least significant digit first on each \(q\)-adic factor;
+the first digit is uniform in \(\{1,\ldots,q-1\}\), and each
+higher digit is uniform in \(\{0,\ldots,q-1\}\), independently.
+Group these digits into successive blocks whose right endpoints
+are \(1,2,4,8,\ldots\), stopping at \(b_q\) with a truncated last
+block if necessary. The right endpoint \(h\) of a block is itself
+an exponent: the block can be read from a congruence modulo
+\(q^h\). Give that coordinate cost \(h\log q\).
+
+After \(a\bmod M\) is fixed, a forbidden class modulo \(R\) is
+either incompatible with the fixed coordinates or can be tested
+by a single conjunction of membership conditions on free blocks.
+For \(q^e\parallel R\) one checks the blocks intersecting the
+first \(e\) digits, using only the needed initial part of the
+last block. The sum of the right endpoints of these blocks is
+at most \(4e\): for a final dyadic right endpoint \(h\) the
+sum is less than \(2h\), and \(h\le2e\); truncation only
+decreases it. The total cost of a conjunction is at most
+\(4\log R\). There are at most \(B^2\) conjunctions, since
+each pair \((R,v)\) with \(2\le R\le B\), \(0\le v<R\) generates
+at most one. Thus avoidance is exactly \(1-g\), with \(g\) a
+DNF on a finite product, at most \(B^2\) terms, and weighted
+width \(O(L)\). No rounding of probabilities or inclusion in
+a larger forbidden set is needed.
+
+\subsection{A finite-alphabet approximation lemma}
+For costs \(m_i\ge0\) on independent finite uniform alphabets,
+say a function has \emph{support cost at most \(D\)} if it is a
+sum of functions each depending on a set \(S\) with
+\(\sum_{i\in S}m_i\le D\). Costs of products add, since a product
+of two summands depends on the union of their supports.
+
+\begin{lemma}[Weighted pointwise minorant]\label{lem:minorant}
+Let \(g\) be a DNF with \(s\) terms on a finite uniform product, with
+coordinate membership tests in each term. Suppose each \(m_i\le W\)
+and every term has total cost at most \(W\), where \(W>0\).
+For \(0<\xi\le1\) there exists a real \(P\le1-g\) with
+\[
+ D=O\!\left(W\bigl(1+\log(s+2)+\log(1/\xi)\bigr)\right),
+ \qquad
+ \E((1-g)-P)\le\xi ,
+\]
+where \(D\) bounds the support cost of \(P\).
+\end{lemma}
+\begin{proof}
+We give details of the weighted tail and minorant. This is a direct
+restriction argument of the switching-lemma and Fourier-concentration
+type \cite{hastad,lmn}, followed by a pointwise construction of the
+kind used for DNF sandwiching \cite{bazzi,razborov}.
+
+\emph{Switching with unequal retention probabilities.}
+On a Boolean cube retain bit \(i\) with probability \(p_i\);
+otherwise set it to an independent fair bit. Assume
+\(\sum_{i\in C}p_i\le1/100\) for every term \(C\), with
+\(0\le p_i\le1/100\). Terms containing inconsistent literals are
+discarded and repeated literals need only be queried once.
+The probability that the restricted DNF has minimum decision-tree
+depth at least \(t\) is at most \(2^{-t}\).
+For clarity, use the canonical tree that queries the free
+variables of the first term not killed by the restriction, all at
+once, and then continues. Along a full path of depth at least
+\(t>0\), let \(U_1,\ldots,U_k\) be its successive nonempty query
+blocks. Construct an encoded restriction \(r'\) by fixing all of
+these coordinates to values that satisfy their respective terms,
+keeping all original fixed values unchanged. Earlier killed
+terms are still killed at the first step, and its selected term
+is not killed. Thus it is the first term not killed by \(r'\).
+If the decoder is given \(U_1\) and the actual branch values on
+it, replacing those coordinates by the branch values gives
+the same invariant for the next term. This is because all variables
+of the current term are either in its query block or are already
+fixed. The original restriction is recovered from \(r'\) by
+freeing \(\bigcup_j U_j\).
+
+To bound the total mass, let \(o_i=p_i/(1-p_i)\).
+At each decoding stage sum over nonempty subsets \(U\) of the
+variables of the currently selected term and the \(2^{|U|}\)
+possible branch values. Mark each queried variable by an additional
+factor \(2\). The ratio of original to encoded restriction mass
+is \(\prod_{i\in\bigcup_j U_j}2o_i\); the additional marks
+pay for \(2^t\). The sum of marked weights of all one-step
+choices is at most
+\[
+ \sum_{\varnothing\ne U\subseteq C}\prod_{i\in U}8o_i
+   = \prod_{i\in C}(1+8o_i)-1
+   \le \exp(8/99)-1<1/2.
+\]
+Only disjoint query blocks are valid; ignoring restrictions on
+the choices in this upper bound can only increase it. Summing
+over all lengths \(k\ge1\), then over the encoded restrictions,
+gives the stated probability bound.
+
+\emph{Fourier truncation.}
+For a Boolean DNF of cost \(W\), apply switching with
+\(p_i=m_i/(100W)\). For the sign function \(f=1-2g\), the
+expected squared Fourier mass of a random restriction in degrees
+at least \(t\) is the sum of \(|\widehat f(S)|^2\) times the
+probability that a Bernoulli \(p_i\) thinning of \(S\) has
+cardinality at least \(t\). This follows by averaging the
+cross-terms over the independent fixed signs. A set of cost
+exceeding \(200W(t+1)\) has at least probability \(1/2\)
+of retaining \(t\) variables: the retained count has mean
+\(\mu\ge2(t+1)\) and variance at most \(\mu\), and for \(t\ge1\)
+Chebyshev bounds the lower failure probability by
+\(\mu/(\mu-t+1)^2\le1/2\). For \(t=0\) the claim is immediate.
+A decision tree of depth less than \(t\) has no Fourier mass
+at degrees at least \(t\), and the sign function has total
+squared mass one. It follows that the original mass above
+cost \(200W(t+1)\) is at most \(2^{1-t}\).
+
+For finite alphabets, sample two independent values at each
+coordinate and let a Boolean bit select between them. Every
+coordinate membership test becomes a constant or a literal, so
+the sampled DNF still has weighted width at most \(W\).
+To relate its Boolean Fourier coefficients to the original ones,
+use an orthonormal basis on each alphabet with constant first
+vector. For a tensor basis vector of support \(S\) and a
+Boolean Fourier index \(U\subseteq S\), the sampled coefficient
+is a product of two-point averages on \(S\setminus U\) and
+half-differences on \(U\). Each factor has squared mean \(1/2\),
+and distinct tensor labels are orthogonal after averaging over
+the pairs. If \(U\not\subseteq S\), the coefficient vanishes.
+Thus the expected squared mass at Boolean index \(U\) is the
+sum of squared tensor coefficients of supports \(S\supseteq U\),
+weighted by \(2^{-|S|}\). At least half the subsets of a set
+of cost exceeding \(400W(t+1)\) have cost exceeding
+\(200W(t+1)\), by pairing complementary subsets. The
+finite-alphabet sign function consequently has squared mass at
+most \(2^{2-t}\) above cost \(400W(t+1)\).
+In terms of the indicator \(g\), this gives a real approximant
+\(A\) of that support cost with \(\E(A-g)^2\le2^{-t}\).
+
+\emph{One-sided correction.}
+Write \(C_j\) for the Boolean term indicators. With \(z=\xi/4\) set
+\[
+ Q=(1+z)A^2+(1+z^{-1})\Bigl(\sum_{j=1}^s C_j\Bigr)(1-A)^2.
+\]
+If \(g=1\), then \(\sum_j C_j\ge1\) and completing the square
+gives \(Q\ge1\); in all cases \(Q\ge0\). Since \(C_j\le g\),
+Young's inequality gives
+\[
+ 0\le Q-g\le 3z+(1+z^{-1})(s+2)(A-g)^2 \qquad (0<z\le1).
+\]
+Indeed \(A^2\le(1+z)g^2+(1+z^{-1})(A-g)^2\), and the second
+term of \(Q\) is zero if \(g=0\) and bounded by
+\((1+z^{-1})s(A-g)^2\) otherwise. Take
+\(t=\lceil\log_2(100(s+2)/\xi^2)\rceil\).
+Then \(P=1-Q\) has the required mean gap and support cost at
+most \(800W(t+1)+W\).
+\end{proof}
+
+\section{From support cost to conductor}
+Let \(F\) denote the exact avoidance indicator on \(\unit N\),
+using the fiber from Lemma~\ref{lem:crt}. Apply
+Lemma~\ref{lem:minorant} with \(\xi=e^{-10H}\).
+The resulting \(P\le F\) satisfies
+\begin{equation}\label{eq:minor}
+ \E P\ge e^{-2H}-e^{-10H},\qquad
+ D=O\bigl(L(L+H)\bigr),\qquad
+ \E|P|\le1+\xi\le2.
+\end{equation}
+The last inequality follows from \(0\le F\le1\) and
+\(|P|\le F+(F-P)\).
+
+Consider one summand of support cost at most \(D\).
+If \(h_q\) is the largest right endpoint of a block in
+its support at prime \(q\), the summand is a function of
+reduction modulo \(m=\prod_q q^{h_q}\), with primes not used
+omitted. This \(m\) divides \(N\), and \(\log m\le D\).
+The reduction \(\unit N\to\unit m\) is surjective and hence
+has equal fibers. Orthogonality on its kernel shows that the
+summand's Fourier coefficient at a character \(\chi\bmod N\)
+is zero unless \(\chi\) factors through \(\unit m\), in which
+case \(\cond\chi\mid m\). Though different summands can use
+different divisors \(m\), their sum has no coefficients at
+conductors larger than \(e^D\). In particular,
+\begin{equation}\label{eq:l1}
+ P=\sum_{\cond\chi\le e^D}\widehat P(\chi)\chi,\qquad
+ \sum_\chi|\widehat P(\chi)|\le2e^{2D}.
+\end{equation}
+Here \(|\widehat P(\chi)|\le\E|P|\le2\), and the number of
+characters of conductor \(d\) is at most \(\varphi(d)\)
+by reduction to primitive characters, so
+\(\sum_{d\le e^D}\varphi(d)\le e^{2D}\).
+
+This argument does not assert that the corresponding Walsh
+coordinates each use a small modulus \emph{uniformly} in the
+number of coordinates. It bounds the modulus by the
+\emph{sum of their logarithmic costs}, then bounds the number
+and total coefficient mass in the resulting conductor range.
+In the \(1/6\) argument, an ordinary degree \(k\) instead led
+to moduli up to \(MB^k\) and to a further factor \(L\) in
+the logarithmic error budget \cite{localsafety}.
+
+\section{Transfer to primes}
+Let \(Y=4\lfloor X/4\rfloor\). Use a nonnegative tent weight
+\(w_Y(p)\le\log X\) supported on \((Y/2,Y]\), with main term
+\(Y/(16\varphi(Q))\) for each reduced class modulo \(Q\).
+Under Dirichlet GRH the class sum has error
+\(O(\sqrt X\log^2(2XQ))\), uniformly in the class and modulus.
+The formal development uses this tent estimate from the
+pinned explicit-formula library \cite{bs,formal}. When the
+sum is taken over the window \((X/2,X]\), the lower cutoff
+can be shifted from \(Y/2\) with a loss of \(O(\log X)\)
+per class; this is covered by the same error bound.
+
+For a coefficient in \eqref{eq:l1}, use the character of
+conductor \(d=\cond\chi\) from which \(\chi\) is induced.
+Each \(p\in(X/2,X]\) is coprime to \(N\) for large \(X\), since
+all prime factors of \(N\) are at most \(B_\alpha(X)<X/2\).
+On the fixed class \(p\equiv a\bmod M\), this character is
+fully determined by \(p\bmod d\). Apply the tent estimate at
+\(Q=Md\), which is allowed since \(d\mid N\) and \((M,N)=1\).
+Sum over the \(\varphi(d)\) reduced classes above \(a\), testing
+the normalized real part of the corresponding complex Fourier
+term. After dividing by \(Y/(16\varphi(M))\), the main term
+is the uniform mean on \(\unit d\) and the error for a unit-bounded
+test is
+\[
+ \ll Md\,X^{-1/2}\log^2(2XMd).
+\]
+The uniform mean on \(\unit d\) equals the mean of the pullback
+on \(\unit N\). Thus by \eqref{eq:l1} the normalized prime
+average of \(P\) differs from its arithmetic mean by at most
+\begin{equation}\label{eq:err}
+ O\!\left(e^{2D}U X^{-1/2}\log^2(2XU)\right),
+ \qquad U=Me^D .
+\end{equation}
+The ambient modulus \(T\) is never used for the prime-counting
+estimate.
+
+Take \(B=B_\alpha(X)\) and assume \(H_c(B)\ll L^K\).
+By Lemma~\ref{lem:crt} and \eqref{eq:minor},
+\[
+ \log M=O(L^{K+1}),\qquad
+ D+\log U=O(L^{\max\{K,1\}+1}).
+\]
+If \(\alpha(\max\{K,1\}+1)<1\), then
+\eqref{eq:err} is \(X^{-1/2+o(1)}=o(e^{-2H})\).
+Since \(P\le F\) pointwise and \(w_Y\ge0\), the weighted
+count of avoiding primes in the fixed class is
+\(\gg X e^{-2H}/\varphi(M)\). Dividing by \(\log X\),
+using \(\varphi(M)\le M\), and absorbing \(\log\log X\)
+gives the claimed bound
+\[
+ X\exp\!\bigl(-C(\log X)^{(K+1)\alpha}\bigr).
+\]
+Every counted prime is \(1\pmod{840}\) because the fixed
+class was chosen within that progression.
+
+\section{The Type II specialization}
+For \(R\equiv3\pmod4\), let \(W_R\) consist of the classes
+\(-a t^{-1}\bmod R\) with \(at\mid(R+1)/4\).
+Set \(W_R=\varnothing\) otherwise. The inverses exist since
+\(a,t\mid (R+1)/4\). Quadratic reciprocity gives
+\((\frac{a}{R})=(\frac{t}{R})=1\) when
+\(4a,4t\mid R+1\) \cite[Theorem~2.4(b)]{dahan2};
+therefore \((\frac{-at^{-1}}{R})=-1\).
+Membership in \(W_R\) is precisely \eqref{eq:witness}.
+For \(R=4m-1\) there are at most \(\tau_3(m)\) such classes,
+where \(\tau_3\) counts ordered factorizations into three positive
+factors.
+
+The shifted estimate proved in \cite{rankin} and reused in
+the formalization gives, for \(2<c\le3\),
+\[
+ \sum_{1\le m\le Z}
+       c^{\omega(4m-1)}
+       \frac{4m-1}{\varphi(4m-1)}\,\tau_3(m)
+       \ll_c Z(1+\log Z)^{c+1}.
+\]
+This is a shifted-mean bound of the class studied by
+Nair--Tenenbaum and Henriot \cite{nt,henriot}.
+Partial summation with weight \(1/(4m-1)\ll1/m\) yields
+\(H_c(B)\ll_c L^{c+2}\). Taking \(c=2+\eps\) gives
+\(K=4+\eps\). The transfer condition becomes
+\(\alpha(5+\eps)<1\), and the count is that of
+Theorem~\ref{thm:main}.
+
+\section{Formal verification}
+The \href{\repository/tree/main/lean/weighted-crt}{Lean sources and replay instructions}
+include the modulo-\(840\) result and its unrestricted corollary:
+\begin{quote}\small
+\nolinkurl{PrimeAvoidanceV10Mod840.es_counting_one_fifth_mod840}\\
+\nolinkurl{PrimeAvoidanceV10Mod840.es_counting_one_fifth_unrestricted}
+\end{quote}
+The proof tracks the fixed modulus and residue through the
+spectral packet, so \(840\mid M\) and \(a\bmod840=1\) are
+retained at the prime-counting step. The unrestricted result
+uses inclusion of the counted sets. The division-predicate
+definition in Lean formalizes \eqref{eq:witness}; its
+interpretation as a Type II criterion comes from Dahan, not a
+separate Lean formalization of the unit-fraction equivalence.
+
+Both endpoints were built and checked by a separate import in Lean
+4.36.0. The \texttt{\#print axioms} audit reports only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Dirichlet GRH is an explicit hypothesis. In the CRT probability
+bound, the formalized proof uses the convenient weaker
+bound \(e^{-4H}\) and the upper bound \(840\) for the constant
+\(192\) in the initial conditioning; neither changes the exponents.
+The executable proof and the audit are supplied alongside the paper.
+
+\paragraph{Disclosure.} Prepared with ChatGPT. This preprint has not
+been peer reviewed.
+
+\begin{thebibliography}{10}
+\bibitem{dahan1} B. Dahan, \emph{Sieve dimension and search depth for the
+Erd\H{o}s--Straus conjecture, \(n\equiv1\pmod{24}\)},
+\href{https://arxiv.org/abs/2608.24035v2}{arXiv:2608.24035v2}, 2026.
+\bibitem{dahan2} B. Dahan, \emph{Composite witness sieves,
+Kneser--Plancherel containers, and the exponent \(5/7\) for the
+Erd\H{o}s--Straus conjecture},
+\href{https://arxiv.org/abs/2611.08717v1}{arXiv:2611.08717v1}, 2026.
+\bibitem{rankin} T. Murakami, \emph{A Rankin bound for stretched-exponential
+Type II search depth in the Erd\H{o}s--Straus equation}, companion preprint,
+\href{\repository/blob/eb68806aeb6c3cd1553f907abc47eea3f96f0960/preprint/erdos-straus-rankin-depth.pdf}{GitHub snapshot}, 2026.
+\bibitem{localsafety} T. Murakami, \emph{Prime congruence avoidance from local
+safety and an application to Type II search depth}, companion preprint,
+\href{\repository/blob/30ab606e56b10f217fadb5f0ee3f87ed68676e9c/preprint/local-safety-prime-avoidance.pdf}{GitHub snapshot}, 2026.
+\bibitem{hastad} J. H{\aa}stad, \emph{Computational Limitations of Small-Depth
+Circuits}, MIT Press, 1987.
+\bibitem{lmn} N. Linial, Y. Mansour and N. Nisan,
+\emph{Constant depth circuits, Fourier transform, and learnability},
+J. ACM 40 (1993), 607--620,
+\href{https://doi.org/10.1145/174130.174138}{DOI}.
+\bibitem{bazzi} L. Bazzi, \emph{Polylogarithmic independence can fool DNF
+formulas}, SIAM J. Comput. 38 (2009), 2220--2272,
+\href{https://doi.org/10.1137/070691954}{DOI}.
+\bibitem{razborov} A. A. Razborov, \emph{A simple proof of Bazzi's theorem},
+ACM Trans. Comput. Theory 1 (2009), article 3,
+\href{https://people.cs.uchicago.edu/~razborov/files/bazzi.pdf}{author's copy}.
+\bibitem{nt} M. Nair and G. Tenenbaum, \emph{Short sums of certain arithmetic
+functions}, Acta Math. 180 (1998), 119--144,
+\href{https://doi.org/10.1007/BF02392880}{DOI}.
+\bibitem{henriot} K. Henriot, \emph{Nair--Tenenbaum bounds uniform with
+respect to the discriminant}, Math. Proc. Cambridge Philos. Soc. 152 (2012),
+405--424; \href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643}; see also
+the \href{https://doi.org/10.1017/S0305004114000280}{erratum}.
+\bibitem{bs} E. Bach and J. Sorenson, \emph{Explicit bounds for primes in
+residue classes}, Math. Comp. 65 (1996), 1717--1735.
+\bibitem{formal} Bach--Sorenson GRH formalization,
+\href{https://github.com/senamakel/bach-sorenson-grh/tree/748ccada55268ab97125c80c1a21bc2d1b9f8521}{pinned Lean source}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,14 @@
+V10DNF.lean:23:40: warning: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+V10DNF.lean:179:10: warning: This simp argument is unused:
+  residueTerm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Layout, finDyadicLayout, DigitLayout.reindex, DigitLayout.weight, Function.comp_apply, dyadicLayout, f,
+    E]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

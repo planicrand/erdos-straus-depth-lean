@@ -1,0 +1,37 @@
+PrimeAvoidanceV10.es_counting_one_fifth (hGRH : ESCDepthMain.DirichletGRH) (α : ℝ) (hα : 0 < α) (hα' : α < 1 / 5) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        α < 1 / (5 + ε) ∧
+          ∃ C,
+            0 < C ∧
+              ∃ X₀, ∀ X ≥ X₀, ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤ ↑(ESCDensityK7.esGoodPrimes α X).card
+'PrimeAvoidanceV10.es_counting_one_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV10.es_counting_one_fifth_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV10.jacobi_noncovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV10.jacobi_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV10.from_exact_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCRT.fin_dyadic_dnf_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeAvoidanceV10Mod840.es_counting_one_fifth_mod840 (hGRH : ESCDepthMain.DirichletGRH) (α : ℝ) (hα : 0 < α)
+  (hα' : α < 1 / 5) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        α < 1 / (5 + ε) ∧
+          ∃ C,
+            0 < C ∧
+              ∃ X₀,
+                ∀ X ≥ X₀,
+                  ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤ ↑(PrimeAvoidanceV10Mod840.esGoodPrimes840 α X).card
+'PrimeAvoidanceV10Mod840.es_counting_one_fifth_mod840' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeAvoidanceV10Mod840.es_counting_one_fifth_unrestricted (hGRH : ESCDepthMain.DirichletGRH) (α : ℝ) (hα : 0 < α)
+  (hα' : α < 1 / 5) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        α < 1 / (5 + ε) ∧
+          ∃ C,
+            0 < C ∧
+              ∃ X₀, ∀ X ≥ X₀, ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤ ↑(ESCDensityK7.esGoodPrimes α X).card
+'PrimeAvoidanceV10Mod840.es_counting_one_fifth_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]

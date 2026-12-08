@@ -1,0 +1,9 @@
+prefix cost: 450
+exact prefix test: 13500
+uniform reduction: 101
+coprime factors: 3150
+CRT reconstruction: 3150
+exact forbidden DNF term: 3150
+multiplicative width: 3150
+asymmetric LLL survival: 150
+TOTAL: 26801

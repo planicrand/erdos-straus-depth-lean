@@ -1,0 +1,4 @@
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+92 local modules compiled; final replay exit 0
+Fresh V10Audit.lean reimport exit 0; 9 audited declarations
+GRH remains an explicit hypothesis

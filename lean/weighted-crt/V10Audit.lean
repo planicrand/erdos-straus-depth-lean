@@ -1,0 +1,15 @@
+import V10Mod840
+
+#check PrimeAvoidanceV10.es_counting_one_fifth
+#print axioms PrimeAvoidanceV10.es_counting_one_fifth
+#print axioms PrimeAvoidanceV10.es_counting_one_fifth_of_mean
+#print axioms PrimeAvoidanceV10.jacobi_noncovering
+#print axioms PrimeAvoidanceV10.jacobi_producer
+#print axioms PrimeAvoidanceV10.from_exact_producer
+#print axioms WeightedCRT.fin_dyadic_dnf_transfer
+#print axioms ESCShiftedRankin.shifted_mean
+
+#check PrimeAvoidanceV10Mod840.es_counting_one_fifth_mod840
+#print axioms PrimeAvoidanceV10Mod840.es_counting_one_fifth_mod840
+#check PrimeAvoidanceV10Mod840.es_counting_one_fifth_unrestricted
+#print axioms PrimeAvoidanceV10Mod840.es_counting_one_fifth_unrestricted
