@@ -1,5 +1,20 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Stretched-exponential search depth: Lean-verified
+
+Under Dirichlet GRH, for each fixed \(0<\alpha<1/83\) there is \(C>0\) such
+that, for all sufficiently large \(X\), at least
+\(X\exp[-C(\log X)^{42\alpha}]\) primes \(p\in(X/2,X]\), \(p\equiv1\pmod{840}\),
+have every Type II witness modulus \(R\) strictly larger than
+\(\exp((\log p)^\alpha)\). This concerns the same witness modulus as the
+endpoint theorem below; it does not prove or disprove the Erdős–Straus conjecture.
+
+- [Verified Lean sources and reproduction instructions](lean/stretched/README.md)
+- [Final build log](lean/stretched/v7-full-build.log) and [axiom audit](lean/stretched/v7-final-axioms.txt)
+
+The two final theorems, `stretched_counting_bound` and `stretched_counting_100`,
+use only the standard Lean axioms. Dirichlet GRH is an explicit hypothesis.
+
 ## Endpoint: a Lean-verified counting bound
 
 Under Dirichlet GRH, for each fixed \(0<\delta\leq 1\), there is a constant

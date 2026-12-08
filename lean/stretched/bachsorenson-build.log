@@ -1,0 +1,113 @@
+⚠ [18272/18417] Replayed Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorPartialProductFactor
+warning: Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.lean:47:10: This simp argument is unused:
+  analyticOrderAt_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18314/18417] Replayed Erdos985.Statement
+warning: Erdos985/Statement.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18315/18417] Ran Erdos985.Statement:irArts
+warning: Erdos985/Statement.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18316/18417] Replayed Erdos985.Analytic.Perron.Kernel
+warning: Erdos985/Analytic/Perron/Kernel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18317/18417] Ran Erdos985.Analytic.Perron.Kernel:irArts
+warning: Erdos985/Analytic/Perron/Kernel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18318/18417] Replayed Erdos985.Analytic.Perron.Mellin
+warning: Erdos985/Analytic/Perron/Mellin.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18319/18417] Ran Erdos985.Analytic.Perron.Mellin:irArts
+warning: Erdos985/Analytic/Perron/Mellin.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18320/18417] Replayed Erdos985.Analytic.Perron.Bounds
+warning: Erdos985/Analytic/Perron/Bounds.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18321/18417] Ran Erdos985.Analytic.Perron.Bounds:irArts
+warning: Erdos985/Analytic/Perron/Bounds.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18322/18417] Replayed Erdos985.Analytic.Digamma.EulerMascheroni
+warning: Erdos985/Analytic/Digamma/EulerMascheroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18323/18417] Ran Erdos985.Analytic.Digamma.EulerMascheroni:irArts
+warning: Erdos985/Analytic/Digamma/EulerMascheroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18324/18417] Replayed Erdos985.Analytic.Digamma
+warning: Erdos985/Analytic/Digamma.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18325/18417] Ran Erdos985.Analytic.Digamma:irArts
+warning: Erdos985/Analytic/Digamma.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18326/18417] Replayed Erdos985.Analytic.Constants.VonMangoldt
+warning: Erdos985/Analytic/Constants/VonMangoldt.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18327/18417] Ran Erdos985.Analytic.Constants.VonMangoldt:irArts
+warning: Erdos985/Analytic/Constants/VonMangoldt.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18328/18417] Replayed Erdos985.Analytic.Constants
+warning: Erdos985/Analytic/Constants.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18329/18417] Ran Erdos985.Analytic.Constants:irArts
+warning: Erdos985/Analytic/Constants.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18330/18417] Replayed Erdos985.Analytic.XiOrder.LogGrowth
+warning: Erdos985/Analytic/XiOrder/LogGrowth.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18331/18417] Ran Erdos985.Analytic.XiOrder.LogGrowth:irArts
+warning: Erdos985/Analytic/XiOrder/LogGrowth.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18336/18417] Replayed Erdos985.Analytic.XiGrowth
+warning: Erdos985/Analytic/XiGrowth.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18337/18417] Ran Erdos985.Analytic.XiGrowth:irArts
+warning: Erdos985/Analytic/XiGrowth.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18338/18417] Replayed Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries
+warning: Erdos985/Analytic/ExplicitFormula/Bounds/DigammaSeries.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18339/18417] Ran Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries:irArts
+warning: Erdos985/Analytic/ExplicitFormula/Bounds/DigammaSeries.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18340/18417] Replayed Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum
+warning: Erdos985/Analytic/ExplicitFormula/Bounds/GammaSum.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18341/18417] Ran Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum:irArts
+warning: Erdos985/Analytic/ExplicitFormula/Bounds/GammaSum.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18342/18417] Replayed Erdos985.Analytic.Principal.Bounds.Numerics
+warning: Erdos985/Analytic/Principal/Bounds/Numerics.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18343/18417] Ran Erdos985.Analytic.Principal.Bounds.Numerics:irArts
+warning: Erdos985/Analytic/Principal/Bounds/Numerics.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18344/18417] Replayed Ankeny.PrimePowers
+warning: Ankeny/PrimePowers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18345/18417] Ran Ankeny.PrimePowers:irArts
+warning: Ankeny/PrimePowers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18346/18417] Replayed BachSorenson.PrimePowers
+warning: BachSorenson/PrimePowers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18347/18417] Ran BachSorenson.PrimePowers:irArts
+warning: BachSorenson/PrimePowers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18348/18417] Built Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization (4.9s)
+✔ [18350/18417] Built Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Summability (3.4s)
+✔ [18352/18417] Built Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanMajorantBound (10s)
+✔ [18354/18417] Built Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Growth (4.3s)
+✔ [18356/18417] Built Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order (2.3s)
+✔ [18358/18417] Built Erdos985.Bach (193s)
+✔ [18360/18417] Built Erdos985.Analytic.Perron.Residue (194s)
+⚠ [18362/18417] Built Erdos985.Analytic.Hadamard.Fiber (179s)
+warning: Erdos985/Analytic/Hadamard/Fiber.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18363/18417] Ran Erdos985.Analytic.Hadamard.Fiber:irArts
+warning: Erdos985/Analytic/Hadamard/Fiber.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18364/18417] Built Erdos985.Analytic.Perron.Weighted (194s)
+⚠ [18366/18417] Built Erdos985.Analytic.Perron (221s)
+warning: Erdos985/Analytic/Perron.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18367/18417] Ran Erdos985.Analytic.Perron:irArts
+warning: Erdos985/Analytic/Perron.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18368/18417] Built Erdos985.Analytic.Hadamard (222s)
+warning: Erdos985/Analytic/Hadamard.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18369/18417] Ran Erdos985.Analytic.Hadamard:irArts
+warning: Erdos985/Analytic/Hadamard.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18370/18417] Built Erdos985.Analytic.ExplicitFormula.Basic (261s)
+✔ [18372/18417] Built Erdos985.Analytic.Principal.Bounds.Xi (263s)
+✔ [18374/18417] Built Erdos985.Analytic.ExplicitFormula.Identity.Zeros (727s)
+✔ [18376/18417] Built Erdos985.Analytic.ExplicitFormula.Bounds.ZeroTerm (728s)
+✔ [18378/18417] Built Erdos985.Analytic.ExplicitFormula.Identity.Terms (729s)
+✔ [18380/18417] Built Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv (729s)
+✔ [18382/18417] Built Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart (730s)
+✔ [18384/18417] Built Erdos985.Analytic.ExplicitFormula.StepA.GammaFactor (743s)
+✔ [18386/18417] Built Erdos985.Analytic.ExplicitFormula.Bounds (311s)
+✔ [18388/18417] Built Erdos985.Analytic.ExplicitFormula.StepA (299s)
+✔ [18390/18417] Built Erdos985.Analytic.Principal.Bounds.Gamma (314s)
+✔ [18392/18417] Built Erdos985.Analytic.ExplicitFormula.ZeroSum.Bounds (282s)
+✔ [18394/18417] Built Erdos985.Analytic.Principal.Identity.Zeros (282s)
+✔ [18396/18417] Built Erdos985.Analytic.ExplicitFormula.ZeroSum.FuncEq (282s)
+✔ [18398/18417] Built Erdos985.Analytic.ExplicitFormula.Identity (285s)
+✔ [18400/18417] Built Erdos985.Analytic.ExplicitFormula.ZeroSum (80s)
+✔ [18402/18417] Built Erdos985.Analytic.ExplicitFormula (65s)
+✔ [18404/18417] Built Erdos985.Analytic.Principal.Bounds (76s)
+✔ [18406/18417] Built Erdos985.Analytic.Principal.Identity (79s)
+✔ [18408/18417] Built Erdos985.Analytic.Principal (42s)
+✔ [18410/18417] Built Ankeny.Analytic (25s)
+✔ [18412/18417] Built Ankeny.Split (33s)
+✔ [18414/18417] Built BachSorenson.Character (31s)
+✔ [18416/18417] Built BachSorenson.Orthogonality (31s)
+Build completed successfully (18417 jobs).

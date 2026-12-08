@@ -1,0 +1,2 @@
+stretched_counting_bound: Classical.choice, Quot.sound, propext
+stretched_counting_100: Classical.choice, Quot.sound, propext
