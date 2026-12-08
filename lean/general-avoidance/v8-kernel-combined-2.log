@@ -1,0 +1,389 @@
+KernelCombined.lean:120:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+KernelCombined.lean:184:18: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:184:22: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:184:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+KernelCombined.lean:236:18: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+KernelCombined.lean:429:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:530:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:535:59: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:536:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:540:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:540:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+KernelCombined.lean:682:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'GeneralCRTProof.CRTState.split_for_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.CRTState.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+KernelCombined.lean:849:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+KernelCombined.lean:897:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+KernelCombined.lean:886:6: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:886:10: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:886:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+KernelCombined.lean:1039:52: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KernelCombined.lean:1092:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Nat.lcmUpto] at hh
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+KernelCombined.lean:1120:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+KernelCombined.lean:1137:26: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:1137:30: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:1137:30: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+KernelCombined.lean:1189:55: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1235:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+KernelCombined.lean:1347:28: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:1347:32: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:1347:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+KernelCombined.lean:1370:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+KernelCombined.lean:1373:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:1485:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1494:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1495:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'_private.KernelCombined.0.GeneralCRTProof.CRTState.initial_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.KernelCombined.0.GeneralCRTProof.CRTState.refinement_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.KernelCombined.0.GeneralCRTProof.CRTState.prob_same_on_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.KernelCombined.0.GeneralCRTProof.CRTState.fiber_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.KernelCombined.0.GeneralCRTProof.CRTState.square_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KernelCombined.lean:1553:56: warning: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GeneralCRTProof.crt_fiber_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.crt_refinement_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.fixed_crt_from_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.fixed_crt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+KernelCombined.lean:1703:13: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Bits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:1760:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1767:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+KernelCombined.lean:1868:41: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KernelCombined.lean:1905:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+KernelCombined.lean:1918:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1918:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:1921:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:1921:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:1949:23: warning: This simp argument is unused:
+  Fintype.card_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rejectClause]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:1992:55: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:2059:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2065:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2197:26: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:2199:69: warning: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KernelCombined.lean:2254:15: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Bits, T, ← pow_mul, mul_comm, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:2252:33: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:2252:37: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:2252:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+KernelCombined.lean:2318:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2318:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2322:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2322:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2348:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2354:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2354:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'GeneralCRTProof.EncodingProof.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.encoding_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.general_crt_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+KernelCombined.lean:2678:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2678:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2683:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KernelCombined.lean:2683:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+KernelCombined.lean:2703:34: warning: This simp argument is unused:
+  Fintype.card_pi_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [_root_.BazziRazborov.Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:2709:8: warning: This simp argument is unused:
+  Finset.mem_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KernelCombined.lean:2826:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PrimeAvoidanceWidth.bounded_cnf_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceWidth.bounded_cnf_sandwich_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+KernelCombined.lean:3021:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+KernelCombined.lean:3192:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+KernelCombined.lean:3192:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PrimeCongruenceAvoidanceV8.constant_ratio_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.finite_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.general_prime_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.general_count_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.construct_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.general_count_from_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCongruenceAvoidanceV8.prime_congruence_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceWidth.bounded_cnf_sandwich_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.general_crt_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.prime_congruence_avoidance_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.prime_congruence_avoidance_K7' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralCRTProof.prime_congruence_avoidance_full : ∀ (W : PrimeCongruenceAvoidanceV8.Family) (c K α : ℝ),
+  ESCDepthMain.DirichletGRH →
+    2 < c →
+      0 ≤ K →
+        0 < α →
+          α < 1 / (max K 2 + 3) →
+            PrimeCongruenceAvoidanceV8.JacobiBarrier W →
+              PrimeCongruenceAvoidanceV8.DensityBound W c K → PrimeCongruenceAvoidanceV8.CountingConclusion W K α
+GeneralCRTProof.prime_congruence_avoidance_K7 : ∀ (W : PrimeCongruenceAvoidanceV8.Family) (c α : ℝ),
+  ESCDepthMain.DirichletGRH →
+    2 < c →
+      0 < α →
+        α < 1 / 10 →
+          PrimeCongruenceAvoidanceV8.JacobiBarrier W →
+            PrimeCongruenceAvoidanceV8.DensityBound W c 7 → PrimeCongruenceAvoidanceV8.CountingConclusion W 7 α
+GeneralCRTProof.general_crt_producer : PrimeCongruenceAvoidanceV8.GeneralCRTProducer
+'PrimeAvoidanceWidth.bounded_cnf_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceWidth.bounded_cnf_sandwich_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.general_crt_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.prime_congruence_avoidance_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralCRTProof.prime_congruence_avoidance_K7' depends on axioms: [propext, Classical.choice, Quot.sound]

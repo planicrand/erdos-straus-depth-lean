@@ -1,0 +1,10 @@
+import GeneralCRTIntegration
+
+#check @GeneralCRTProof.prime_congruence_avoidance_full
+#check @GeneralCRTProof.prime_congruence_avoidance_K7
+#check @GeneralCRTProof.general_crt_producer
+#print axioms PrimeAvoidanceWidth.bounded_cnf_sandwich
+#print axioms PrimeAvoidanceWidth.bounded_cnf_sandwich_exp
+#print axioms GeneralCRTProof.general_crt_producer
+#print axioms GeneralCRTProof.prime_congruence_avoidance_full
+#print axioms GeneralCRTProof.prime_congruence_avoidance_K7

@@ -1,5 +1,22 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Prime congruence avoidance: Lean-verified (v8)
+
+The general theorem counts primes that avoid a family of forbidden residue
+classes up to a stretched-exponential cutoff. It assumes Dirichlet GRH and
+explicit Jacobi-symbol and density conditions on that family. The finite
+Chinese remainder construction and width-sensitive polynomial approximation
+are proved in Lean rather than assumed.
+
+- [Preprint (PDF)](preprint/prime-congruence-avoidance.pdf) and [LaTeX source](preprint/prime-congruence-avoidance.tex)
+- [Lean source, reproduction commands, and build audit](lean/general-avoidance/README.md)
+
+The preprint also specializes the general theorem to the Erdős–Straus
+family with the earlier density exponent `K=40`, giving `α < 1/43` without
+requiring `p ≡ 1 (mod 840)` in its conclusion. This specialization is
+explained in the paper, not audited as a separate Lean declaration. The
+`K=7` corollary still assumes its stronger density estimate.
+
 ## Stretched-exponential search depth: Lean-verified
 
 Under Dirichlet GRH, for each fixed \(0<\alpha<1/83\) there is \(C>0\) such

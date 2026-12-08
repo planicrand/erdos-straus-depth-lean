@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\title[Prime congruence avoidance under GRH]{Prime congruence avoidance with a Jacobi-symbol obstruction under GRH}
+\author{Teruaki Murakami}
+\date{December 8, 2026}
+\subjclass[2020]{11N13, 11N36, 11D68}
+\keywords{primes in arithmetic progressions, Chinese remainder theorem, local lemma, Boolean Fourier analysis, Erd\H{o}s--Straus equation}
+\begin{document}
+\begin{abstract}
+For each modulus \(R\), prescribe a set of forbidden residue classes \(W_R\).
+Assume the sets are empty at even moduli and consist of units of Jacobi symbol \(-1\) at odd moduli. Suppose the sum of their relative densities, weighted by \(c^{\omega(R)}\) for a fixed \(c>2\), is \(O((1+\log B)^K)\) up to \(R\le B\).
+Under Dirichlet GRH, for every \(0<\alpha<1/(\max\{K,2\}+3)\), we obtain at least \(X\exp(-C(\log X)^{(K+2)\alpha})\) primes in each sufficiently large dyadic interval avoiding all forbidden classes up to \(B=\lfloor\exp((\log X)^\alpha)\rfloor\).
+A finite Chinese remainder construction yields a model survival bound. A width-sensitive lower polynomial for a Boolean encoding transfers it to primes by low-degree moment estimates.
+The general theorem and its \(K=7\) specialization are verified in Lean~4. The latter retains the \(K=7\) density hypothesis.
+\end{abstract}
+\maketitle
+\section{Statement and context}
+A family of congruence tests is easy to combine over a fixed finite range: one can pass to classes modulo the least common multiple of the moduli. That modulus becomes too large for direct application of a prime-distribution estimate when the test range grows as a stretched exponential of \(\log X\). Here we count primes avoiding the tests without estimating the distribution of primes modulo the full least common multiple.
+
+Let \(W_R\subseteq\mathbb Z/R\mathbb Z\) for every integer \(R\ge2\).
+The \emph{Jacobi obstruction} is the condition that \(W_R=\varnothing\) for even \(R\) and that each odd-modulus class \(r\in W_R\) is a unit and has Jacobi symbol \((r/R)=-1\). Let \(\omega(R)\) be the number of distinct prime factors of \(R\) and let \(\varphi(R)\) be Euler's totient. Define
+\[
+ D_c(B)=\sum_{2\le R\le B}c^{\omega(R)}
+                     \frac{|W_R|}{\varphi(R)},\qquad \ell_B=1+\log B.
+\]
+Write \(G_B(n)=1\) when \(n\bmod R\notin W_R\) for all \(2\le R\le B\), and \(G_B(n)=0\) otherwise. In the theorem, \emph{Dirichlet GRH} means the zeros in the open critical strip of every Dirichlet \(L\)-function lie on the critical line.
+\begin{theorem}\label{th:main}
+Assume Dirichlet GRH. Let \(c>2\), \(K\ge0\), and suppose \(W\) satisfies the Jacobi obstruction and \(D_c(B)\le D\ell_B^K\) for some \(D>0\) and every integer \(B\ge2\). Fix
+\[
+ 0<\alpha<\frac{1}{\max\{K,2\}+3},
+ \qquad B_X=\left\lfloor\exp((\log X)^\alpha)\right\rfloor.
+\]
+There exist \(C>0\) and \(X_0\in\N\) such that for every integer \(X\ge X_0\),
+\[
+ \#\{p\text{ prime}:X/2<p\le X,\ G_{B_X}(p)=1\}
+ \ \ge X\exp\!\left(-C(\log X)^{(K+2)\alpha}\right).
+\]
+\end{theorem}
+The constant and threshold may depend on the family and the fixed parameters. The displayed count is \(X^{1-o(1)}\); a positive proportion of primes is not asserted. The strict upper bound on \(\alpha\) comes from the error estimate, not from a known obstruction at equality.
+\begin{corollary}\label{cor:k7}
+Under the same hypotheses with \(K=7\), for every \(0<\alpha<1/10\) the count is at least \(X\exp(-C(\log X)^{9\alpha})\). This statement assumes \(D_c(B)\ll\ell_B^7\) for the family in question.
+\end{corollary}
+
+One motivation is the Type~II divisibility criterion for the Erd\H{o}s--Straus equation; see Elsholtz--Tao \cite{et}, Dahan \cite[Theorem~3.9(ii)]{dahan}, and the discussion in Section~\ref{sec:es}. The companion work \cite{v7} proves a stretched-exponential depth bound for that specific witness modulus. The purpose here is to separate the family-specific arithmetic from the counting argument. In particular, the weighted density is a hypothesis of the general theorem, whereas the conditioning and the Boolean polynomial are constructed.
+
+\section{A conditioned Chinese remainder model}
+Let \(L_B=\operatorname{lcm}(1,\ldots,B)\). For \(B\ge840\), the unit group modulo \(L_B\) is a product over primes \(q\le B\) of the unit groups of the full prime powers \(d_q=q^{\lfloor\log B/\log q\rfloor}\). Under uniform measure these coordinates are independent. For each \(R\le B\) let \(E_R\) be the event that the residue modulo \(R\) lies in \(W_R\); it reads only coordinates indexed by prime divisors of \(R\).
+\begin{lemma}\label{lem:crt}
+Put \(H=(840D+1)\ell_B^K\). There is a product \(M\mid L_B\) of full prime-power blocks and a reduced class \(b\bmod M\), with \(840\mid M\) and \(b\equiv1\bmod840\), such that
+\[
+ \log M\ll_c H\ell_B^2,\qquad
+ \Prob(G_B(r)=1\mid r\equiv b\bmod M)\ge e^{-4H}.
+\]
+\end{lemma}
+\begin{proof}
+Condition first on \(r\equiv1\bmod840\); this increases any event probability by at most \(\varphi(840)\le840\). Since reduction of units from modulus \(L_B\) to \(R\mid L_B\) is onto and has equal fibers, the unconditional probability of \(E_R\) is \(|W_R|/\varphi(R)\). Choose full blocks for \(q=2,3,5,7\) by a choice of lift that does not increase the conditional average of the sum of probabilities weighted by \(c^{\omega(R)}\). Such a lift exists by averaging; each odd block is fixed at a square modulo its prime. The remaining uniform blocks are still independent.
+
+At a stage of this procedure, let \(U_R\) be the set of unfixed prime factors of \(R\) and let \(u_R\) be the probability of \(E_R\) in the current model. Use the potential and coordinate load
+\[
+ \Phi=\sum_R c^{|U_R|}u_R,\qquad
+ \lambda_q=\sum_{R:q\in U_R}c^{|U_R|}u_R .
+\]
+Initially \(\Phi\le H\). If \(\lambda_q>1/(64\ell_B)\), fix the full \(q\)-block at a unit which is a square modulo \(q\). Here \(q\) is odd, and exactly half of the possible units are allowed. Over these choices the averaged probability of an affected event is at most \(2u_R\). Its weight falls by a factor \(c\); other summands are unchanged since they do not read this block. Thus some choice decreases \(\Phi\) by at least \((1-2/c)\lambda_q\). Since \(\Phi\ge0\), at most \(64H\ell_B/(1-2/c)\) such blocks are fixed. Each contributes at most \(\log B\) to \(\log M\).
+
+Once all remaining loads are at most \(1/(64\ell_B)\), an event with \(U_R=\varnothing\) has probability zero: even moduli contribute nothing, and a unit at an odd modulus with all prime coordinates fixed to squares has Jacobi symbol \(+1\). Every other \(u_R\) is at most \(1/(64\ell_B)\). In the dependency graph joining events that share an unfixed coordinate, the sum of probabilities of the neighbors of \(E_R\) is at most \(|U_R|/(64\ell_B)\le1/4\), since \(\omega(R)\le2\log B\). This is a dependency graph in the full sense: a collection of non-neighbor events reads no coordinate of \(E_R\). Apply the asymmetric Lov\'asz local lemma \cite{ell} with parameters \(2u_R\). Its hypotheses hold because the neighbor product is at least \(1-2\sum_{S\sim R}u_S\ge1/2\). Its avoidance lower bound is
+\[
+ \prod_R(1-2u_R)\ge \exp\!\left(-4\sum_R u_R\right)\ge e^{-4H},
+\]
+using \(u_R\le1/4\) and \(\sum_Ru_R\le\Phi\le H\).
+\end{proof}
+
+\section{Encoding and the role of width}
+For each unfixed block \(d_i\le B\), encode the \(\varphi(d_i)\) unit residues by a surjection from \(t\) bits with fibers differing in size by at most one. We can take \(t=\lceil\log_2(4B^2)\rceil\). The model measure \(\nu\) draws a uniform unit in each block independently and then a uniform preimage string in each draw. If \(U\) is the uniform measure on the entire cube then
+\begin{equation}\label{eq:ratio}
+ \nu(x)\le2U(x).
+\end{equation}
+Indeed, the density ratio in one block is at most \((1-B/2^t)^{-1}\), and there are at most \(B\) blocks. With \(B/2^t\le1/(4B)\), the total ratio is at most \(e^{1/2}<2\).
+
+The function indicating avoidance is a conjunctive normal form \(F\). For each \(R\) and each forbidden bit pattern on the unfixed blocks read by \(R\), include the clause that rejects exactly that pattern. The number \(N\) of bits, the maximum clause width \(w\), and the number \(m\) of clauses satisfy
+\begin{equation}\label{eq:size}
+ \log(N+1)=O(\ell_B),\quad w=O(\ell_B^2),\quad
+ \log(m+2)=O(\ell_B^2).
+\end{equation}
+For the latter two bounds, a modulus reads at most \(2\log B\) blocks of \(t=O(\ell_B)\) bits each, and contributes at most \(2^{2t\log B}\) patterns. There are at most \(B\) moduli. Every string in the inverse fiber of an integer congruent to \(b\bmod M\) and coprime to the remaining blocks has \(F=G_B\) at that integer. Moreover, \(\E_\nu F\ge e^{-4H}\) by Lemma~\ref{lem:crt}. The constant domination \eqref{eq:ratio}, rather than a ratio tending to one with the target error, keeps the number of bits in a block independent of \(H\).
+
+\begin{lemma}[A width-sensitive lower polynomial]\label{lem:poly}
+For any CNF \(F\) with \(m\) clauses of width at most \(w\) and any \(0<\eta<1\), on the uniform Boolean cube there exists a multilinear polynomial \(P\) with
+\begin{align*}
+ P&\le F,\qquad \E_U(F-P)\le\eta,\qquad |\widehat P(S)|\le2,\\
+ \deg P&\le 3000(w+1)(\log(m+2)+\log(1/\eta)).
+\end{align*}
+The coefficients are in the parity basis.
+\end{lemma}
+\begin{proof}
+Negate \(F\) and discard contradictory terms in the resulting DNF. Its at most \(m\) cylinder indicators \(A_1,\ldots,A_j\) have degree at most \(w\). Let \(f=1-F\) and let \(f_i\) be the OR of the terms strictly preceding \(i\).
+We use the width-dependent DNF Fourier-tail estimate of Linial--Mansour--Nisan type \cite{lmn}: for each width-\(w\) DNF and integer \(r\ge0\), there is a polynomial of degree at most
+\(d=120\max\{w,1\}(r+1)\) with squared uniform approximation error at most \(2\cdot 2^{-r}\). This precise form is the checked \texttt{esc\_prefix\_approx} interface in the companion formalization; it uses the bounded-width DNF restriction argument, not a general arbitrary-width sandwich. Apply it to each \(f_i\), obtaining \(g_i\).
+
+The first satisfied cylinder gives the pointwise identity
+\(f=\sum_i A_i(1-f_i)\). Set \(g=\sum_i A_i(1-g_i)\). Then \(g=0\) on \(f=0\), \(\deg g\le w+d\), and Cauchy--Schwarz gives \(\E_U(f-g)^2\le j^2(2\cdot 2^{-r})\). Form the polynomial
+\[
+ V=g(2-g)+\sum_i A_i(1-g)^2.
+\]
+It vanishes on \(f=0\), and on \(f=1\) there is at least one summand \((1-g)^2\), so \(V\ge f\). Also \(g(2-g)\le f\) pointwise, giving \(\E_U(V-f)\le j^3(2\cdot2^{-r})\). Hence \(P=1-V\) has degree at most \(3w+2d\), and is a lower polynomial for \(F\).
+
+Take \(r=\lceil8(\log(m+2)+\log(1/\eta))\rceil\). Then the gap is at most \(\eta\), and \(3w+2d\) is bounded by the claimed degree. Finally \(|P|\le F+(F-P)\), so for any parity \(\chi_S\) we have \(|\widehat P(S)|=|\E_U(P\chi_S)|\le1+\eta\le2\).
+\end{proof}
+The one-sided construction is in the line of Bazzi and Razborov \cite{bazzi,raz}; compare Tal \cite[Section~4.2]{tal} for related Fourier bounds. Here we use bounded clause width already present in the CRT encoding and do not assert a width-independent Tal sandwich. For \(\eta=e^{-10H}\), Lemma~\ref{lem:poly} and \eqref{eq:size} imply
+\begin{equation}\label{eq:degree}
+ k=\deg P=O(\ell_B^{\max\{K,2\}+2}),\qquad
+ \|\widehat P\|_1\le2(N+1)^k .
+\end{equation}
+The last bound follows by counting subsets of at most \(k\) coordinates.
+
+\section{Transfer to prime moments and proof of Theorem~\ref{th:main}}
+Take \(Y=4\lfloor X/4\rfloor\), write \(x_+=\max(x,0)\), and put
+\[
+ T_Y(u)=(Y-u)_+-2(3Y/4-u)_++(Y/2-u)_+ .
+\]
+This nonnegative tent is supported on \([Y/2,Y]\) and has area \(Y^2/16\). For a reduced progression \(a\bmod Q\), the required smoothed progression estimate under GRH is
+\begin{equation}\label{eq:ap}
+ \sum_{\substack{Y/2<p\le Y\\p\equiv a\bmod Q}}
+       \log p\, T_Y(p)/Y
+   =\frac{Y}{16\varphi(Q)}+
+       O\!\left(\sqrt Y\log^2(2YQ)\right).
+\end{equation}
+For example, the standard GRH bound for the von Mangoldt sum in a reduced progression gives the same error \(O(\sqrt u\log^2(2uQ))\) at a cutoff \(u\); removing prime powers costs \(O(\sqrt u\log^2(2u))\). Partial summation against \(T_Y/Y\) proves \eqref{eq:ap}. The formal proof uses the explicit tent estimate built from three integrated weights in \cite{v7}; see Bach and Sorenson \cite{bach} for smoothed estimates under GRH.
+
+For \(B<X/2\), each prime \(X/2<p\le X\) with \(p\equiv b\bmod M\) is coprime to all remaining blocks. Give it weight
+\[
+ \frac{16\varphi(M)}{Y}\log p\,T_Y(p)/Y
+\]
+and spread that weight uniformly on its inverse fiber, independently by block. This defines a nonnegative measure \(\mu\) on the cube, not necessarily of total mass one. A parity \(\chi_S\) with \(|S|\le k\) reads at most \(k\) blocks. Its conditional average given their residues is a function of absolute value at most \(1\), so group the weighted prime sum by classes modulo \(Q=M\prod_{i\in I} d_i\), where \(I\) is the set of those blocks. The main term for each tuple is \(\varphi(M)/\varphi(Q)=1/\prod_{i\in I}\varphi(d_i)\), precisely its uniform model probability. There are at most \(B^k\) tuples. Summing the errors in \eqref{eq:ap} and allowing for the at most three integers lost when changing the lower endpoint from \(Y/2\) to \(X/2\) gives
+\begin{equation}\label{eq:mom}
+ \left|\E_\mu\chi_S-\E_\nu\chi_S\right|
+ \ll \frac{MB^k}{\sqrt X}\left(1+\log(2XMB^k)\right)^2 =: O(e).
+\end{equation}
+Here \(\E_\mu\) means integration against the stated weights. In particular there is no normalization error. By linearity, the discrepancy for \(P\) is \(O(\|\widehat P\|_1 e)\). Since \(F-P\ge0\), \eqref{eq:ratio} gives
+\begin{equation}\label{eq:transfer}
+ \E_\mu F\ge \E_\mu P
+ \ge e^{-4H}-2e^{-10H}-O(\|\widehat P\|_1e).
+\end{equation}
+
+Now put \(L=\log X\), \(s=\max\{K,2\}\), and \(B=B_X\). Eventually \(840\le B<X/2\) and \(\ell_B=O(L^\alpha)\). From \eqref{eq:size}, \eqref{eq:degree} and Lemma~\ref{lem:crt},
+\[
+ H=O(L^{K\alpha}),\qquad \log M=O(L^{(K+2)\alpha}),
+ \qquad k=O(L^{(s+2)\alpha}).
+\]
+The logarithmic costs \(\log(MB^k)\) and \(\log(2(N+1)^k)\) are both \(O(L^{(s+3)\alpha})\), so when \((s+3)\alpha<1\) we have
+\[
+ \|\widehat P\|_1e\le\exp(-L/2+o(L)).
+\] Also \(4H=o(L)\) and \(H\ge1\), so the right side of \eqref{eq:transfer} is at least \(e^{-4H}/2\) for sufficiently large \(X\). The weighted left side counts only avoiding primes. Each contributes at most \(16\varphi(M)\log X/Y\), and so the unweighted count is at least
+\[
+ \frac{Y}{32\varphi(M)\log X}\,e^{-4H}
+ \ \ge X\exp\!\left(-C L^{(K+2)\alpha}\right),
+\]
+using \(\varphi(M)\le M\) and \(Y\asymp X\). This proves the theorem. The construction keeps the primes in the class \(1\bmod840\); the stated and audited counting conclusion does not impose that extra filter.
+
+\section{The Erd\H{o}s--Straus specialization}\label{sec:es}
+A Type~II witness modulus \(R\) for the numerator prime \(p\) satisfies
+\[
+ R\equiv3\bmod4,\qquad at\mid (R+1)/4,\quad
+ R\mid pt+a\quad\text{for some }a,t\ge1.
+\]
+It is the modulus \(s\) in Dahan's Type~II criterion \cite[Theorem~3.9(ii)]{dahan}, not the denominator shift. Dahan \cite[Theorem~9.7(a)]{dahan2} obtains a logarithmic lower bound for this same witness size along an infinite sequence; the polylogarithmic endpoint and stretched bounds in \cite{v7} ask related questions at larger scales. Absence of a witness below a cutoff does not assert that no Type~II solution exists.
+
+Take \(W_R\) to consist of exactly the witness classes for this criterion (and empty unless \(R\equiv3\bmod4\)). These classes satisfy the Jacobi obstruction. Indeed if \(d\mid(R+1)/4\), then \(R\equiv-1\bmod4d\), so \((d/R)=1\) by quadratic reciprocity, including the supplementary law for \(2\). In particular \(a,t\) are units of Jacobi symbol \(+1\), so \(pt\equiv-a\bmod R\) gives \((p/R)=-1\).
+
+For clarity, two different density statements must be distinguished:
+\begin{itemize}
+\item The elementary weighted estimate used in \cite{v7} gives \(c=4,K=40\). To see the exponent, each pair of divisors of \((R+1)/4\) yields at most one class, so
+\[
+ 4^{\omega(R)}|W_R|/\varphi(R)
+ \le \tau(R)^3\tau((R+1)/4)^2/R.
+\]
+Here \(2^{\omega(R)}\le\tau(R)\), \(R/\varphi(R)\le2^{\omega(R)}\), and \(\tau\) is the divisor function. Cauchy--Schwarz uses the sixth and fourth harmonic moments \(\sum_{n\le B}\tau(n)^j/n\ll\ell_B^{2^j}\), giving \((64+16)/2=40\) (in the shifted factor, \(R\mapsto(R+1)/4\) is injective). The moment bound follows by induction from \(\tau(de)\le\tau(d)\tau(e)\): the \(j+1\) summand is bounded by the self-convolution of the \(j\)-summand, starting with the harmonic sum. Thus the general theorem gives the Type~II lower bound at every fixed \(0<\alpha<1/43\), with loss exponent \(42\alpha\). This improves the admissible \(\alpha\) range over the earlier \(1/83\) bound, but the conclusion used here counts primes without imposing the \(1\bmod840\) restriction in \cite{v7}. This is a mathematical specialization of the general result and the earlier density estimate, not a separately audited Lean entry point.
+\item The \(K=7\) estimate \(D_c(B)\ll\ell_B^7\) for this witness family and some \(c>2\) is \emph{not} proved here. If available, it would give the range \(\alpha<1/10\) and counting loss exponent \(9\alpha\) through Corollary~\ref{cor:k7}. The verified corollary does not remove that hypothesis.
+\end{itemize}
+At either scale \(B_X\), avoidance excludes each integer witness modulus \(R\le\lfloor\exp((\log X)^\alpha)\rfloor\). Hence for each counted prime \(p\le X\) every witness modulus is strictly greater than \(\exp((\log p)^\alpha)\).
+
+\section{Lean verification}
+The \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/general-avoidance}{companion repository} contains the general-avoidance code and verification transcripts. The audited counting declarations are, in namespace \texttt{GeneralCRTProof},
+\begin{center}
+\texttt{prime\_congruence\_avoidance\_full},\qquad
+\texttt{prime\_congruence\_avoidance\_K7}.
+\end{center}
+Each takes Dirichlet GRH, the Jacobi obstruction, and the stated weighted density hypothesis explicitly. No CRT-producer or unrestricted Tal-sandwich assumption occurs in either final declaration. The finite producer and width lemma were also audited. The build used Lean 4.36.0, Mathlib revision \texttt{fc4f59e577f}, and the Bach--Sorenson library revision \texttt{748ccada552}; the DNF part draws on TCSlib. For the two counting declarations, the only reported axioms were
+\begin{center}
+\texttt{propext},\quad \texttt{Classical.choice},\quad \texttt{Quot.sound}.
+\end{center}
+This report verifies the formal dependency boundary; it does not discharge the mathematical hypotheses stated as parameters.
+
+\section*{AI-use disclosure}
+ChatGPT assisted in drafting and revising the text throughout the manuscript and in preparing, debugging, and checking the Lean formalization.
+
+\begin{thebibliography}{11}
+\bibitem{bach} E.~Bach and J.~Sorenson, Explicit bounds for primes in residue classes,
+\emph{Math. Comp.} \textbf{65} (1996), 1717--1735.
+\href{https://doi.org/10.1090/S0025-5718-96-00763-6}{doi:10.1090/S0025-5718-96-00763-6}.
+\bibitem{bazzi} L.~M.~J. Bazzi, Polylogarithmic independence can fool DNF formulas,
+\emph{SIAM J. Comput.} \textbf{38} (2009), 2220--2272.
+\href{https://doi.org/10.1137/070691954}{doi:10.1137/070691954}.
+\bibitem{dahan} B.~Dahan, Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, \(n\equiv1\bmod24\), preprint (2026).
+\href{https://arxiv.org/abs/2608.24035v1}{arXiv:2608.24035v1}.
+\bibitem{dahan2} B.~Dahan, Composite witness sieves, Kneser--Plancherel containers, and the exponent \(5/7\) for the Erd\H{o}s--Straus conjecture, preprint (2026).
+\href{https://arxiv.org/abs/2611.08717}{arXiv:2611.08717}.
+\bibitem{et} C.~Elsholtz and T.~Tao, Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions, \emph{J. Aust. Math. Soc.} \textbf{94} (2013), 50--105.
+\href{https://doi.org/10.1017/S1446788712000468}{doi:10.1017/S1446788712000468}.
+\bibitem{ell} P.~Erd\H{o}s and L.~Lov\'asz, Problems and results on 3-chromatic hypergraphs and some related questions, \emph{Infinite and Finite Sets}, Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland, 1975, 609--627.
+\bibitem{lmn} N.~Linial, Y.~Mansour, and N.~Nisan, Constant depth circuits, Fourier transform, and learnability, \emph{J. ACM} \textbf{40} (1993), 607--620.
+\href{https://doi.org/10.1145/174130.174138}{doi:10.1145/174130.174138}.
+\bibitem{v7} T.~Murakami, Stretched-exponential lower bounds for Type II search depth in the Erd\H{o}s--Straus equation, preprint and companion Lean sources (2026).
+\href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/stretched}{Source and audit}.
+\bibitem{raz} A.~A.~Razborov, A simple proof of Bazzi's theorem,
+\emph{ACM Trans. Comput. Theory} \textbf{1} (2009), Article 3.
+\href{https://doi.org/10.1145/1490270.1490273}{doi:10.1145/1490270.1490273}.
+\bibitem{tal} A.~Tal, Tight bounds on the Fourier spectrum of \(\mathrm{AC}^0\),
+\emph{32nd Computational Complexity Conference}, LIPIcs \textbf{79} (2017), 15:1--15:31.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2017.15}{doi:10.4230/LIPIcs.CCC.2017.15}.
+\end{thebibliography}
+\end{document}
