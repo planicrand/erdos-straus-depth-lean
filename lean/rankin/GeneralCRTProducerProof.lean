@@ -1,8 +1,7 @@
 import GeneralCRTEncoding
 
 /-! Adapter to the exact V8 GeneralCRTProducer proposition.
-This module is intended to close the CRT obligation without assuming it.
-The source port and this adapter still require a Lean kernel build. -/
+The CRT obligation is constructive, and the chosen class lies in 1 mod 840. -/
 open scoped BigOperators
 noncomputable section
 namespace GeneralCRTProof
@@ -95,7 +94,7 @@ theorem log_bits_bound (e : Encoding B H c) (hB : 840 ≤ B) :
 
 /-- Construct the producer from a Jacobi barrier and the density estimate.
 All finite CRT work is performed by the generic source port. -/
-theorem general_crt_producer : GeneralCRTProducer := by
+theorem general_crt_producer_mod840 : GeneralCRTProducerOn (fun p => p % 840 = 1) := by
   classical
   intro W cWeight K hc hK hJ hD
   obtain ⟨D,hD0,hDensity⟩ := hD
@@ -152,7 +151,7 @@ theorem general_crt_producer : GeneralCRTProducer := by
           (by unfold uniform; positivity))
       hsurv := by rw [model_eq]; exact hSurv
       haccept := fun p hp hco => accept_expect e p hp hco }
-  refine ⟨H,g,hH,?_,?_,?_,?_⟩
+  refine ⟨H,g,hH,?_,?_,?_,?_,?_⟩
   · change D₀*L^K ≤ A*L^K
     exact mul_le_mul_of_nonneg_right (by dsimp [A]; linarith) (Real.rpow_nonneg hL0.le _)
   · change Real.log (f.M:ℝ) ≤ A*L^(K+2)
@@ -178,5 +177,21 @@ theorem general_crt_producer : GeneralCRTProducer := by
     exact (log_bits_bound e hB).trans (mul_le_mul_of_nonneg_right
       (by dsimp [A]; linarith) hL0.le)
 
+  · intro p hp
+    change p % f.M = f.a at hp
+    calc
+      p % 840 = (p % f.M) % 840 := (Nat.mod_mod_of_dvd p f.h840).symm
+      _ = f.a % 840 := by rw [hp]
+      _ = 1 := f.hbase
+
+theorem general_crt_producer : GeneralCRTProducer := by
+  intro W c K hc hK hj hd
+  obtain ⟨A,hA,hraw⟩ := general_crt_producer_mod840 W c K hc hK hj hd
+  refine ⟨A,hA,?_⟩
+  intro B hB
+  obtain ⟨H,g,hH,hHeight,hM,hF,hN,_⟩ := hraw B hB
+  exact ⟨H,g,hH,hHeight,hM,hF,hN⟩
+
+#print axioms general_crt_producer_mod840
 #print axioms general_crt_producer
 end GeneralCRTProof

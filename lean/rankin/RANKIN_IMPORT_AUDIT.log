@@ -1,3 +1,7 @@
+Separate import of the compiled RankinExactIntegration.olean
+Lean 4.36.0; VerifyRankin.lean with the assembly import
+Exit code: 0 (including the explicit p % 840 = 1 filter statement)
+
 ESCShiftedRankin.rankin_cover : ESCShiftedRankin.RankinCoverInput
 ESCShiftedRankin.shifted_mean : ESCDensityShifted.ShiftedMeanInput
 ESCShiftedRankin.es_stretched_counting_one_seventh_rankin : ESCDepthMain.DirichletGRH →
@@ -15,3 +19,20 @@ ESCShiftedRankin.es_stretched_counting_one_seventh_rankin : ESCDepthMain.Dirichl
 'ESCShiftedRankin.rankin_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ESCShiftedRankin.es_stretched_counting_one_seventh_rankin_mod840 : ESCDepthMain.DirichletGRH →
+  ∀ (α : ℝ),
+    0 < α →
+      α < 1 / 7 →
+        ∃ ε,
+          0 < ε ∧
+            α < 1 / (7 + ε) ∧
+              ∃ C,
+                0 < C ∧
+                  ∃ X₀,
+                    ∀ (X : ℕ),
+                      X₀ ≤ X →
+                        ↑X * Real.exp (-C * Real.log ↑X ^ ((6 + ε) * α)) ≤
+                          ↑(ESCDensityShifted.esGoodPrimesMod840 α X).card
+'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin_mod840' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

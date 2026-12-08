@@ -15,6 +15,15 @@ theorem prime_congruence_avoidance_full (W : Family) (c K α : ℝ)
   exact prime_congruence_avoidance W c K α hGRH hc hK hα hα' hJacobi hDensity
     general_crt_producer
 
+/-- The same bound holds within the progression 1 mod 840. -/
+theorem prime_congruence_avoidance_full_mod840 (W : Family) (c K α : ℝ)
+    (hGRH : ESCDepthMain.DirichletGRH) (hc : 2 < c) (hK : 0 ≤ K)
+    (hα : 0 < α) (hα' : α < 1/(max K 2+3))
+    (hJacobi : JacobiBarrier W) (hDensity : DensityBound W c K) :
+    CountingConclusionOn (fun p => p % 840 = 1) W K α :=
+  prime_congruence_avoidance_on (fun p => p % 840 = 1) W c K α hGRH hc hK hα hα'
+    hJacobi hDensity general_crt_producer_mod840
+
 /-- Specialization to the improved density exponent K=7. This does not
     assert the ES-specific density estimate; it takes that estimate explicitly. -/
 theorem prime_congruence_avoidance_K7 (W : Family) (c α : ℝ)

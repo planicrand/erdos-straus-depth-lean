@@ -1,9 +1,16 @@
-For the Rankin refinement, see [the build instructions and audit](RANKIN_COMPLETE_README.md).
+# Stretched-exponential Type II search depth
 
-# ESC depth v8 — width-sandwich proof candidate
+The Rankin refinement proves the counting bound for every `0 < α < 1/7`
+under Dirichlet GRH, counting only primes `p ≡ 1 (mod 840)`. The final
+Lean declaration is `ESCShiftedRankin.es_stretched_counting_one_seventh_rankin_mod840`.
+The unrestricted declaration remains available.
 
-See [WIDTH_SANDWICH_README.md](WIDTH_SANDWICH_README.md) for the new proof route and build commands.
-The new V8 source has NOT been compiled.
+- [Build instructions and theorem audit](RANKIN_COMPLETE_README.md)
+- [Separate post-build import audit](RANKIN_IMPORT_AUDIT.log)
+- [Technical notes on the width-sandwich argument](WIDTH_SANDWICH_README.md)
+
+The technical notes for earlier stages are historical. For current kernel
+verification, use the Rankin build and the separate import audit above.
 
 ## Historical v7 verification
 

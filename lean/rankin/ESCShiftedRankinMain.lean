@@ -30,8 +30,17 @@ theorem es_stretched_counting_one_seventh_rankin (hGRH : DirichletGRH)
         (X:ℝ)*Real.exp (-C*(Real.log (X:ℝ))^((6+ε)*α)) ≤ (esGoodPrimes α X).card :=
   es_stretched_counting_one_seventh hGRH shifted_mean α hα hα'
 
+/-- Within 1 mod 840, Dirichlet GRH is the only analytic hypothesis. -/
+theorem es_stretched_counting_one_seventh_rankin_mod840 (hGRH : DirichletGRH)
+    (α : ℝ) (hα : 0 < α) (hα' : α < 1/7) :
+    ∃ ε : ℝ, 0 < ε ∧ α < 1/(7+ε) ∧
+      ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        (X:ℝ)*Real.exp (-C*(Real.log (X:ℝ))^((6+ε)*α)) ≤ (esGoodPrimesMod840 α X).card :=
+  es_stretched_counting_one_seventh_mod840 hGRH shifted_mean α hα hα'
+
 #print axioms rankin_cover
 #print axioms shifted_mean
 #print axioms es_stretched_counting_one_seventh_rankin
+#print axioms es_stretched_counting_one_seventh_rankin_mod840
 end
 end ESCShiftedRankin

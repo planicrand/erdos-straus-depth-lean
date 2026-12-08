@@ -12,13 +12,7 @@
 \keywords{Erd\H{o}s--Straus equation, Type II witnesses, Rankin's trick, shifted divisor sums, Dirichlet GRH, Lean}
 \begin{document}
 \begin{abstract}
-Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
-For each \(0<\alpha<1/7\), some \(\varepsilon,C>0\), with
-\(\alpha<1/(7+\varepsilon)\), give at least
-\(X\exp(-C(\log X)^{(6+\varepsilon)\alpha})\) primes \(p\) in every sufficiently large interval \((X/2,X]\) for which every Type II witness modulus exceeds \(\exp((\log X)^\alpha)\).
-The arithmetic input is an unconditional shifted mean for
-\(c^{\omega(4m-1)}(4m-1)\tau_3(m)/\varphi(4m-1)\), \(2<c\le3\).
-We prove it by positive divisor expansions and a Rankin tilt applied to the first crossing of a size threshold by a sorted prime-factor prefix. No general shifted-sieve theorem is needed in this route. The Lean development proves this shifted mean and combines it with the general prime congruence avoidance theorem.
+Under Dirichlet GRH, for each \(0<\alpha<1/7\) some \(\varepsilon,C>0\), with \(\alpha<1/(7+\varepsilon)\), give at least \(X\exp(-C(\log X)^{(6+\varepsilon)\alpha})\) primes \(p\equiv1\pmod{840}\) in every sufficiently large interval \((X/2,X]\) with no Type II witness modulus up to \(\exp((\log X)^\alpha)\). The arithmetic input is an unconditional shifted mean for \(c^{\omega(4m-1)}(4m-1)\tau_3(m)/\varphi(4m-1)\), \(2<c\le3\). A Rankin tilt at the first crossing of a size threshold by a prime-factor prefix proves this mean without a general shifted-sieve theorem. Lean verifies the mean and its application to prime congruence avoidance.
 \end{abstract}
 \maketitle
 \enlargethispage{\baselineskip}
@@ -39,11 +33,11 @@ There exist \(\varepsilon>0\) with \(\alpha<1/(7+\varepsilon)\), \(C>0\), and \(
 \[
  X\exp\!\left(-C(\log X)^{(6+\varepsilon)\alpha}\right)
 \]
-primes in \((X/2,X]\) have no Type~II witness modulus \(R\le B_X\).
+primes \(p\equiv1\pmod{840}\) in \((X/2,X]\) have no Type~II witness modulus \(R\le B_X\).
 \end{theorem}
-Every witness modulus for such a prime therefore exceeds \(\exp((\log X)^\alpha)\), hence also \(\exp((\log p)^\alpha)\). The count is at least \(X^{1-o(1)}\) for each fixed admissible \(\alpha\); a positive proportion of primes is not asserted. The counting conclusion does not impose a residue-class filter on \(p\). It does not reach \(\alpha=1/7\), and absence of a witness up to \(B_X\) is not absence of a Type~II solution.
+Every witness modulus for such a prime therefore exceeds \(\exp((\log X)^\alpha)\), hence also \(\exp((\log p)^\alpha)\). The count is at least \(X^{1-o(1)}\) for each fixed admissible \(\alpha\); a positive proportion of primes is not asserted. The bound counts only primes in the stated residue class. It does not reach \(\alpha=1/7\), and absence of a witness up to \(B_X\) is not absence of a Type~II solution.
 
-For the same witness modulus, Dahan \cite[Theorem~9.7(a)]{dahan2} obtains a logarithmic depth bound along an infinite sequence of primes. The earlier stretched-depth development \cite{v7} works in the class \(1\bmod840\) and reaches \(0<\alpha<1/83\), with counting loss exponent \(42\alpha\). The general avoidance theorem \cite{v8} separates the prime-counting step from the arithmetic specification of a forbidden family. Its earlier prose application at \(K=40\) reaches \(0<\alpha<1/43\) without that extra residue-class filter. The new input here improves the weighted density exponent to \(K=4+\varepsilon\), via a shifted mean. This stronger shifted mean also follows in ordinary mathematics from classical estimates for multiplicative weights at two polynomial values, such as Nair--Tenenbaum \cite{nt} or Henriot \cite[Corollary~2]{henriot}; we do not claim a new general shifted-sum estimate. Our direct proof reduces this particular mean to elementary prime estimates and finite divisor sums, to make the result accessible to the proof assistant.
+For the same witness modulus, Dahan \cite[Theorem~9.7(a)]{dahan2} obtains a logarithmic depth bound along an infinite sequence of primes. The earlier stretched-depth development \cite{v7} works in the class \(1\bmod840\) and reaches \(0<\alpha<1/83\), with counting loss exponent \(42\alpha\). Theorem~\ref{th:main} improves both exponents in that same residue class. The general avoidance theorem \cite{v8} separates the prime-counting step from the arithmetic specification of a forbidden family. Its earlier prose application at \(K=40\) reaches \(0<\alpha<1/43\) without that extra residue-class filter. The new input here improves the weighted density exponent to \(K=4+\varepsilon\), via a shifted mean. This stronger shifted mean also follows in ordinary mathematics from classical estimates for multiplicative weights at two polynomial values, such as Nair--Tenenbaum \cite{nt} or Henriot \cite[Corollary~2]{henriot}; we do not claim a new general shifted-sum estimate. Our direct proof reduces this particular mean to elementary prime estimates and finite divisor sums, to make the result accessible to the proof assistant.
 
 \section{The shifted mean and the witness density}
 Let \(\omega\) count distinct prime factors, \(\Omega\) count prime factors with multiplicity, let \(\varphi\) be Euler's totient, and let \(\tau_3(m)\) count ordered triples of positive integers of product \(m\).
@@ -166,20 +160,22 @@ For reference, the general counting theorem \cite{v8} applies to any family \(W_
 \]
 then Dirichlet GRH gives a lower bound of
 \(X\exp(-C(\log X)^{(K+2)\alpha})\) for the number of primes in \((X/2,X]\) avoiding all the classes through \(B_X\), provided \(\alpha<1/(\max\{K,2\}+3)\).
-The argument first conditions the finite Chinese remainder model by fixing square prime-power coordinates with large event loads. The local lemma gives survival probability at least \(e^{-4H}\) for \(H=O((1+\log B)^K)\) at progression cost \(\log M=O(H(1+\log B)^2)\). The remaining acceptance test is encoded by a CNF with width and log-size \(O((1+\log B)^2)\). A one-sided Boolean polynomial transfers survival from the model to primes using smoothed progression estimates under GRH. The resulting Fourier degree is \(O((1+\log B)^{\max\{K,2\}+2})\), and each parity reads at most that many prime-power coordinates. Their combined logarithmic modulus cost explains the term \(\max\{K,2\}+3\). These steps and their analytic inputs are as in \cite{v7,v8}.
+We retain the progression chosen by the finite Chinese remainder construction. Its first modulus contains \(840\) and its first residue is \(1\) modulo \(840\). Each refinement takes a multiple of the previous modulus and extends its residue by a congruence. Thus the final progression \(p\equiv a\pmod M\) has \(840\mid M\) and \(a\equiv1\pmod{840}\). The transfer already counts primes in \(a\bmod M\), so retaining \(1\bmod840\) costs nothing in the estimates.
+
+The argument conditions the finite Chinese remainder model by fixing square prime-power coordinates with large event loads. The local lemma gives survival probability at least \(e^{-4H}\) for \(H=O((1+\log B)^K)\) at progression cost \(\log M=O(H(1+\log B)^2)\). The remaining acceptance test is encoded by a CNF with width and log-size \(O((1+\log B)^2)\). A one-sided Boolean polynomial transfers survival from the model to primes using smoothed progression estimates under GRH. The resulting Fourier degree is \(O((1+\log B)^{\max\{K,2\}+2})\), and each parity reads at most that many prime-power coordinates. Their combined logarithmic modulus cost explains the term \(\max\{K,2\}+3\). These steps and their analytic inputs are as in \cite{v7,v8}.
 
 Equation \eqref{eq:density} supplies \(K=c+2\) unconditionally for the Type~II family, so set \(c=2+\varepsilon\). For any fixed \(0<\alpha<1/7\), one may take \(\varepsilon=(1-7\alpha)/2\), which is in \((0,1]\) and satisfies \(\alpha(7+\varepsilon)<1\). Then \(K=4+\varepsilon\) and the displayed counting loss exponent is \((6+\varepsilon)\alpha\). This proves Theorem~\ref{th:main}. Neither letting \(c\) equal \(2\) nor setting \(\alpha=1/7\) is justified by this argument.
 
 \section{Formal verification and reproducibility}
 The accompanying \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/rankin}{Lean sources and audit material} include the finite Rankin cover, the shifted mean and its composition with the general counting theorem. The final declaration is in namespace \texttt{ESCShiftedRankin}:
 \begin{center}
-\texttt{es\_stretched\_counting\_one\_seventh\_rankin}.
+\texttt{es\_stretched\_counting\_one\_seventh\_rankin\_mod840}.
 \end{center}
-The theorem takes Dirichlet GRH explicitly. In particular, neither a shifted mean nor a Rankin cover nor an unformalized general sieve theorem remains as an additional hypothesis. Relevant intermediate declarations include \texttt{rankin\_cover} and \texttt{shifted\_mean}. The standard axiom audit for the final theorem lists
+The conclusion counts a finset filtered by \(\texttt{p \% 840 = 1}\). The theorem takes Dirichlet GRH explicitly. In particular, neither a shifted mean nor a Rankin cover nor an unformalized general sieve theorem remains as an additional hypothesis. Relevant intermediate declarations include \texttt{rankin\_cover} and \texttt{shifted\_mean}. The standard axiom audit for the final theorem lists
 \begin{center}
 \texttt{propext},\qquad \texttt{Classical.choice},\qquad \texttt{Quot.sound}.
 \end{center}
-The \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_BUILD.log}{modular build} and \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_FINAL_AXIOMS.txt}{post-import audit} passed.
+The \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_BUILD.log}{build of the assembled source} and \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_FINAL_AXIOMS.txt}{post-import audit} passed.
 
 The build used Lean~4.36.0, Mathlib revision \texttt{fc4f59e577f}, and Bach--Sorenson revision \texttt{748ccada552}. The elementary prime estimates in the Lean proof are adapted from \cite{upstream}; the repository records the pinned dependency and license. The earlier analytic and Boolean Fourier modules are inherited from the companion formalizations. The theorem remains conditional on Dirichlet GRH even though GRH is a theorem parameter rather than a new Lean axiom.
 

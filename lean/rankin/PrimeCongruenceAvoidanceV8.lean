@@ -4,7 +4,7 @@ import PrimeAvoidanceWidthSandwich
 /-! General prime congruence avoidance, using a width-sensitive CNF sandwich.
     The existing v7 LMN/BR results are sufficient; no TalSandwich input.
     GeneralCRTIntegration supplies the concrete general CRT producer.
-    This source revision is a kernel-unverified candidate. -/
+    The count can retain a predicate satisfied by the CRT progression. -/
 
 open Filter
 open scoped BigOperators
@@ -109,11 +109,11 @@ theorem general_prime_moment (g : GeneralEncoding W B H) (hGRH : DirichletGRH)
     expect, fourierChar, ESCBudgetGrowth.apError] using hm
 
 /-- Counting bridge for arbitrary W. All inequalities are finite sums. -/
-theorem general_count_bridge (g : GeneralEncoding W B H) (X : ℕ)
-    (hX : 576 ≤ X) (hB : B < X/2) :
+theorem general_count_bridge_on (Q : ℕ → Prop) (g : GeneralEncoding W B H) (X : ℕ)
+    (hX : 576 ≤ X) (hB : B < X/2) (hQ : ∀ p : ℕ, p % g.M = g.a → Q p) :
     expect (g.ν X) (cnfValue g.F) ≤
       (16*(g.M.totient:ℝ)/(ESCBudgetGrowth.rounded X:ℝ))*Real.log (X:ℝ)*
-        ((goodPrimes W B X).card:ℝ) := by
+        ((goodPrimesOn Q W B X).card:ℝ) := by
   classical
   let U := ESCMoment.primeClass X g.M g.a
   let V := U.filter (Avoids W B)
@@ -146,12 +146,13 @@ theorem general_count_bridge (g : GeneralEncoding W B H) (X : ℕ)
     intro p hp
     rw [hdecode p hp]
     split_ifs <;> ring
-  have hsub : V ⊆ goodPrimes W B X := by
+  have hsub : V ⊆ goodPrimesOn Q W B X := by
     intro p hp
     have hv := Finset.mem_filter.mp hp
     obtain ⟨hpr,hpL,hpX,hpm⟩ := hmem p hv.1
-    exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hpL,hpX⟩,hpr,hv.2⟩
-  have hsumle : (∑ p ∈ V, primeWeight X p) ≤ Real.log (X:ℝ)*((goodPrimes W B X).card:ℝ) := by
+    exact Finset.mem_filter.mpr ⟨
+      Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hpL,hpX⟩,hpr,hv.2⟩, hQ p hpm⟩
+  have hsumle : (∑ p ∈ V, primeWeight X p) ≤ Real.log (X:ℝ)*((goodPrimesOn Q W B X).card:ℝ) := by
     calc
       _ ≤ ∑ _p ∈ V, Real.log (X:ℝ) := by
         apply Finset.sum_le_sum
@@ -163,24 +164,25 @@ theorem general_count_bridge (g : GeneralEncoding W B H) (X : ℕ)
         (Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega)))
   rw [hsum,hfilter]
   calc
-    _ ≤ scale * (Real.log (X:ℝ)*((goodPrimes W B X).card:ℝ)) :=
+    _ ≤ scale * (Real.log (X:ℝ)*((goodPrimesOn Q W B X).card:ℝ)) :=
       mul_le_mul_of_nonneg_left hsumle (by dsimp [scale]; positivity)
     _ = _ := by dsimp [scale]; ring
 
 /-- Approximation and moment transfer at a single finite scale. -/
-theorem count_at_scale (g : GeneralEncoding W B H) (hGRH : DirichletGRH)
+theorem count_at_scale_on (Q : ℕ → Prop) (g : GeneralEncoding W B H) (hGRH : DirichletGRH)
     (X : ℕ) (hX : 576 ≤ X) (hB : B < X/2) (hB1 : 1 ≤ B)
+    (hQ : ∀ p : ℕ, p % g.M = g.a → Q p)
     (k : ℕ) (P : FourierPoly (Fin g.n × Fin g.t)) (hdeg : P.degreeLE k)
     (hbelow : ∀ b, P.eval b ≤ cnfValue g.F b)
     (happ : expect uniform (fun b => cnfValue g.F b-P.eval b) ≤ Real.exp (-10*H))
     (hmargin : 2*Real.exp (-10*H)+P.l1*ESCBudgetGrowth.apError X g.M B k ≤ Real.exp (-4*H)/2) :
     Real.exp (-4*H)/2 ≤ (16*(g.M.totient:ℝ)/(ESCBudgetGrowth.rounded X:ℝ))*
-      Real.log (X:ℝ)*((goodPrimes W B X).card:ℝ) := by
+      Real.log (X:ℝ)*((goodPrimesOn Q W B X).card:ℝ) := by
   have hm := constant_ratio_sandwich uniform (ESCMoment.model g.E) (g.ν X) g.F P
     (Real.exp (-10*H)) (ESCBudgetGrowth.apError X g.M B k)
     (prime_measure_nonneg g X) hbelow g.hratio happ
     (fun S hS => general_prime_moment g hGRH X hX hB hB1 k S (hdeg S hS))
-  have hc := general_count_bridge g X hX hB
+  have hc := general_count_bridge_on Q g X hX hB hQ
   linarith [g.hsurv]
 
 /-- Scalar approximation bound for the constant-ratio encoder. -/
@@ -201,9 +203,10 @@ theorem twice_error (H : ℝ) (hH : 1 ≤ H) :
     _ = _ := by ring
 
 /-- Numeric estimates needed from the logarithmic size analysis. -/
-structure LogEnvelope (W : Family) (α K A : ℝ) (X : ℕ) where
+structure LogEnvelopeOn (Q : ℕ → Prop) (W : Family) (α K A : ℝ) (X : ℕ) where
   H : ℝ
   g : GeneralEncoding W (ESCBudgetGrowth.bound α X) H
+  hQ : ∀ p : ℕ, p % g.M = g.a → Q p
   k : ℕ
   P : FourierPoly (Fin g.n × Fin g.t)
   hH : 1 ≤ H
@@ -219,11 +222,11 @@ structure LogEnvelope (W : Family) (α K A : ℝ) (X : ℕ) where
 
 /-- The analytic asymptotic endgame is proved using the audited v7 budget
 lemmas. Only finite encodings, not a prime-mass estimate, are supplied. -/
-theorem general_count_from_envelopes (W : Family) (K α A : ℝ)
+theorem general_count_from_envelopes_on (Q : ℕ → Prop) (W : Family) (K α A : ℝ)
     (hGRH : DirichletGRH) (hK : 0 ≤ K) (hα : 0 < α)
     (hα' : α < 1/(max K 2+3)) (hA : 0 ≤ A)
-    (hproduce : ∀ᶠ X : ℕ in atTop, Nonempty (LogEnvelope W α K A X)) :
-    CountingConclusion W K α := by
+    (hproduce : ∀ᶠ X : ℕ in atTop, Nonempty (LogEnvelopeOn Q W α K A X)) :
+    CountingConclusionOn Q W K α := by
   have hd : 0 < max K 2+3 := by linarith [le_max_right K (2:ℝ)]
   have hβ : (max K 2+3)*α < 1 := by
     have hh := (lt_div_iff₀ hd).mp hα'
@@ -239,7 +242,7 @@ theorem general_count_from_envelopes (W : Family) (K α A : ℝ)
   have hparams := ESCBudgetGrowth.params_eventually α hα hα1
   have hfinish : ∀ᶠ X : ℕ in atTop,
       (X:ℝ)*Real.exp (-C*(Real.log (X:ℝ))^((K+2)*α)) ≤
-        ((goodPrimes W (ESCBudgetGrowth.bound α X) X).card:ℝ) := by
+        ((goodPrimesOn Q W (ESCBudgetGrowth.bound α X) X).card:ℝ) := by
     filter_upwards [hproduce,hparams,hLX.eventually hmain,hLX.eventually hmargin] with X he hp hm hr
     obtain ⟨d⟩ := he
     obtain ⟨hX,hB840,hBX,hL,hBlog,hY⟩ := hp
@@ -257,7 +260,7 @@ theorem general_count_from_envelopes (W : Family) (K α A : ℝ)
     have hmg : 2*Real.exp (-10*d.H)+d.P.l1*ESCBudgetGrowth.apError X d.g.M
         (ESCBudgetGrowth.bound α X) d.k ≤ Real.exp (-4*d.H)/2 := by
       linarith only [herr, happrox, hnon]
-    have hlo := count_at_scale d.g hGRH X hX hBX hB1 d.k d.P d.hdeg d.hbelow d.happ hmg
+    have hlo := count_at_scale_on Q d.g hGRH X hX hBX hB1 d.hQ d.k d.P d.hdeg d.hbelow d.happ hmg
     have hφ : (d.g.M.totient:ℝ) ≤ (d.g.M:ℝ) := by exact_mod_cast Nat.totient_le d.g.M
     have hY' : Real.exp (Real.log (X:ℝ))/2 ≤ (ESCBudgetGrowth.rounded X:ℝ) := by
       simpa only [Real.exp_log hX0] using hY
@@ -277,11 +280,11 @@ theorem general_count_from_envelopes (W : Family) (K α A : ℝ)
 
 /-- From the raw CRT sizes and the proven clause-width bound to the exponent
     max(K,2)+3, using only the v7 width-sensitive LMN/BR construction. -/
-theorem construct_envelopes (W : Family) (c K α : ℝ)
+theorem construct_envelopes_on (Q : ℕ → Prop) (W : Family) (c K α : ℝ)
     (hc : 2 < c) (hK : 0 ≤ K) (hα : 0 < α)
     (hα' : α < 1/(max K 2+3)) (hJacobi : JacobiBarrier W)
-    (hDensity : DensityBound W c K) (hCRT : GeneralCRTProducer) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∀ᶠ X : ℕ in atTop, Nonempty (LogEnvelope W α K A X) := by
+    (hDensity : DensityBound W c K) (hCRT : GeneralCRTProducerOn Q) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ᶠ X : ℕ in atTop, Nonempty (LogEnvelopeOn Q W α K A X) := by
   classical
   obtain ⟨A₀,hA₀,hraw⟩ := hCRT W c K hc hK hJacobi hDensity
   let J : ℝ := max K 2
@@ -311,7 +314,7 @@ theorem construct_envelopes (W : Family) (c K α : ℝ)
   have hL1 : 1 ≤ L := hL
   have hL0 : 0 < L := by linarith
   have hBlog' : Real.log (B:ℝ) ≤ L^α := hBlog
-  obtain ⟨H,g,hH,hHeight,hM,hF,hN⟩ := hraw B hB840
+  obtain ⟨H,g,hH,hHeight,hM,hF,hN,hQ⟩ := hraw B hB840
   let w : ℕ := ⌈400*(1+Real.log (B:ℝ))^2⌉₊
   have hw : ∀ cl ∈ g.F, cl.length ≤ w := by
     intro cl hcl
@@ -432,23 +435,40 @@ theorem construct_envelopes (W : Family) (c K α : ℝ)
             rw [Real.exp_log (by norm_num : (0:ℝ) < 2)]
           _ = _ := by rw [← Real.exp_add]; congr 1; ring
       _ ≤ _ := Real.exp_le_exp.mpr hWe
-  exact ⟨⟨H,g,k,P,hH,hdeg,hbelow,happ,hHmain,hMmain,hHerr,hTerr,hWerr⟩⟩
+  exact ⟨⟨H,g,hQ,k,P,hH,hdeg,hbelow,happ,hHmain,hMmain,hHerr,hTerr,hWerr⟩⟩
 
 /-- Main composition theorem. The finite CRT producer is the only intermediate input. -/
-theorem prime_congruence_avoidance (W : Family) (c K α : ℝ)
+theorem prime_congruence_avoidance_on (Q : ℕ → Prop) (W : Family) (c K α : ℝ)
     (hGRH : DirichletGRH) (hc : 2 < c) (hK : 0 ≤ K) (hα : 0 < α)
     (hα' : α < 1/(max K 2+3)) (hJacobi : JacobiBarrier W)
     (hDensity : DensityBound W c K)
-    (hCRT : GeneralCRTProducer) :
+    (hCRT : GeneralCRTProducerOn Q) :
+    CountingConclusionOn Q W K α := by
+  obtain ⟨A,hA,hData⟩ := construct_envelopes_on Q W c K α hc hK hα hα' hJacobi hDensity hCRT
+  exact general_count_from_envelopes_on Q W K α A hGRH hK hα hα' hA hData
+
+/-- Unrestricted form of the counting theorem. -/
+theorem prime_congruence_avoidance (W : Family) (c K α : ℝ)
+    (hGRH : DirichletGRH) (hc : 2 < c) (hK : 0 ≤ K) (hα : 0 < α)
+    (hα' : α < 1/(max K 2+3)) (hJacobi : JacobiBarrier W)
+    (hDensity : DensityBound W c K) (hCRT : GeneralCRTProducer) :
     CountingConclusion W K α := by
-  obtain ⟨A,hA,hData⟩ := construct_envelopes W c K α hc hK hα hα' hJacobi hDensity hCRT
-  exact general_count_from_envelopes W K α A hGRH hK hα hα' hA hData
+  have hOn : GeneralCRTProducerOn (fun _ => True) := by
+    intro W' c' K' hc' hK' hj hd
+    obtain ⟨A,hA,hraw⟩ := hCRT W' c' K' hc' hK' hj hd
+    refine ⟨A,hA,?_⟩
+    intro B hB
+    obtain ⟨H,g,hH,hHeight,hM,hF,hN⟩ := hraw B hB
+    exact ⟨H,g,hH,hHeight,hM,hF,hN,fun _ _ => trivial⟩
+  have h := prime_congruence_avoidance_on (fun _ => True) W c K α
+    hGRH hc hK hα hα' hJacobi hDensity hOn
+  simpa only [CountingConclusionOn, CountingConclusion, goodPrimesOn_true] using h
 
 #print axioms constant_ratio_sandwich
 #print axioms finite_survival
 #print axioms general_prime_moment
-#print axioms general_count_bridge
-#print axioms construct_envelopes
-#print axioms general_count_from_envelopes
-#print axioms prime_congruence_avoidance
+#print axioms general_count_bridge_on
+#print axioms construct_envelopes_on
+#print axioms general_count_from_envelopes_on
+#print axioms prime_congruence_avoidance_on
 end PrimeCongruenceAvoidanceV8

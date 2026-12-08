@@ -5,7 +5,7 @@ import GeneralCRTIntegration
 summation proof, the ES density reduction, and the v8 counting theorem.
 The analytic shifted mean is an explicit theorem argument, not an axiom.
 See SHIFTED_DENSITY_README.md for its classical derivation and provenance.
-Candidate source: not yet checked by the Lean kernel. -/
+The Rankin entry point discharges the analytic input. -/
 namespace ESCDensityShifted
 open scoped BigOperators
 open ESCDepthMain PrimeCongruenceAvoidanceV8 ESCDensityK7
@@ -286,6 +286,61 @@ theorem es_stretched_counting_one_seventh (hGRH : DirichletGRH) (hmean : Shifted
   refine ⟨ε,he,ha,?_⟩
   unfold CountingConclusion at h
   simpa only [show (4+ε)+2=6+ε by ring,es_goodPrimes_eq] using h
+
+/-- Type II avoidance in the prime class 1 mod 840. -/
+def esGoodPrimesMod840 (α : ℝ) (X : ℕ) : Finset ℕ :=
+  (esGoodPrimes α X).filter (fun p => p % 840 = 1)
+
+private theorem goodPrimesOn_es_mod840 (α : ℝ) (X : ℕ) :
+    goodPrimesOn (fun p => p % 840 = 1) esFamily (ESCBudgetGrowth.bound α X) X =
+      esGoodPrimesMod840 α X := by
+  ext p
+  simp only [goodPrimesOn, esGoodPrimesMod840, Finset.mem_filter, es_goodPrimes_eq]
+
+/-- Any fixed epsilon>0 (at most 1) gives K=4+epsilon and alpha<1/(7+epsilon). -/
+theorem es_counting_K4_add_mod840 (hGRH : DirichletGRH) (hmean : ShiftedMeanInput)
+    (ε α : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 < α)
+    (hα' : α < 1/(7+ε)) : CountingConclusionOn (fun p => p % 840 = 1) esFamily (4+ε) α := by
+  let c := 2+ε
+  have hc : 2 < c := by dsimp [c]; linarith
+  have hc3 : c ≤ 3 := by dsimp [c]; linarith
+  have hden : DensityBound esFamily c (4+ε) := by
+    have h := es_density_shifted c hc (hmean c hc hc3)
+    simpa only [show c+2=4+ε by dsimp [c]; ring] using h
+  have ha : α < 1/(max (4+ε) 2+3) := by
+    rw [max_eq_left (by linarith : (2:ℝ) ≤ 4+ε),show 4+ε+3=7+ε by ring]
+    exact hα'
+  exact GeneralCRTProof.prime_congruence_avoidance_full_mod840 esFamily c (4+ε) α
+    hGRH hc (by linarith) hα ha es_barrier hden
+
+/-- Choose epsilon after alpha. This proves the open range alpha<1/7,
+not the endpoint alpha=1/7. The analytic input is still explicit. -/
+theorem es_counting_below_one_seventh_mod840 (hGRH : DirichletGRH) (hmean : ShiftedMeanInput)
+    (α : ℝ) (hα : 0 < α) (hα' : α < 1/7) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧ α < 1/(7+ε) ∧
+      CountingConclusionOn (fun p => p % 840 = 1) esFamily (4+ε) α := by
+  let ε := (1-7*α)/2
+  have he : 0 < ε := by dsimp [ε]; linarith
+  have he1 : ε ≤ 1 := by dsimp [ε]; linarith
+  have ha1 : α ≤ 1 := by linarith
+  have hprod : α*ε ≤ ε := by
+    simpa using mul_le_mul_of_nonneg_right ha1 he.le
+  have ha : α < 1/(7+ε) := by
+    apply (lt_div_iff₀ (show 0 < 7+ε by linarith)).2
+    have hh : 7*α+ε < 1 := by dsimp [ε]; linarith
+    nlinarith only [hprod,hh]
+  exact ⟨ε,he,he1,ha,es_counting_K4_add_mod840 hGRH hmean ε α he he1 hα ha⟩
+
+/-- Explicit original ES count. The exponent in the count is (6+epsilon)alpha. -/
+theorem es_stretched_counting_one_seventh_mod840 (hGRH : DirichletGRH) (hmean : ShiftedMeanInput)
+    (α : ℝ) (hα : 0 < α) (hα' : α < 1/7) :
+    ∃ ε : ℝ, 0 < ε ∧ α < 1/(7+ε) ∧
+      ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        (X:ℝ)*Real.exp (-C*(Real.log (X:ℝ))^((6+ε)*α)) ≤ (esGoodPrimesMod840 α X).card := by
+  obtain ⟨ε,he,_,ha,h⟩ := es_counting_below_one_seventh_mod840 hGRH hmean α hα hα'
+  refine ⟨ε,he,ha,?_⟩
+  unfold CountingConclusionOn at h
+  simpa only [show (4+ε)+2=6+ε by ring,goodPrimesOn_es_mod840] using h
 
 #print axioms harmonic_of_linear_prefix
 #print axioms shifted_harmonic

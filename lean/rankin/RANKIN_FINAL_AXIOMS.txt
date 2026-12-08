@@ -1,3 +1,4 @@
 rankin_cover: Classical.choice, Quot.sound, propext
 shifted_mean: Classical.choice, Quot.sound, propext
 es_stretched_counting_one_seventh_rankin: Classical.choice, Quot.sound, propext
+es_stretched_counting_one_seventh_rankin_mod840: Classical.choice, Quot.sound, propext

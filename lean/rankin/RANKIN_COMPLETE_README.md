@@ -1,10 +1,21 @@
 # Rankin refinement of the Type II search-depth bound
 
-Status: the integrated Lean entry point `ESCShiftedRankinMain.lean` was checked in the pinned project. See `RANKIN_BUILD.log` for the final module output and `RANKIN_FINAL_AXIOMS.txt` for the audit. `RANKIN_IMPORT_AUDIT.log` records the separate `VerifyRankin.lean` post-build import, theorem signatures, and axioms. The endpoint α = 1/7 is not claimed.
+The Lean 4.36.0 release audit compiles the Rankin source assembly and
+checks its main theorems again after importing the compiled module.
+See `RANKIN_BUILD.log`, `RANKIN_IMPORT_AUDIT.log` and `RANKIN_FINAL_AXIOMS.txt`.
+The endpoint α = 1/7 is not claimed.
 
 ## Audit targets
 
-`ESCShiftedRankinMain.lean` defines `ESCShiftedRankin.rankin_cover : RankinCoverInput`, `shifted_mean : ShiftedMeanInput`, and `es_stretched_counting_one_seventh_rankin`. The latter has Dirichlet GRH as its sole explicit analytic hypothesis. All three declarations were compiled through the original module graph and audited after importing the final module.
+`ESCShiftedRankin.es_stretched_counting_one_seventh_rankin_mod840` counts
+only primes `p ≡ 1 (mod 840)`, for each `0 < α < 1/7`, with the same
+counting loss exponent `(6+ε)α`. The CRT construction already chooses
+a progression with modulus divisible by 840 and residue 1 modulo 840.
+The prime-counting step now retains that condition through to the conclusion.
+
+The earlier unrestricted theorem `es_stretched_counting_one_seventh_rankin`
+is also checked. Both theorems take Dirichlet GRH as their sole explicit
+analytic hypothesis. The audits also check `rankin_cover` and `shifted_mean`.
 
 ## New modules
 
@@ -20,6 +31,31 @@ The finite tail bound uses P(k)=4k^2+56k+244, with P(k)-(3/4)P(k+1)=(k+4)^2. It 
 
 ## Build
 
-Copy the patch files alongside the previous v8 Rankin candidate, or use the integrated archive. In the existing pinned Lean/mathlib project, run `lake env bash build_rankin_complete.sh` from the source directory (or run the script via its path). The build compiles the dependencies and the new modules. The final module contains three `#print axioms` commands. The checked build and its axiom outputs are included in this directory. In particular, a zero count of textual `sorry` declarations is not enough.
+Copy this directory into the pinned project alongside its existing v7
+dependencies. Run `lake env bash build_rankin_complete.sh` for the module
+build and `lake env lean VerifyRankin.lean` for the separate audit.
+
+To reproduce the release audit from the same sources, first build the
+v7 baseline (through `ESCDepthStretched_v7.lean`) in the pinned project.
+Then, in the project root, run:
+
+```bash
+scratch=$(mktemp -d)
+python3 assemble_rankin.py . "$scratch"
+sed '1s/import ESCShiftedRankinMain/import RankinExactIntegration/' \
+  VerifyRankin.lean > "$scratch/VerifyRankin.lean"
+lake env bash -c '
+  set -e
+  export LEAN_PATH="$1:$PWD:${LEAN_PATH:-}"
+  cd "$1"
+  lean -j2 -o RankinExactIntegration.olean RankinExactIntegration.lean
+  lean -j2 VerifyRankin.lean
+' _ "$scratch"
+```
+
+The assembly concatenates the source modules in dependency order, lifting
+external imports and delimiting each module's local sections. The second
+command checks the theorem after import, including an independent statement
+with the explicit finset filter.
 
 `check_rankin_complete.py` is a finite arithmetic sanity check, not a kernel verification; its cut tests exercise the arithmetic properties of tagged splits, not the entire exact Lean cut algorithm. Large-prime bucket tests use synthetic log sizes rather than actual enormous primes.

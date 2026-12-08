@@ -1,7 +1,14 @@
-v8 Rankin exact modular build: Lean 4.36.0
+Rankin source assembly build: Lean 4.36.0
 BachSorenson 748ccada55268ab97125c80c1a21bc2d1b9f8521
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Command: lean -j2 -o RankinExactIntegration.olean RankinExactIntegration.lean
+Exit code: 0
+Assembly SHA256: 8144af2a21c1676d38eed849efa7f6b61e6bd0cbcfc1190f9a6d53f79bb96da4
 
+Final declaration output:
 'ESCShiftedRankin.rankin_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin_mod840' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -5,10 +5,12 @@
 Under Dirichlet GRH, for each fixed \(0<\alpha<1/7\) there exist
 \(\varepsilon,C>0\) with \(\alpha<1/(7+\varepsilon)\) such that, for all
 sufficiently large \(X\), at least
-\(X\exp[-C(\log X)^{(6+\varepsilon)\alpha}]\) primes in \((X/2,X]\)
+\(X\exp[-C(\log X)^{(6+\varepsilon)\alpha}]\) primes \(p\equiv1\pmod{840}\) in \((X/2,X]\)
 have no Type II witness modulus up to
 \(\lfloor\exp((\log X)^\alpha)\rfloor\).
-The shifted mean estimate is proved in Lean; it is not an extra hypothesis.
+The result improves the earlier range \(\alpha<1/83\) and counting loss
+\(42\alpha\) in the same residue class. The shifted mean is proved in
+Lean and is not an extra hypothesis.
 The endpoint \(\alpha=1/7\) and the Erdős–Straus conjecture itself are not claimed.
 
 - [Preprint (PDF)](preprint/erdos-straus-rankin-depth.pdf) and [LaTeX source](preprint/erdos-straus-rankin-depth.tex)
