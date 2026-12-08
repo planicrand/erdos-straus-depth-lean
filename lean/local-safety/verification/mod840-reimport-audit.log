@@ -1,0 +1,19 @@
+PrimeAvoidanceV9.es_counting_one_sixth_mod840 (hGRH : ESCDepthMain.DirichletGRH) (α : ℝ) (hα : 0 < α)
+  (hα' : α < 1 / 6) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        α < 1 / (6 + ε) ∧
+          ∃ C,
+            0 < C ∧
+              ∃ X₀,
+                ∀ (X : ℕ),
+                  X₀ ≤ X →
+                    ↑X * Real.exp (-C * Real.log ↑X ^ ((5 + ε) * α)) ≤
+                      ↑{p ∈ ESCDensityK7.esGoodPrimes α X | p % 840 = 1}.card
+'PrimeAvoidanceV9.SafetyDescent.weighted_local_safety_descent840' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeAvoidanceV9.general_crt_producer840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.es_counting_one_sixth_mod840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV9.es_counting_one_sixth_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

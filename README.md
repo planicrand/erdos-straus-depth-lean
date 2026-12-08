@@ -7,8 +7,8 @@
 Under Dirichlet GRH, for every fixed `0 < α < 1/6`, there are `ε, C > 0` with
 `α < 1/(6+ε)` such that, for all sufficiently large integers `X`, at least
 `X exp(−C (log X)^((5+ε)α))` primes in `(X/2, X]` have no Type II witness
-modulus at or below `⌊exp((log X)^α)⌋`. The counted primes are **not**
-restricted to `p ≡ 1 (mod 840)`.
+modulus at or below `⌊exp((log X)^α)⌋`. The same bound holds **within `p ≡ 1 (mod 840)`**, as proved in Appendix A
+of the preprint and checked in Lean.
 
 ### What the paper contributes mathematically
 
@@ -39,9 +39,10 @@ restricted to `p ≡ 1 (mod 840)`.
 3. **A direct same-family improvement for the Type II criterion.** Using
    the *same* shifted-density estimate, the earlier **all-prime**
    Rankin result goes from `α < 1/7` to `α < 1/6`, and its
-   logarithmic loss changes from `(6+ε)α` to `(5+ε)α`. The separate
-   earlier `1 mod 840` theorem stays in place and is **not** superseded
-   by this comparison.
+   logarithmic loss changes from `(6+ε)α` to `(5+ε)α`. The restricted theorem makes the same improvements over the earlier
+   Rankin result **within the same `1 mod 840` progression**. Its proof
+   fixes the four base prime-power CRT coordinates at a constant cost
+   to the initial potential, then preserves the class through the prime count.
 
 ### Prior work and what is actually verified
 
@@ -57,10 +58,9 @@ development, and the shifted mean belongs to the
 The new result concerns the combination and the resulting prime-counting
 bounds, not priority for these individual ingredients.
 
-The two final Lean declarations are
-[`PrimeAvoidanceV9.local_safety_noncovering_complete` and
-`PrimeAvoidanceV9.es_counting_one_sixth_complete`](lean/local-safety/PrimeAvoidanceV9Complete.lean).
-The [separate import audit](lean/local-safety/verification/reimport-audit.log)
+The [general and all-prime declarations](lean/local-safety/PrimeAvoidanceV9Complete.lean)
+and the [restricted declaration `PrimeAvoidanceV9.es_counting_one_sixth_mod840`](lean/local-safety/PrimeAvoidanceMod840.lean)
+are separately verified. The [restricted import audit](lean/local-safety/verification/mod840-reimport-audit.log)
 reports only `propext`, `Classical.choice`, and `Quot.sound`.
 GRH is an explicit hypothesis, not a declared axiom. Lean checks the
 stated congruence-avoidance theorem; Dahan's link to the unit-fraction

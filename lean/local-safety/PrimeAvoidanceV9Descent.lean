@@ -306,7 +306,7 @@ private theorem lifted_safe_density {D q : ℕ} (hD : 0 < D) (hq : q.Prime)
 private theorem step {W : Family} {S : SafetyFamily} {η c : ℝ}
     (hSafety : LocalSafety S η) (hη : 0 < η) (hc : 0 < c)
     {B : ℕ} (s : State B S) {q : ℕ} (hq : q ∈ primes B \ s.fixed) :
-    ∃ t : State B S, t.fixed = insert q s.fixed ∧
+    ∃ t : State B S, t.fixed = insert q s.fixed ∧ t.a % s.M = s.a ∧
       (1 - 1/(c*η)) * s.load W c q ≤ s.pot W c - t.pot W c := by
   classical
   obtain ⟨hqL,hqfree⟩ := Finset.mem_sdiff.mp hq
@@ -441,7 +441,7 @@ private theorem step {W : Family} {S : SafetyFamily} {η c : ℝ}
       apply (eq_div_iff hc.ne').2
       rw [← pow_succ, Nat.sub_add_cancel hp]
     · rw [Finset.erase_eq_of_notMem h]
-  refine ⟨t,rfl,?_⟩
+  refine ⟨t,rfl,(Finset.mem_filter.mp (hA ha)).2,?_⟩
   unfold State.pot State.load
   have htEq : (∑ R ∈ Finset.Icc 2 B, c^(t.free R).card * t.mass W R) =
       ∑ R ∈ Finset.Icc 2 B, (if q ∈ s.free R then c^(s.free R).card / c else c^(s.free R).card) * f R a :=
@@ -564,7 +564,7 @@ theorem weighted_local_safety_descent : WeightedLocalSafetyDescent := by
     (fun s => s.pot_nonneg W c hc.le) h0
     (by
       intro s q hq hload
-      obtain ⟨t,hfix,hd⟩ := step hSafety hη hc s hq
+      obtain ⟨t,hfix,_,hd⟩ := step hSafety hη hc s hq
       have hpos := mul_pos hδ (hell.trans hload)
       exact ⟨t,⟨⟨q,hq,hfix⟩,by linarith⟩,hd⟩)
   have hChain {j : ℕ} {a b : State B S} (ch : CRTNoncover.DescentChain move' j a b) :
@@ -599,6 +599,212 @@ theorem weighted_local_safety_descent : WeightedLocalSafetyDescent := by
   calc
     Real.log (t.toCRT.M:ℝ) ≤ (t.fixed.card:ℝ)*Real.log (B:ℝ) := block_log B _ t.hfixed
     _ ≤ C*H*Real.log (B:ℝ) := by rw [htcard]; exact mul_le_mul_of_nonneg_right hCj hlog
+    _ ≤ C*H*logScale B := by
+      apply mul_le_mul_of_nonneg_left (by unfold logScale; linarith)
+      exact mul_nonneg (by dsimp [C]; linarith [le_max_left 1 (1/k)]) (by linarith)
+
+/-- Begin with the four saturated CRT blocks above 840. The occupied
+class has constant mass 1 / phi(840), regardless of the block sizes. -/
+private theorem initial840 {B : ℕ} {W : Family} {S : SafetyFamily} {c : ℝ}
+    (hB : 840 ≤ B) (hc : 1 ≤ c) (hBarrier : SafetyBarrier W S)
+    (hOne : ∀ q ∈ (840:ℕ).primeFactors, 1 ∈ S q) :
+    ∃ s : State B S, 840 ∣ s.M ∧ s.a % 840 = 1 ∧ s.fixed.card ≤ 4 ∧
+      s.pot W c ≤ 192*density W c B := by
+  classical
+  have h840L : 840 ∣ L B := modulus_dvd_lcm (Finset.mem_Icc.mpr ⟨by decide,hB⟩)
+  let F := (840:ℕ).primeFactors
+  have hF : F ⊆ primes B := fun _ hq => Nat.mem_primeFactors.mpr ⟨Nat.prime_of_mem_primeFactors hq,
+    (Nat.dvd_of_mem_primeFactors hq).trans h840L,Nat.lcmUpto_ne_zero B⟩
+  let M := block (L B) F
+  have hM : 0 < M := block_pos _ _ hF
+  have hML : M ∣ L B := ⟨block (L B) (primes B \ F),
+    (block_split _ (Nat.lcmUpto_ne_zero B) _ hF).symm⟩
+  have h840M : 840 ∣ M :=
+    dvd_block (L B) 840 (Nat.lcmUpto_ne_zero B) (by decide) h840L F hF (fun _ h => h)
+  have hFc : F.card ≤ 4 := by
+    have h2 : Nat.Prime 2 := by norm_num
+    have h3 : Nat.Prime 3 := by norm_num
+    have h5 : Nat.Prime 5 := by norm_num
+    have h7 : Nat.Prime 7 := by norm_num
+    change (Nat.primeFactors (((2:ℕ)^3*3)*5*7)).card ≤ 4
+    rw [Nat.primeFactors_mul (by norm_num) (by norm_num),
+      Nat.primeFactors_mul (by norm_num) (by norm_num),
+      Nat.primeFactors_mul (by norm_num) (by norm_num),
+      Nat.primeFactors_pow _ (by norm_num), h2.primeFactors,h3.primeFactors,h5.primeFactors,h7.primeFactors]
+    decide
+  let A := (reducedRange M).filter (fun a => a%840=1)
+  have hA : A ⊆ reducedRange M := Finset.filter_subset _ _
+  have hn : A.Nonempty := by
+    refine ⟨1,Finset.mem_filter.mpr ⟨(mem_reduced M 1).mpr ⟨?_,by simp⟩,by decide⟩⟩
+    have h := Nat.le_of_dvd hM h840M
+    omega
+  have hbase (a : ℕ) (ha : a ∈ A) : a % 840 = 1 := (Finset.mem_filter.mp ha).2
+  let mk (a : ℕ) (ha : a ∈ A) : State B S :=
+    { fixed := F, hfixed := hF, a := a, ha := hA ha
+      hsafe := by
+        intro q hq
+        have hq1 := (Nat.prime_of_mem_primeFactors hq).one_lt
+        rw [← Nat.mod_mod_of_dvd a (Nat.dvd_of_mem_primeFactors hq),hbase a ha,
+          Nat.mod_eq_of_lt hq1]
+        exact hOne q hq }
+  let f (R a : ℕ) : ℝ := (((residueSpace B M a).filter (event W R)).card:ℝ) /
+    ((residueSpace B M a).card:ℝ)
+  have hU : (reducedRange (L B)).filter (fun r => r%M ∈ A) = residueSpace B 840 1 := by
+    ext r
+    simp only [Finset.mem_filter,A,mem_reduced,residueSpace,Finset.mem_range]
+    rw [Nat.mod_mod_of_dvd _ h840M]
+    constructor
+    · rintro ⟨⟨hr,hco⟩,⟨_,_⟩,ha⟩; exact ⟨hr,hco,ha⟩
+    · rintro ⟨hr,hco,ha⟩
+      exact ⟨⟨hr,hco⟩,⟨Nat.mod_lt _ hM,(GeneralCRTProof.CRTState.mod_coprime r M).2 (Nat.Coprime.coprime_dvd_right hML hco)⟩,ha⟩
+  have hφ : (((840:ℕ).totient:ℕ):ℝ) = 192 := by
+    have ht : (840:ℕ).totient = 192 := by
+      change (((2:ℕ)^3*3)*5*7).totient = 192
+      rw [Nat.totient_mul (by decide),Nat.totient_mul (by decide),Nat.totient_mul (by decide),
+        Nat.totient_prime_pow_succ (by norm_num : Nat.Prime 2) 2,
+        Nat.totient_prime (by norm_num : Nat.Prime 3),
+        Nat.totient_prime (by norm_num : Nat.Prime 5),
+        Nat.totient_prime (by norm_num : Nat.Prime 7)]
+      norm_num
+    exact_mod_cast ht
+  have hunit : 1 ∈ reducedRange 840 := (mem_reduced _ _).mpr ⟨by decide,by decide⟩
+  have hcard := fiber_card_real B 840 1 (by decide) h840L hunit
+  rw [hφ] at hcard
+  have hLpos : 0 < ((L B).totient:ℝ) := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.lcmUpto_pos B)
+  have hmean (R : ℕ) (hR : R ∈ Finset.Icc 2 B) :
+      (∑ a ∈ A, f R a)/(A.card:ℝ) ≤ 192*(((W R).card:ℝ)/(R.totient:ℝ)) := by
+    have hv := fiber_average B M hM hML A hA hn (event W R)
+    dsimp only at hv
+    change (∑ a ∈ A, f R a)/(A.card:ℝ) = _ at hv
+    rw [hv,hU,hcard]
+    have hs : ((residueSpace B 840 1).filter (event W R)).card ≤
+        ((residueSpace B (initial B S).M (initial B S).a).filter (event W R)).card := by
+      apply Finset.card_le_card
+      intro r hr
+      simp only [Finset.mem_filter,residueSpace,Finset.mem_range] at hr ⊢
+      exact ⟨⟨hr.1.1,hr.1.2.1,by simp [initial, State.M,block,Nat.mod_one]⟩,hr.2⟩
+    have he := initial_mass hBarrier hR
+    have hs' : ((residueSpace B (initial B S).M (initial B S).a).card:ℝ) = ((L B).totient:ℝ) := by
+      have hh := fiber_card_real B (initial B S).M (initial B S).a
+        (initial B S).pos (initial B S).dvd (initial B S).ha
+      simpa [initial,State.M,block] using hh
+    unfold State.mass at he
+    rw [hs'] at he
+    calc
+      _ ≤ (((residueSpace B (initial B S).M (initial B S).a).filter (event W R)).card:ℝ) /
+          (((L B).totient:ℝ)/192) := by gcongr
+      _ = _ := by rw [← he]; ring
+  let p (a : ℕ) : ℝ := ∑ R ∈ Finset.Icc 2 B, c^R.primeFactors.card * f R a
+  have hpot : (∑ a ∈ A, p a)/(A.card:ℝ) ≤ 192*density W c B := by
+    simp only [p]
+    rw [Finset.sum_comm,Finset.sum_div]
+    unfold density PrimeCongruenceAvoidanceV8.density
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro R hR
+    rw [← Finset.mul_sum, mul_div_assoc]
+    calc
+      _ ≤ c^R.primeFactors.card * (192 * (((W R).card:ℝ)/(R.totient:ℝ))) :=
+        mul_le_mul_of_nonneg_left (hmean R hR) (pow_nonneg (by linarith) _)
+      _ = _ := by ring
+  have hex : ∃ a ∈ A, p a ≤ 192*density W c B := by
+    by_contra! hh
+    have hlt := Finset.sum_lt_sum_of_nonempty hn (fun a ha => hh a ha)
+    have hle := (div_le_iff₀ (show 0 < (A.card:ℝ) by exact_mod_cast hn.card_pos)).mp hpot
+    simp only [Finset.sum_const,nsmul_eq_mul] at hlt
+    linarith
+  obtain ⟨a,ha,hpa⟩ := hex
+  refine ⟨mk a ha,h840M,hbase a ha,hFc,?_⟩
+  apply le_trans _ hpa
+  unfold State.pot p
+  apply Finset.sum_le_sum
+  intro R _
+  apply mul_le_mul_of_nonneg_right _ ((mk a ha).mass_nonneg W R)
+  exact pow_le_pow_right₀ hc (Finset.card_le_card Finset.sdiff_subset)
+
+
+theorem weighted_local_safety_descent840 (W : Family) (S : SafetyFamily)
+    (η c ell : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) (hcη : 1 < c*η)
+    (hell : 0 < ell) (hSafety : LocalSafety S η) (hBarrier : SafetyBarrier W S)
+    (hOne : ∀ q ∈ (840:ℕ).primeFactors, 1 ∈ S q) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (B : ℕ) (H : ℝ), 840 ≤ B →
+      1 ≤ H → 192*density W c B ≤ H →
+      ∃ d : DescentResult W S B c ell H C, 840 ∣ d.state.M ∧ d.state.a % 840 = 1 := by
+  have hδ : 0 < (1 - 1/(c*η)) := by
+    have hp : 0 < c*η := by linarith
+    exact sub_pos.mpr ((div_lt_iff₀ hp).2 (by simpa using hcη))
+  have hc : 0 < c := by
+    by_contra! hn
+    have := mul_nonpos_of_nonpos_of_nonneg hn hη.le
+    linarith
+  let k := (1 - 1/(c*η))*ell
+  have hk : 0 < k := mul_pos hδ hell
+  let C := 4 + max 1 (1/k)
+  refine ⟨C,by dsimp [C]; linarith [le_max_left (1:ℝ) (1/k)],?_⟩
+  intro B H hB hH hDensity
+  have hc1 : 1 ≤ c := by
+    have h := mul_le_mul_of_nonneg_left hη1 hc.le
+    linarith
+  obtain ⟨s0,hsM,hsA,hsCard,hsPot⟩ := initial840 hB hc1 hBarrier hOne
+  have h0 := hsPot.trans hDensity
+  let move' (s t : State B S) : Prop := Move s t ∧ t.pot W c ≤ s.pot W c ∧
+    s.M ∣ t.M ∧ t.a % s.M = s.a
+  obtain ⟨j,t,htchain,htstop,htcount⟩ := CRTNoncover.fixed_coordinate_load_bound move'
+    (fun (s : State B S) => s.remaining) (fun s q => s.load W c q)
+    (fun s => s.pot W c) s0 c η ell H hcη hell
+    (fun s => s.pot_nonneg W c hc.le) h0
+    (by
+      intro s q hq hload
+      obtain ⟨t,hfix,hmod,hd⟩ := step hSafety hη hc s hq
+      have hpos := mul_pos hδ (hell.trans hload)
+      have hDiv : s.M ∣ t.M := by
+        unfold State.M
+        apply dvd_block (L B) s.M (Nat.lcmUpto_ne_zero B) s.pos.ne' s.dvd _ t.hfixed
+        rw [s.factors,hfix]
+        exact Finset.subset_insert _ _
+      exact ⟨t,⟨⟨q,hq,hfix⟩,by linarith,hDiv,hmod⟩,hd⟩)
+  have hChain {j : ℕ} {a b : State B S} (ch : CRTNoncover.DescentChain move' j a b) :
+      CRTNoncover.DescentChain Move j a b ∧ b.pot W c ≤ a.pot W c ∧ a.M ∣ b.M ∧ b.a % a.M = a.a := by
+    induction ch with
+    | nil a => exact ⟨.nil a,le_rfl,dvd_rfl,Nat.mod_eq_of_lt ((mem_reduced _ _).mp a.ha).1⟩
+    | cons h _ ih => exact ⟨.cons h.1 ih.1,ih.2.1.trans h.2.1,h.2.2.1.trans ih.2.2.1,by
+      rw [← Nat.mod_mod_of_dvd _ h.2.2.1,ih.2.2.2,h.2.2.2]⟩
+  have htcard := fixed_card_of_chain (hChain htchain).1
+  have htH : t.pot W c ≤ H := (hChain htchain).2.1.trans h0
+  have htspace := fiber_nonempty B t.M t.a t.pos t.dvd t.ha
+  have hsafe : ∀ q : ℕ, q.Prime → q ∣ t.toCRT.M → t.toCRT.a % q ∈ S q := by
+    intro q hq hd
+    apply t.hsafe
+    rw [← t.factors]
+    exact Nat.mem_primeFactors.mpr ⟨hq,hd,t.pos.ne'⟩
+  refine ⟨{
+    state := t.toCRT
+    hspace := htspace
+    hsafe := hsafe
+    hsum := (Finset.sum_congr rfl (fun R hR => t.crt_weight W c hR)).le.trans htH
+    hload := fun i => (t.crt_load W c i) ▸ htstop _ (t.index i).property
+    hzero := fun R hR hs => prob_zero_of_safe_fixed t.toCRT hBarrier hsafe hR hs
+    hlogM := ?_ }, hsM.trans (hChain htchain).2.2.1, ?_⟩
+  swap
+  · change t.a % 840 = 1
+    rw [← Nat.mod_mod_of_dvd _ hsM,(hChain htchain).2.2.2,hsA]
+  have hB1 : (1:ℝ) ≤ B := by exact_mod_cast (show 1 ≤ B by omega)
+  have hlog : 0 ≤ Real.log (B:ℝ) := Real.log_nonneg hB1
+  have hCj : (j:ℝ) ≤ max 1 (1/k)*H := by
+    apply htcount.trans
+    rw [div_eq_mul_inv, mul_comm]
+    have hi : ((1 - 1/(c*η))*ell)⁻¹ ≤ max 1 (1/k) := by
+      simpa only [one_div, k] using le_max_right (1:ℝ) (1/k)
+    exact mul_le_mul_of_nonneg_right hi (by linarith)
+  calc
+    Real.log (t.toCRT.M:ℝ) ≤ (t.fixed.card:ℝ)*Real.log (B:ℝ) := block_log B _ t.hfixed
+    _ ≤ C*H*Real.log (B:ℝ) := by
+      apply mul_le_mul_of_nonneg_right _ hlog
+      have hsCard' : (s0.fixed.card:ℝ) ≤ 4 := by exact_mod_cast hsCard
+      rw [htcard,Nat.cast_add]
+      dsimp [C]
+      nlinarith
     _ ≤ C*H*logScale B := by
       apply mul_le_mul_of_nonneg_left (by unfold logScale; linarith)
       exact mul_nonneg (by dsimp [C]; linarith [le_max_left 1 (1/k)]) (by linarith)

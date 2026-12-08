@@ -30,8 +30,8 @@ We obtain this by combining weighted coordinate fixing with a
 lower-digit-first CRT encoding that has logarithmic clause width and
 bounded per-coordinate probability inflation. For the Type II congruence
 criterion associated with the Erd\H{o}s--Straus equation, the result gives
-$0<\alpha<1/6$ over all primes. Both counting theorems are verified in
-Lean 4. The application is a lower bound on the congruence search
+$0<\alpha<1/6$ over all primes and also within $p\equiv1\pmod{840}$.
+The general theorem and both Type II counting bounds are verified in Lean 4. The application is a lower bound on the congruence search
 parameter, not on the existence of a unit-fraction decomposition.
 \end{abstract}
 
@@ -87,9 +87,10 @@ project \cite{rankin} gives $\alpha<1/7$ both over all primes and, in a
 separate theorem, within $p\equiv1\pmod{840}$. On the all-prime family the
 present corollary raises $1/7$ to $1/6$ and lowers the logarithmic loss
 exponent from $(6+\eps)\alpha$ to $(5+\eps)\alpha$, using the same
-shifted mean estimate. It does not improve the stated bound within the
-class $1\pmod{840}$: that restriction is absent here. The exponent $1/6$
-itself, optimality, and bounds on actual Type II solutions are not claimed.
+shifted mean estimate. Appendix~\ref{app:840} proves the same
+improvement within $1\pmod{840}$, so the restricted result may also
+be compared directly with its Rankin predecessor. The endpoint $1/6$,
+optimality, and bounds on actual Type II solutions are not claimed.
 
 \paragraph{Mathematical contribution.}
 Local-lemma arguments for congruence noncoverage have precedents, notably
@@ -310,11 +311,12 @@ is from Dahan, not a separate Lean theorem about the equation.
 
 \section{Formal verification and scope}
 The companion \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/local-safety}{Lean source and replay instructions}
-identify the two final declarations:
+identify the three final declarations:
 \begin{quote}
 \small\ttfamily
 PrimeAvoidanceV9.local\_safety\_noncovering\_complete\par
-PrimeAvoidanceV9.es\_counting\_one\_sixth\_complete
+PrimeAvoidanceV9.es\_counting\_one\_sixth\_complete\par
+PrimeAvoidanceV9.es\_counting\_one\_sixth\_mod840
 \end{quote}
 The separate import audit reports only \texttt{propext},
 \texttt{Classical.choice}, and \texttt{Quot.sound}. Dirichlet GRH is an
@@ -326,12 +328,89 @@ is no extra encoding, approximation, or prime-counting axiom.
 The general theorem can be evaluated independently of the ES
 application: it gives a count for arbitrary local safe sets meeting the
 barrier condition. The analytic budget behind $1/6$ is sufficient,
-not a sharpness argument. The statement counts primes over the full
-window; it does not assert that the primes belong to a fixed hard
-residue class, that they admit no Type II solution, or that any
-particular algorithm has a running-time lower bound.
+not a sharpness argument. Corollary~\ref{cor:es} counts primes over the full window and
+Corollary~\ref{cor:es840} counts within the indicated progression.
+Neither asserts that the counted primes admit no Type II solution,
+or that any particular algorithm has a running-time lower bound.
 
 \paragraph{Disclosure.} Prepared with ChatGPT. This preprint has not been peer reviewed.
+
+\clearpage
+\appendix
+\section{Keeping the congruence class 1 modulo 840}\label{app:840}
+
+\begin{corollary}[Type II modulus search in a fixed progression]\label{cor:es840}
+Assume Dirichlet GRH. For every $0<\alpha<1/6$ there exist
+$0<\eps\le1$ with $\alpha<1/(6+\eps)$ and constants $C>0$ and $X_0$
+such that for every integer $X\ge X_0$ at least
+\[
+ X\exp\!\left(-C(\log X)^{(5+\eps)\alpha}\right)
+\]
+primes in $(X/2,X]$ are $1$ modulo $840$ and have no Type II witness
+modulus at or below the cutoff $\lfloor\exp((\log X)^\alpha)\rfloor$.
+\end{corollary}
+
+\begin{proof}
+Let $B=\lfloor\exp((\log X)^\alpha)\rfloor$; for large $X$ we have
+$B\ge840$. Use the forbidden sets and local square-safety sets of the
+Type II application. Write $L=1+\log B$ and $T=\lcm(1,\ldots,B)$.
+The uniform distribution on $(\Z/T\Z)^\times$ projects uniformly
+onto $(\Z/840\Z)^\times$ because $840\mid T$ and the reduction is
+surjective with equal fibers. The event $A$ that the residue is
+$1$ modulo $840$ therefore has probability $1/\varphi(840)=1/192$.
+
+\paragraph{An initial saturated state.}
+Let $F_0=\{2,3,5,7\}$ and let $M_0=\prod_{q\in F_0}d_q$, with
+$d_q=q^{\lfloor\log B/\log q\rfloor}$ as in the CRT construction.
+Then $840\mid M_0$. Condition on $A$, and average over the full
+classes $a_0$ modulo $M_0$ above $1$ modulo $840$. For each forbidden
+event $A_R$ the average of its conditional mass in these full
+classes is
+\[
+ \Pr(A_R\mid A)\le192\Pr(A_R)=192\frac{|W_R|}{\varphi(R)}.
+\]
+In such a class the remaining support is the set of prime divisors
+of $R$ outside $F_0$. Since $c>2$, its weight
+$c^{|D_R|}$ is bounded by $c^{\omega(R)}$.
+By summing over $R$ and averaging, some full class has initial
+potential at most $192H_c(B)$. Each of its fixed coordinates is
+safe: its reduction modulo the associated prime is $1$, which is
+in the chosen safety set, including at $q=2$. The other coordinates
+remain independent uniform units.
+
+\paragraph{Refinement and the prime count.}
+Use the same weighted coordinate fixing starting from this class,
+with $H=\max(1,192H_c(B))$. Each step refines the existing CRT
+class: the new modulus is a multiple of the old one and the new
+residue reduces to the old residue. Consequently the terminal
+class $a\bmod M$ still has $840\mid M$ and $a\equiv1\pmod{840}$.
+The $O(H)$ bound on the number of additional coordinates is unchanged.
+The four initial coordinates cost at most $4\log B$ in $\log M$,
+so $\log M=O(HL)$. The encoding, local lemma, and polynomial
+approximation now apply with this $H$; in particular the degree
+bound remains $O(L(L+H))$.
+
+The analytic transfer already counts inside the terminal class
+$a\bmod M$. All counted primes therefore belong to $1$ modulo $840$,
+without discarding primes from the all-prime estimate after the
+fact. The factor $192$ changes constants but not the density
+exponent $K=4+\eps$ in the Type II application. The condition
+$\alpha(6+\eps)<1$ still makes the progression moduli and the Fourier
+coefficient sum $X^{o(1)}$. The resulting count is the stated
+$X\exp(-C(\log X)^{(5+\eps)\alpha})$ lower bound.
+\end{proof}
+
+\paragraph{Same-progression comparison and Lean audit.}
+The old Rankin bound \cite{rankin} on the same progression gives
+$\alpha<1/7$ with loss exponent $(6+\eps)\alpha$.
+Corollary~\ref{cor:es840} raises the admissible cutoff exponent to
+$\alpha<1/6$ and replaces that loss by $(5+\eps)\alpha$.
+The endpoint is not claimed. The
+\href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/local-safety/PrimeAvoidanceMod840.lean}{formal statement}
+filters the counted primes by the congruence in Lean. Its
+\href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/local-safety/verification/mod840-reimport-audit.log}{separate import audit}
+reports only the three standard Lean axioms listed above, with
+Dirichlet GRH retained as an explicit theorem hypothesis.
 
 \begin{thebibliography}{10}
 \bibitem{dahan1} B. Dahan, \emph{Sieve dimension and search depth for the

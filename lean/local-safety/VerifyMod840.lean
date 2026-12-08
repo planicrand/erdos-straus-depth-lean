@@ -1,0 +1,6 @@
+import PrimeAvoidanceMod840
+#check PrimeAvoidanceV9.es_counting_one_sixth_mod840
+#print axioms PrimeAvoidanceV9.SafetyDescent.weighted_local_safety_descent840
+#print axioms PrimeAvoidanceV9.general_crt_producer840
+#print axioms PrimeAvoidanceV9.es_counting_one_sixth_mod840
+#print axioms PrimeAvoidanceV9.es_counting_one_sixth_complete

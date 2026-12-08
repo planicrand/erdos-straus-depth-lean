@@ -12,6 +12,12 @@ imposing `p ≡ 1 (mod 840)`. It is a search-depth lower bound for Type II
 witness moduli, not a proof or disproof of the Erdős–Straus conjecture.
 The endpoint α = 1/6 is not claimed.
 
+The [modulo-840 refinement](PrimeAvoidanceMod840.lean) gives the same lower
+bound with the counted primes restricted to `p ≡ 1 (mod 840)`.
+Appendix A of the preprint proves the refinement. The
+[separate modulo-840 audit](verification/mod840-reimport-audit.log)
+checks it and the all-prime theorem.
+
 ## Proof layout
 
 - `PrimeAvoidanceV9Descent`: exact initial CRT density, arithmetic
@@ -36,7 +42,7 @@ Retrieve its cache and build its `BachSorenson.Orthogonality` and
 `BachSorenson.PrimePowers` modules first. Then, from that project root:
 
 ```sh
-lake env bash /path/to/ESCDepthStretched-V9-Complete/build_v9_complete.sh
+lake env bash /path/to/ESCDepthStretched-V9-Complete/build_mod840.sh
 ```
 
 The last command in the script is a separate import of the compiled final
@@ -49,9 +55,8 @@ well as the axioms they depend on.
 [LaTeX source](../../preprint/local-safety-prime-avoidance.tex) ·
 [Contribution and prior-work comparison](../../README.md#what-the-paper-contributes-mathematically)
 
-The same-family comparison is to the earlier unrestricted
-`ESCShiftedRankin.es_stretched_counting_one_seventh_rankin`, not the
-separate version restricted to `1 mod 840`. The dependency file
+The all-prime and modulo-840 theorems each improve the corresponding
+version of the earlier Rankin result. Neither proves the endpoint. The dependency file
 `ESCDensityShifted.lean` retains historical comments from the original
 interface; they do not describe the current result or verification status.
 See the actual final, re-imported declarations in the audit.
@@ -70,7 +75,7 @@ cd bach-sorenson-grh
 git checkout 748ccada55268ab97125c80c1a21bc2d1b9f8521
 lake exe cache get
 lake build BachSorenson.Orthogonality BachSorenson.PrimePowers
-lake env bash "$proof_dir/build_v9_complete.sh"
+lake env bash "$proof_dir/build_mod840.sh"
 ```
 
 If the upstream Lake dependency URLs cannot be fetched, see the
@@ -80,4 +85,6 @@ the same pinned commits via an alternate upstream repository.
 The [source replay log](verification/source-replay.log) records an
 initially clean build of the project dependency graph with pinned
 upstream artifacts available, followed by the separate final import
-and axiom audit. All distributed Lean source bytes match that replay.
+and axiom audit for the original all-prime release. The modified descent
+and the new modulo-840 proof were then recompiled against the pinned
+dependencies and checked with a separate import; see the modulo-840 audit.
