@@ -1,6 +1,6 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
-## Endpoint v5: a Lean-verified counting bound
+## Endpoint: a Lean-verified counting bound
 
 Under Dirichlet GRH, for each fixed \(0<\delta\leq 1\), there is a constant
 \(C>0\) such that, for every sufficiently large integer \(X\), at least
@@ -15,10 +15,10 @@ gives a logarithmic lower bound for the same parameter under GRH.
 The endpoint result is a lower bound on this search, not a proof or a
 disproof of the Erdős–Straus conjecture.
 
-- [Verified Lean source](ESCDepthEndpoint_v5_full_repaired.lean)
-- [Lean 4.36.0 build and axiom audit](ESCDepthEndpoint_v5_verified_build_log.txt)
+- [Verified Lean source](ESCDepthEndpoint.lean)
+- [Lean 4.36.0 build and axiom audit](ESCDepthEndpoint_build_log.txt)
 
-The source is the exact file used for the logged check. The older
+The source is byte-for-byte identical to the file used for the logged check. The older
 work-in-progress comment in the embedded sieve core predates that check.
 The main theorem, `ESCDepthEndpoint.Integration.endpoint_counting_bound`,
 depends only on the standard Lean axioms `propext`, `Classical.choice`,
@@ -35,7 +35,7 @@ at | (R+1)/4 and R | pt+a. This is the modulus s in Dahan's
 [Dahan's Theorem 9.7(a)](https://arxiv.org/pdf/2611.08717#page=80) gives a
 lower bound of logarithmic order under GRH for the same modulus.
 
-The PDF below covers this earlier result for \(A<2\), not the endpoint v5 result.
+The PDF below covers this earlier result for \(A<2\), not the endpoint theorem.
 
 [Read the preprint (PDF)](preprint/erdos-straus-depth.pdf), by Teruaki Murakami,
 December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
@@ -50,11 +50,11 @@ Lean files from this repository into its root, next to lakefile.toml.
 git clone https://github.com/senamakel/bach-sorenson-grh.git
 cd bach-sorenson-grh
 git checkout 748ccada55268ab97125c80c1a21bc2d1b9f8521
-# Copy ESCDepthEndpoint_v5_full_repaired.lean here.
+# Copy ESCDepthEndpoint.lean here.
 # Also copy the two earlier Lean files if you want to check them.
 lake exe cache get
 lake build BachSorenson.Orthogonality BachSorenson.PrimePowers
-lake env lean -j2 ESCDepthEndpoint_v5_full_repaired.lean
+lake env lean -j2 ESCDepthEndpoint.lean
 # Optional checks for the earlier result:
 lake env lean ESCDepthGRH_AnalyticBridge_fixed.lean
 lake env lean ESCDepthGRH_Connected_fixed.lean
