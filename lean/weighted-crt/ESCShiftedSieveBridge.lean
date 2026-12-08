@@ -2,8 +2,7 @@ import ESCDensityShifted
 
 /-! A finite Euler-product and dyadic bridge to ShiftedMeanInput.
 Only the localized Henriot sieve estimate and a weak Mertens product
-estimate are explicit inputs here. See SHIFTED_SIEVE_README.md.
-Unverified Lean proof candidate. -/
+estimate are explicit inputs here. See SHIFTED_SIEVE_README.md. -/
 namespace ESCShiftedSieveBridge
 open scoped BigOperators
 open ESCDensityShifted ESCDensityK7

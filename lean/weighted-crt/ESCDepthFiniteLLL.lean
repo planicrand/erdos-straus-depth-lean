@@ -2,8 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic
 
-/-! Finite, additive-neighbourhood local lemma. No probability axioms.
-    Development source: requires kernel verification in the pinned project. -/
+/-! Finite, additive-neighbourhood local lemma. No probability axioms. -/
 namespace ESCDepthFiniteLLL
 open scoped BigOperators
 noncomputable section

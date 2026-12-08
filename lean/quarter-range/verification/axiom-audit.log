@@ -1,0 +1,23 @@
+'PrimeAvoidanceV11.deterministicArithmeticBounds_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.crtRealization_with840_es' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.crtRealization_W840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.arithmeticBounds_W840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.momentProducer_W840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.exactProducer_W840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV10.from_exact_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.es_counting_one_quarter_mod840' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeAvoidanceV11.es_counting_one_quarter_mod840_via_crt_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrimeAvoidanceV11.es_counting_one_quarter_mod840 (hGRH : ESCDepthMain.DirichletGRH) (α : ℝ) (hα : 0 < α)
+  (hα' : α < 1 / 4) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        α < 1 / (4 + ε) ∧
+          ∃ C,
+            0 < C ∧
+              ∃ X₀,
+                ∀ X ≥ X₀,
+                  ↑X * Real.exp (-C * Real.log ↑X ^ ((4 + ε) * α)) ≤
+                    ↑{p ∈ ESCDensityK7.esGoodPrimes α X | p % 840 = 1}.card

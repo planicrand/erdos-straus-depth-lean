@@ -375,10 +375,8 @@ end ESCDepthDivisorBounds
 /-!
 # ESC depth lower bound: finite sieve core and precise analytic interface
 
-WORK IN PROGRESS, NOT A COMPLETED FORMAL PROOF.
-This file makes Dirichlet GRH the sole explicit hypothesis of the target theorem.
-Historical note: revision 6 separated the AP-conditional finite sieve from its analytic input. The current file connects the analytic input to Dirichlet GRH below.
-This source has not been run through Lean in the authoring environment.
+The finite sieve uses a prime-counting interface for arithmetic
+progressions. The analytic section derives it from Dirichlet GRH.
 -/
 
 namespace ESCDepthMain

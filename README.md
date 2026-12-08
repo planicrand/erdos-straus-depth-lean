@@ -1,5 +1,28 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## High moments and the Type II (1/4) bound
+
+**[Preprint (PDF)](preprint/quarter-range-prime-avoidance.pdf) · [LaTeX](preprint/quarter-range-prime-avoidance.tex) · [Lean source, build instructions and axiom audit](lean/quarter-range/README.md)**
+
+Under Dirichlet GRH, for each fixed `0 < α < 1/4`, there are `ε, C > 0` with
+`α < 1/(4+ε)` such that, for all sufficiently large integers `X`, at least
+`X exp(−C (log X)^((4+ε)α))` primes `p ∈ (X/2, X]` with
+`p ≡ 1 (mod 840)` avoid all Type II witness moduli up to
+`⌊exp((log X)^α)⌋`.
+
+The new argument uses higher moments to choose the fixed small-prime
+coordinates. It bounds the mixed moments by deterministic divisor sums,
+using one-class CRT counts rather than a joint independence assumption.
+The arithmetic estimates and exact CRT realization are both proved in
+Lean, then supplied to the weighted CRT transfer. This improves the
+`α < 1/5` range in the same residue class. The final declaration assumes
+Dirichlet GRH but no additional arithmetic or CRT hypothesis; its audit
+reports only `propext`, `Classical.choice` and `Quot.sound`.
+
+The result is about the depth of this congruence search. It neither includes
+the endpoint `α = 1/4` nor proves nonexistence of Type II solutions or the
+Erdős–Straus conjecture.
+
 ## Weighted CRT and the Type II (1/5) bound
 
 **[Preprint (PDF)](preprint/weighted-crt-prime-avoidance.pdf) · [LaTeX](preprint/weighted-crt-prime-avoidance.tex) · [Lean source, build instructions and axiom audit](lean/weighted-crt/V10_README.md)**

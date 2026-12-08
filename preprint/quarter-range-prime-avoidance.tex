@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\units}[1]{(\Z/#1\Z)^\times}
+\newcommand{\repository}{https://github.com/planicrand/erdos-straus-depth-lean}
+
+\hypersetup{pdftitle={A one-quarter exponent for Type II witness moduli in the Erdos-Straus equation},
+pdfauthor={Teruaki Murakami}}
+\title{A one-quarter exponent for Type II witness moduli\\
+in the Erd\H{o}s--Straus equation}
+\author{Teruaki Murakami}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+For every \(0<\alpha<1/4\), there exist \(\eps,C>0\) with
+\((4+\eps)\alpha<1\) such that, for all sufficiently large \(X\),
+at least \(X\exp(-C(\log X)^{(4+\eps)\alpha})\) primes
+\(p\in(X/2,X]\) with \(p\equiv1\pmod{840}\) have no Type II witness modulus
+up to \(\lfloor\exp((\log X)^\alpha)\rfloor\). The previous weighted CRT
+bound on the same progression reached \(1/5\). The improvement comes
+from choosing the small-prime part of the CRT class by a simultaneous
+high-moment bound. An lcm kernel accounts for the correlations, and a
+coefficient-uniform affine Rankin estimate controls the regular part
+of the resulting divisor sum. The argument retains the earlier
+weighted Fourier transfer. The theorem, including the arithmetic
+bounds and the finite CRT construction, has been checked in Lean 4.
+\end{abstract}
+
+\section{Statement and scope}
+
+The Erd\H{o}s--Straus conjecture asks whether \(4/n\) is a sum of three
+positive unit fractions for every integer \(n\ge 2\). For a prime \(p\)
+we call \(R\) a \emph{Type II witness modulus} if there are positive
+integers \(a,t\) with
+\begin{equation}\label{eq:witness}
+ R\equiv3\pmod4,\qquad at\mid (R+1)/4,\qquad R\mid pt+a .
+\end{equation}
+This is Dahan's divisor \(s\) in \cite[Theorem~3.9(ii)]{dahan1}, with his
+pair \((u,a)\) corresponding to \((a,t)\) here. The cutoff is on this
+divisor, not on a denominator shift or the time used by a search algorithm.
+
+Let \(E_{840}(X,B)\) count primes \(p\in(X/2,X]\) with
+\(p\equiv1\pmod{840}\) for which no \(R\le B\) satisfies
+\eqref{eq:witness}, and put \(B_\alpha(X)=\lfloor\exp((\log X)^\alpha)\rfloor\).
+
+\begin{theorem}\label{thm:main}
+Assume Dirichlet GRH. For each \(0<\alpha<1/4\), there exist
+\(0<\eps\le1\), \(C>0\), and \(X_0\) with \((4+\eps)\alpha<1\)
+such that for every integer \(X\ge X_0\),
+\[
+ E_{840}(X,B_\alpha(X))\ \ge\
+ X\exp\!\left(-C(\log X)^{(4+\eps)\alpha}\right).
+\]
+\end{theorem}
+
+The same numerical lower bound for the unrestricted prime set follows by
+inclusion. The theorem does not include the endpoint \(\alpha=1/4\),
+assert optimality, exclude larger witnesses, or resolve the conjecture.
+
+Dahan gives a logarithmic witness-modulus lower bound along an infinite
+sequence of primes \cite[Theorem~9.7(a)]{dahan2}. Relative to the preceding
+weighted CRT paper \cite{weighted}, the present result improves both
+the admissible range \(\alpha<1/5\) and the loss exponent
+\((5+\eps)\alpha\), with the same witness and the same progression.
+The Fourier and prime-distribution steps are inherited. The quantitative
+change is in the arithmetic production of a surviving CRT class:
+its total weight is \(O((1+\log B)^{3+\eps})\) even though every free
+coordinate has small load. In the notation of the weighted transfer, the
+input exponent drops from \(K=4+\eps\) to \(K=3+\eps\), and the transfer
+condition changes from \((5+\eps)\alpha<1\) to \((4+\eps)\alpha<1\). The argument below proves this for the Type II
+family; it does not assert a quarter exponent for arbitrary forbidden
+systems.
+
+\section{Fixing the small prime powers}
+
+Put \(L=1+\log B\) and \(\mathcal M=\lcm(1,\dots,B)\). For
+\(q\le B\) prime, write \(q^{b_q}\parallel\mathcal M\).
+For \(y\ge7\), set
+\[
+ M=\prod_{q\le y}q^{b_q},\qquad N=\mathcal M/M,
+ \qquad R=s_R r_R,\qquad
+ s_R=\prod_{\substack{q\mid R\\q\le y}}q^{v_q(R)}.
+\]
+Only \(q\le B\) occur in the first product, and \(s_R\mid M,\ r_R\mid N\).
+Assume \(B\ge840\). Sample \(z\) uniformly from the nonempty set of units
+modulo \(M\) which are \(1\bmod840\) and are nonzero squares modulo each odd
+prime dividing \(M\). This set contains \(1\). CRT identifies the free
+fiber over \(z\) with the uniform independent product of the unit groups
+modulo \(q^{b_q}\) for \(q>y\).
+
+Let \(W_R^{\mathrm{ES}}\) consist of the classes \(-at^{-1}\bmod R\)
+specified by \eqref{eq:witness}; it is empty unless \(R\equiv3\pmod4\).
+The inverses exist since \(t\mid(R+1)/4\). Quadratic reciprocity gives
+\(\left(\frac{u}{R}\right)=-1\) for \(u\in W_R^{\mathrm{ES}}\)
+\cite[Theorem~2.4(b)]{dahan2}. Also
+\(|W_{4m-1}^{\mathrm{ES}}|\le\tau_3(m)\), where \(\tau_3\) counts ordered
+factorizations into three positive factors. Use \(W_R=W_R^{\mathrm{ES}}\)
+except at \(R=840\), where all classes other than \(1\) are forbidden.
+This extra modulus implements the progression; it need not obey the
+Jacobi restriction.
+
+With a fixed \(1<c\le3\), write
+\[
+ a(r)=\frac{c^{\omega(r)}}{\varphi(r)},\qquad
+ x_R(z)=a(r_R)\,\#\{u\in W_R:u\equiv z\bmod s_R\},\qquad
+ b_R=a(r_R)|W_R|.
+\]
+The bad event for \(R\) in the free fiber is exactly membership in the
+image modulo \(r_R\) of the compatible forbidden classes, tested on free
+units. Reduction of units from \(N\) to \(r_R\) is surjective with equal
+fibers, so its probability is at most \(c^{-\omega(r_R)}x_R(z)\).
+It depends only on the coordinates indexed by primes dividing \(r_R\).
+If \(r_R=1\), there is no compatible original forbidden class, since the
+fixed squares would give Jacobi symbol \(+1\). At \(R=840\), compatibility
+forces the class \(1\). Thus empty-support events have zero weight.
+
+Write \(I_q=\{2\le R\le B:q\mid r_R\}\) for a free prime and
+\(I_1=\{2,\dots,B\}\). The total weight and the load at \(q\) are
+\(\sum_{R\in I_1}x_R(z)\) and \(\sum_{R\in I_q}x_R(z)\), respectively.
+We seek a single \(z\) for which the total is at most \(H\) and every load
+is at most \(\lambda=\min(1/4,\log c/2)\). A sufficient condition is
+\begin{equation}\label{eq:momentbudget}
+ \E_z\sum_{R\in I_1}x_R(z)\le H/4,\qquad
+ \sum_{q\ {\rm free}}\E_z
+ \left(\lambda^{-1}\sum_{R\in I_q}x_R(z)\right)^k\le 1/4 .
+\end{equation}
+The mean of the sum of the normalized total and normalized \(k\)-th
+powers is at most \(1/2\), so some \(z\) has a sum less than one.
+Nonnegativity bounds each term individually.
+
+For this \(z\), two events are neighbors when they share a free prime.
+Every nonzero \(x_R\) is at most \(\lambda\), and the sum of neighboring
+weights is at most \(\lambda\omega(r_R)\). The product of
+\(1-x_{R'}\) over the neighbors is at least
+\(\exp(-2\lambda\omega(r_R))\ge c^{-\omega(r_R)}\).
+The asymmetric local lemma therefore gives avoidance probability at
+least \(\prod_R(1-x_R)\ge e^{-2H}\). We use the weaker \(e^{-4H}\)
+in the transfer, matching the formal estimate.
+
+\section{The deterministic moment bound}
+
+For \(d\mid M\) and any residue \(v\bmod d\), the probability that
+\(z\equiv v\bmod d\) is at most \(K(d)=840\,2^{\omega(d)}/\varphi(d)\).
+Before the condition \(1\bmod840\), only primes dividing \(d\) affect
+this probability; each odd square-unit restriction costs at most two
+relative to uniform units modulo the corresponding prime power.
+The condition \(1\bmod840\) costs at most \(\varphi(840)\le840\):
+on the four relevant local factors the fixed residue is already a
+square unit at the odd primes, so it is at least as probable under
+the square restriction as in the full unit group.
+
+Expand a \(j\)-th moment of the total over an arbitrary
+\(I\subseteq\{2,\dots,B\}\). Each tuple of compatible-class tests
+specifies a system of congruences with moduli \(s_{R_1},\dots,s_{R_j}\).
+It is either inconsistent or one class modulo their lcm. The probability
+bound thus applies to the tuple, without independence assumptions on
+these tests. Allowing each tuple in the sum for every \(d\mid M\) divisible
+by its lcm gives
+\begin{equation}\label{eq:moment}
+ \E_z\left(\sum_{R\in I}x_R(z)\right)^j
+ \ \le\ {\cal D}_j(I):=
+ \sum_{d\mid M}K(d)
+       \left(\sum_{\substack{R\in I\\ s_R\mid d}} b_R\right)^j .
+\end{equation}
+This is an upper bound, not an equality of moments.
+
+For each fixed \(j\ge0\), a finite Euler product gives a bound
+\[
+ \sum_{d\mid M}K(d)\tau(d)^j\le F_j(y),\qquad
+ F_j(y)\ll_j(1+\log y)^{O_j(1)}.
+\]
+Indeed the local nonconstant terms at \(p\le y\) sum to \(O_j(1/p)\),
+uniformly in the exponent in \(M\). The weak Mertens product bound then
+suffices. Also,
+\begin{equation}\label{eq:marginal}
+ \sum_{\substack{d\mid M\\s\mid d}}K(d)\tau(d)^j
+ \ \le\ F_j(y)\frac{4^{\omega(s)}\tau(s)^j}{s}.
+\end{equation}
+To see this, write \(d=sh\); use submultiplicativity of
+\(2^{\omega(d)}\tau(d)^j/\varphi(d)\) and
+\(s/\varphi(s)\le2^{\omega(s)}\), then sum over \(h\mid M\).
+We use \(F_j\) with the fixed factor \(840\) included only once.
+
+If \(\sum_{R\in I:s_R=s}b_R\le U\) for every \(s\), the cover in
+\eqref{eq:moment} is at most \(\tau(d)U\), giving
+\({\cal D}_j(I)\le F_j(y)U^j\). If only
+\(\sum_{R\in I:s_R=s} a(r_R)\le V\) is known, weighted Jensen followed by
+\eqref{eq:marginal} gives
+\begin{align}
+ {\cal D}_j(I)&\le F_{j-1}(y)V^{j-1}J_j(I), \label{eq:crude}\\
+ J_j(I)&=\sum_{R\in I}
+ \frac{4^{\omega(s_R)}\tau(s_R)^{j-1}}{s_R}\,
+ a(r_R)|W_R|^j,\qquad j\ge1. \notag
+\end{align}
+The distinction between the envelope bound \(U\) and the base bound
+\(V\) is responsible for retaining one more power of \(1/q\) in the
+regular region.
+
+\section{Arithmetic estimates in the four regions}
+
+\subsection{Crude estimates and an exceptional tail}
+
+We use the elementary divisor bounds
+\[
+ \sum_{n\le T}\frac{\tau(n)^m}{n}\ll_m (1+\log T)^{O_m(1)},
+ \qquad a(qn)\le\frac6q\,\frac{\tau(n)^4}{n}\quad (q=1\text{ or prime}).
+\]
+The first follows from the same Euler-product argument, since
+\(n\le T\) divides \(\lcm(1,\dots,T)\).
+For the second, use submultiplicativity of
+\(f_c(n)=c^{\omega(n)}n/\varphi(n)\), the bound
+\(f_c(n)\le\tau(n)^4\), and \(c/(q-1)\le6/q\) for prime \(q\).
+At fixed \(s_R=s\), the map \(R=sqn\mapsto n\) is injective.
+Consequently \(V\) in \eqref{eq:crude}, on \(I_q\cap[2,T]\), is
+\(q^{-1}(1+\log T)^{O(1)}\).
+
+For \(G_j(R)=\tau(R)^{j+5}|W_R|^j\), the summand of \(J_j\) is at
+most \(G_j(R)/R\). For every fixed integer \(\ell\ge1\),
+\begin{equation}\label{eq:coarse}
+ \sum_{2\le R\le T}\frac{G_j(R)^\ell}{R}
+ \ll_{j,\ell} (1+\log T)^{O_{j,\ell}(1)}.
+\end{equation}
+In fact \(|W_R|\le841\tau(\lfloor(R+1)/4\rfloor)^2\) for \(R\ge3\)
+and \(W_2=\varnothing\). Separate the two divisor factors by
+Cauchy--Schwarz, and use the first harmonic estimate above for each
+factor. The shifted factor costs at most four because each
+\(\lfloor(R+1)/4\rfloor\) has at most four preimages and is at most \(R\).
+
+For the exceptional set \(s_R>S\), take \(0<u\le1/2\) with
+\(u\log y\le1\). Rankin's trick gives
+\[
+ \sum_{\substack{d\mid M\\d>S}}\frac1d
+ \le S^{-u}\prod_{p\le y}\bigl(1-1/p\bigr)^{-12}
+ \ll S^{-u}(1+\log y)^{12}.
+\]
+For the local inequality, \(p^{u-1}\le e/p\) and \(p^{u-1}<3/4\),
+so the local geometric sum is at most \(1+12/p\).
+Summing over \(R=s_Rr_R\) yields a bound of
+\(O(L S^{-u}(1+\log y)^{12})\) for the harmonic mass of this set.
+Together with \eqref{eq:coarse} for \(\ell=2\), Cauchy--Schwarz
+gives an exceptional saving in \(J_j\) and hence in \({\cal D}_j\).
+
+\subsection{The regular affine estimate}
+
+The sharper input is a positive-weight Rankin mean for two affine forms.
+For \(A D-C B'=1\), write \(F(v)=Av+B'\), \(G(v)=Cv+D\).
+If both values are positive for \(0\le v<U\) and
+\(F(v)G(v)\le U^3\), then, for \(U\ge4\),
+\begin{equation}\label{eq:affine}
+ \sum_{0\le v<U} f_c(F(v))\tau_3(G(v))
+ \ll_c U(1+\log U)^{c+1}.
+\end{equation}
+Here the constant is independent of the affine coefficients.
+The estimate lies in the Nair--Tenenbaum and Henriot line of
+shifted means \cite{nt,henriot}; the specialized estimate used here
+is proved directly.
+
+The determinant identity \(A G(v)-C F(v)=1\) implies that the values
+are coprime. When \(d\mid F(v)\) and \(e\mid G(v)\), it also gives
+\((d,e)=(A,d)=(C,e)=1\). Any two hits agree modulo \(de\), so
+for \(de\le U\) there are at most \(2U/(de)\) hits. To use only this
+divisor range, take positive divisor increments of
+\(n^r f_c(n)\) and \(n^r\tau_3(n)\), with \(0\le r\le1/4\).
+For operands \(a,b\) choose a tagged prefix of their combined sorted
+prime factors with product at most \(U^{1/4}\). If the remaining primes
+are at least \(U^{1/4}\), their number is at most \(12\) and an
+untilted positive divisor sum suffices, up to a fixed constant.
+Otherwise include the crossing prime \(p\), making a prefix product
+in \((U^{1/4},U^{1/2}]\). For \(p\le e^{400}\) the fixed tilt \(r=1/4\)
+absorbs the residual subpower weights. For larger \(p\), set
+\(i=\lfloor\log U/\log p\rfloor\), \(r=100i/\log U\), and
+\(z=\exp(\log U/i)\). Then \(r\log z=100\), \(p\le z\), and
+\(r\le1/4\). The prefix gains at least \(e^{25i}\); at most \(6i\)
+residual prime factors each cost at most six, so the scaled majorant
+with coefficient \(e^{-i}\) covers the original product weight.
+In every case the divisor increments are summed only over
+\(de\le U\) with primes at most \(z\) for that majorant.
+
+The corresponding harmonic mass is \(O_c((1+\log U)^{c+1})\)
+before multiplication by its summable scale. In its Euler product the
+first local coefficient is \((c-1)+2=c+1\); the tilt adds
+\(O(r\log p/p)\) and prime-power remainders are \(O(p^{-3/2})\)
+uniformly for \(r\le1/4,\ r\log z\le100\).
+The sums of the tilt and prime-power errors are bounded. The
+weak Mertens product supplies the displayed logarithmic exponent.
+Summing the scales and using the incidence count proves
+\eqref{eq:affine}.
+
+For a dyadic shell \(t<R\le2t\) in the regular region, fix \(s_R=s\)
+and \(q=1\) or a prime divisor of \(r_R\), and put \(h=sq\).
+Only \(R\equiv3\pmod4\) contributes once \(R>840\).
+There is one residue \(j_0\in\{1,3\}\) with \(hj_0\equiv3\pmod4\).
+Write
+\[
+ R=h(4v+j_0),\qquad (R+1)/4=hv+(hj_0+1)/4 .
+\]
+The two forms have determinant one. If \(4h^2\le t\), the prefix
+\(0\le v<\lfloor 2t/h\rfloor+1\) satisfies the size hypothesis of
+\eqref{eq:affine}. Bounding \(1/(4v+j_0)\) by \(h/t\) on the shell,
+and extracting \(c/(q-1)\) when \(q\) is prime, gives a shell
+envelope sum \(O_c((1+\log t)^{c+1}/q)\). The bound holds on subsets,
+by nonnegativity. Summing \(O(L)\) shells gives
+\begin{equation}\label{eq:regular}
+ \sum_{R\in I^{\mathrm{reg}}_q:s_R=s} b_R
+ \ll_c L^{c+2}/q .
+\end{equation}
+
+\section{Parameter choice and transfer to primes}
+
+Fix \(0<\eps\le1\) and set \(c=1+\eps/4\), \(a=3+\eps/2\), and
+\(y=\lceil L^a\rceil\). Take an integer \(k>48/\eps+4\).
+Use a short-modulus cutoff \(T=\lceil\exp(L^\rho)\rceil\),
+a small-part cutoff \(S=\exp(L^\rho/10)\), a tilt \(u=L^{-\rho/2}\),
+and a free-prime cutoff \(Q=L^{D_0+2}\). For the explicit choice in the formal proof, take \(J\ge k+1\)
+dominating the finite Euler-product exponents used in the harmonic
+bounds (orders at most \(10(k+5)\)), and set
+\(D_0=10(J+1)^2\), \(\rho=\eps/(100D_0)\).
+For large \(B\), one has \(T\ge840\), \(u\log y\le1\), and
+\(8(SQ)^2\le T\). In particular every dyadic shell contributing to
+\(R>T,\ s_R\le S,\ q\le Q\) satisfies the geometry used in
+\eqref{eq:regular}.
+
+For \(q>Q\) use \eqref{eq:crude} on all of \(I_q\). For \(q\le Q\),
+split \(I_q\) into short (\(R\le T\)), exceptional (\(s_R>S\)), and
+regular moduli (the remainder). Apply \eqref{eq:crude} to the first
+two parts, and \eqref{eq:regular} to the last. For each \(q\le Q\),
+this cover may overlap: the upper bound is \(4^j\) times the sum of the
+three moments (allowing a fourth, empty piece). The large primes are
+summed separately. The individual estimates are:
+\[
+\begin{array}{c|c}
+ \text{part} & \text{upper bound for }{\cal D}_j\\ \hline
+ \text{crude, }q>Q & L^{D_0}/q^{j-1}\\
+ \text{short} & L/q^{j-1}\\
+ \text{exceptional} & L^{-D_0}/q^{j-1}\\
+ \text{regular} & L^{j(c+2)+\eps/4}/q^j .
+\end{array}
+\]
+For the short part choose \(\rho\) so the fixed powers of
+\(1+\log T=O(L^\rho)\) are absorbed. For the exceptional part,
+\(S^{-u}=\exp(-L^{\rho/2}/10)\) beats any fixed power of \(L^{-1}\).
+The regular remainder above \(j(c+2)\), including \(F_j(y)\),
+is absorbed by \(L^{\eps/4}\).
+
+Summing the \(k\)-th moments uses only
+\(\sum_{q\ge z}q^{-m}\ll z^{-(m-2)}\) for \(m\ge2\), by comparison
+with the convergent sum of reciprocal squares over positive integers.
+The resulting upper bounds, apart from fixed constants, are
+\[
+ \frac{L^{D_0}}{Q^{k-3}},\qquad
+ \frac{L}{y^{k-3}},\qquad
+ \frac{L^{-D_0}}{y^{k-3}},\qquad
+ \frac{L^{k(c+2)+\eps/4}}{y^{k-2}} .
+\]
+Each is \(O(L^{-2})\); for the last one, the exponent is at most
+\(-k\eps/4+2a+\eps/4\). The dummy \(q=1\), with \(j=1\), gives
+\({\cal D}_1(I_1)=O(L^{3+\eps})\), because the regular exponent is
+\(c+2+\eps/4=3+\eps/2\). Thus \eqref{eq:momentbudget} follows from
+\eqref{eq:moment} with \(H=\max(1,4{\cal D}_1(I_1))\) for large \(B\).
+The finitely many remaining \(B\ge840\) are covered by fixing all
+coordinates and increasing the common budget constant. Each fixed
+prime power is at most \(B\), so
+\begin{equation}\label{eq:cost}
+ H=O(L^{3+\eps}),\qquad
+ \log M\le y\log B=O(L^{4+\eps}).
+\end{equation}
+
+To finish we use the exact weighted CRT transfer of \cite{weighted}.
+On the surviving fiber let \(F\) be the avoidance indicator.
+A forbidden class is tested by a conjunction of prefix conditions
+on the free prime-power coordinates. Grouping least-significant
+digits into dyadic blocks gives total logarithmic cost \(O(L)\) per
+conjunction; the number of conjunctions is at most \(B^2\). The
+weighted Fourier minorant for this DNF's complement gives \(P\le F\)
+with uniform mean at least \(e^{-4H}-e^{-10H}\), character conductors
+at most \(e^{d_*}\), and total absolute coefficient sum at most
+\(2e^{2d_*}\), where \(d_*=O(L(L+H))\). The pointwise inequality
+permits a comparison against a nonnegative weight on the primes.
+
+Dirichlet GRH gives the smoothed progression estimate at each actual
+modulus \(M\cond(\chi)\), through the explicit-formula development in
+\cite{bs,formal}. The normalized total error is bounded by
+\[
+ O\!\left(e^{2d_*}Me^{d_*}X^{-1/2}
+          \log^2(2XMe^{d_*})\right).
+\]
+For \(B=B_\alpha(X)\), choose \(0<\eps\le1\) with
+\((4+\eps)\alpha<1\). By \eqref{eq:cost},
+\(d_*+\log M=O((\log X)^{(4+\eps)\alpha})=o(\log X)\);
+the error is \(X^{-1/2+o(1)}=o(e^{-4H})\).
+Undo the normalization by the main term of size
+\(\asymp X/\varphi(M)\), and divide by the maximum prime weight,
+at most \(\log X\). This gives \(\gg Xe^{-4H}/(\varphi(M)\log X)\)
+avoiding primes. They are \(1\bmod840\) by the choice of \(z\).
+Using \(\varphi(M)\le M\) and \eqref{eq:cost} proves
+Theorem~\ref{thm:main}.
+
+\section{Formal verification}
+
+The \href{\repository/tree/main/lean/quarter-range}{Lean source and replay
+instructions} accompany this paper. The final declaration is
+\begin{quote}\small
+\nolinkurl{PrimeAvoidanceV11.es_counting_one_quarter_mod840}.
+\end{quote}
+The deterministic moment bounds and the finite CRT realization are
+proved separately before they are composed with the prior weighted
+conductor transfer. In particular, neither the moments nor a shifted
+density estimate are additional hypotheses of the endpoint.
+The pinned Lean 4.36.0 build and nine-declaration \texttt{\#print axioms}
+audit report only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}, with no \texttt{sorryAx} dependency. Dirichlet GRH
+appears as an explicit hypothesis. The Lean result checks the
+divisibility predicate \eqref{eq:witness}; the link with the
+unit-fraction equation uses the cited criterion rather than a
+separate Lean formalization of that equivalence.
+
+\paragraph{Disclosure.} Prepared with ChatGPT. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{dahan1} B. Dahan, \emph{Sieve dimension and search depth for the
+Erd\H{o}s--Straus conjecture, \(n\equiv1\pmod{24}\)},
+\href{https://arxiv.org/abs/2608.24035v2}{arXiv:2608.24035v2}, 2026.
+\bibitem{dahan2} B. Dahan, \emph{Composite witness sieves,
+Kneser--Plancherel containers, and the exponent \(5/7\) for the
+Erd\H{o}s--Straus conjecture},
+\href{https://arxiv.org/abs/2611.08717v1}{arXiv:2611.08717v1}, 2026.
+\bibitem{weighted} T. Murakami, \emph{A one-fifth exponent for Type II witness
+moduli in the Erd\H{o}s--Straus equation}, companion preprint,
+\href{\repository/blob/main/preprint/weighted-crt-prime-avoidance.pdf}{repository}, 2026.
+\bibitem{nt} M. Nair and G. Tenenbaum, \emph{Short sums of certain
+arithmetic functions}, Acta Math. 180 (1998), 119--144,
+\href{https://doi.org/10.1007/BF02392880}{DOI}.
+\bibitem{henriot} K. Henriot, \emph{Nair--Tenenbaum bounds uniform with
+respect to the discriminant}, Math. Proc. Cambridge Philos. Soc. 152
+(2012), 405--424, \href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643};
+see also the \href{https://doi.org/10.1017/S0305004114000280}{erratum}.
+\bibitem{bs} E. Bach and J. Sorenson, \emph{Explicit bounds for primes in
+residue classes}, Math. Comp. 65 (1996), 1717--1735.
+\bibitem{formal} Bach--Sorenson GRH formalization,
+\href{https://github.com/senamakel/bach-sorenson-grh/tree/748ccada55268ab97125c80c1a21bc2d1b9f8521}{pinned Lean source}.
+\end{thebibliography}
+\end{document}
+

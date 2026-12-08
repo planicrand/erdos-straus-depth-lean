@@ -11,8 +11,7 @@ LongGapsBetweenPrimes.lean, commit 03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b.
 https://github.com/openai/LongGapsBetweenPrimes
 Original code released under Apache-2.0. SPDX-License-Identifier: Apache-2.0.
 Only the Mertens upper bound and its dependencies are retained; namespace
-renamed to avoid collision with the full upstream project. This extracted
-version has not been compiled on the target toolchain.
+renamed to avoid collision with the full upstream project.
 -/
 
 namespace ESCRankinPrimeEstimates

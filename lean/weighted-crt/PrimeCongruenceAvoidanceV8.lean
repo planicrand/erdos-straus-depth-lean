@@ -3,8 +3,7 @@ import PrimeAvoidanceWidthSandwich
 
 /-! General prime congruence avoidance, using a width-sensitive CNF sandwich.
     The existing v7 LMN/BR results are sufficient; no TalSandwich input.
-    GeneralCRTIntegration supplies the concrete general CRT producer.
-    This source revision is a kernel-unverified candidate. -/
+    GeneralCRTIntegration supplies the concrete general CRT producer. -/
 
 open Filter
 open scoped BigOperators

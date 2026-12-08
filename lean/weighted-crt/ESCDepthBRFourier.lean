@@ -1,7 +1,7 @@
 import ESCDepthBRBridge
 
 /-! Finite Walsh expansion and fair cube laws, used to transport the explicit
-sandwich to the ESC prime-measure interface. New code, not yet compiled. -/
+sandwich to the ESC prime-measure interface. -/
 namespace ESCDepthBRBridge
 open BazziRazborov
 open scoped BigOperators Classical

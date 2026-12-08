@@ -4,8 +4,7 @@ import GeneralCRTIntegration
 /-! Conditional interface to Nair–Tenenbaum, followed by a finite Abel
 summation proof, the ES density reduction, and the v8 counting theorem.
 The analytic shifted mean is an explicit theorem argument, not an axiom.
-See SHIFTED_DENSITY_README.md for its classical derivation and provenance.
-Candidate source: not yet checked by the Lean kernel. -/
+See SHIFTED_DENSITY_README.md for its classical derivation and provenance. -/
 namespace ESCDensityShifted
 open scoped BigOperators
 open ESCDepthMain PrimeCongruenceAvoidanceV8 ESCDensityK7

@@ -1,0 +1,12 @@
+import V16Quarter
+
+#print axioms PrimeAvoidanceV11.deterministicArithmeticBounds_proved
+#print axioms PrimeAvoidanceV11.crtRealization_with840_es
+#print axioms PrimeAvoidanceV11.crtRealization_W840
+#print axioms PrimeAvoidanceV11.arithmeticBounds_W840
+#print axioms PrimeAvoidanceV11.momentProducer_W840
+#print axioms PrimeAvoidanceV11.exactProducer_W840
+#print axioms PrimeAvoidanceV10.from_exact_producer
+#print axioms PrimeAvoidanceV11.es_counting_one_quarter_mod840
+#print axioms PrimeAvoidanceV11.es_counting_one_quarter_mod840_via_crt_branch
+#check PrimeAvoidanceV11.es_counting_one_quarter_mod840

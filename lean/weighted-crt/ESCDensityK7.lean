@@ -3,8 +3,7 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Tactic
 
-/-! Elementary K=7 density estimate for Type II witness moduli.
-Proof candidate, to be kernel checked in the pinned v7/v8 project. -/
+/-! Elementary K=7 density estimate for Type II witness moduli. -/
 namespace ESCDensityK7
 open scoped BigOperators
 open ESCDepthMain
