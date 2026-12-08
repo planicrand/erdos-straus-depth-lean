@@ -1,5 +1,31 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Endpoint v5: a Lean-verified counting bound
+
+Under Dirichlet GRH, for each fixed \(0<\delta\leq 1\), there is a constant
+\(C>0\) such that, for every sufficiently large integer \(X\), at least
+\(X\exp[-C\log X/(\log\log X)^{\delta/2}]\) primes \(p\in(X/2,X]\) with
+\(p\equiv1\pmod{840}\) have no Type II witness modulus \(R\) at or below
+\((\log p)^2(\log\log p)^{1-\delta}\). In particular, \(\delta=1\)
+gives the exact exponent \(2\).
+
+The search parameter is the divisor modulus \(R\), not the denominator
+shift. [Dahan's Theorem 9.7(a)](https://arxiv.org/html/2611.08717v1)
+gives a logarithmic lower bound for the same parameter under GRH.
+The endpoint result is a lower bound on this search, not a proof or a
+disproof of the Erdős–Straus conjecture.
+
+- [Verified Lean source](ESCDepthEndpoint_v5_full_repaired.lean)
+- [Lean 4.36.0 build and axiom audit](ESCDepthEndpoint_v5_verified_build_log.txt)
+
+The source is the exact file used for the logged check. The older
+work-in-progress comment in the embedded sieve core predates that check.
+The main theorem, `ESCDepthEndpoint.Integration.endpoint_counting_bound`,
+depends only on the standard Lean axioms `propext`, `Classical.choice`,
+and `Quot.sound`. Dirichlet GRH is a theorem hypothesis, not a declared axiom.
+
+## Earlier result and preprint
+
 Assume the generalized Riemann hypothesis for Dirichlet L-functions. For each
 fixed real number 0 < A < 2 there are infinitely many primes p ≡ 1 (mod 840)
 for which every Type II witness modulus R exceeds (log p)^A. Here a witness
@@ -9,10 +35,7 @@ at | (R+1)/4 and R | pt+a. This is the modulus s in Dahan's
 [Dahan's Theorem 9.7(a)](https://arxiv.org/pdf/2611.08717#page=80) gives a
 lower bound of logarithmic order under GRH for the same modulus.
 
-The result is a lower bound for this search under GRH, not a proof or
-disproof of the Erdős–Straus conjecture, and it does not establish A = 2.
-
-## Preprint
+The PDF below covers this earlier result for \(A<2\), not the endpoint v5 result.
 
 [Read the preprint (PDF)](preprint/erdos-straus-depth.pdf), by Teruaki Murakami,
 December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
@@ -20,16 +43,19 @@ December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
 ## Reproduce the Lean check
 
 Use Lean 4.36.0 (set by the dependency's lean-toolchain file), with Lake
-and Git installed. Clone the pinned upstream project, then copy the two
+and Git installed. Clone the pinned upstream project, then copy the
 Lean files from this repository into its root, next to lakefile.toml.
 
 ```sh
 git clone https://github.com/senamakel/bach-sorenson-grh.git
 cd bach-sorenson-grh
 git checkout 748ccada55268ab97125c80c1a21bc2d1b9f8521
-# Copy ESCDepthGRH_AnalyticBridge_fixed.lean and ESCDepthGRH_Connected_fixed.lean here.
+# Copy ESCDepthEndpoint_v5_full_repaired.lean here.
+# Also copy the two earlier Lean files if you want to check them.
 lake exe cache get
 lake build BachSorenson.Orthogonality BachSorenson.PrimePowers
+lake env lean -j2 ESCDepthEndpoint_v5_full_repaired.lean
+# Optional checks for the earlier result:
 lake env lean ESCDepthGRH_AnalyticBridge_fixed.lean
 lake env lean ESCDepthGRH_Connected_fixed.lean
 ```
@@ -50,8 +76,7 @@ lake update
 ```
 
 The verified Mathlib revision is `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
-Both files are standalone relative to the upstream dependency; checking
-Connected does not require compiling the other supplied file first.
+Each Lean file can be checked independently in the pinned upstream project.
 
 The final check in Connected prints:
 
