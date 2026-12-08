@@ -23,7 +23,14 @@ The main theorem, `ESCDepthEndpoint.Integration.endpoint_counting_bound`,
 depends only on the standard Lean axioms `propext`, `Classical.choice`,
 and `Quot.sound`. Dirichlet GRH is a theorem hypothesis, not a declared axiom.
 
-## Earlier result and preprint
+## Preprint
+
+[Read the revised preprint (PDF)](preprint/erdos-straus-depth.pdf) or
+[download the LaTeX source](preprint/erdos-straus-depth.tex).
+Teruaki Murakami, December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
+The revised manuscript proves the endpoint counting theorem above.
+
+## Earlier result
 
 Assume the generalized Riemann hypothesis for Dirichlet L-functions. For each
 fixed real number 0 < A < 2 there are infinitely many primes p ≡ 1 (mod 840)
@@ -33,11 +40,6 @@ at | (R+1)/4 and R | pt+a. This is the modulus s in Dahan's
 [Theorem 3.9(ii)](https://arxiv.org/html/2608.24035), not the denominator shift.
 [Dahan's Theorem 9.7(a)](https://arxiv.org/pdf/2611.08717#page=80) gives a
 lower bound of logarithmic order under GRH for the same modulus.
-
-The PDF below covers this earlier result for \(A<2\), not the endpoint theorem.
-
-[Read the preprint (PDF)](preprint/erdos-straus-depth.pdf), by Teruaki Murakami,
-December 8, 2026. Prepared with ChatGPT. Not peer reviewed.
 
 ## Reproduce the Lean check
 

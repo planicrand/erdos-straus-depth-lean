@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\jac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\title{A lower bound on Type II search depth\\in the Erd\H{o}s--Straus equation}
+\author{Teruaki Murakami}
+\date{December 8, 2026\\[0.4em]\small Prepared with ChatGPT}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+For each fixed \(0<\delta\le1\), there is a constant \(C_\delta>0\)
+such that for every sufficiently large integer \(X\), at least
+\[
+ X\exp\!\left(-\frac{C_\delta\log X}{(\log\log X)^{\delta/2}}\right)
+\]
+primes in \((X/2,X]\) are \(1\bmod840\) and have no Type II witness
+modulus at or below the threshold \((\log p)^2(\log\log p)^{1-\delta}\).
+The modulus here is the divisor in Dahan's two-parameter criterion,
+not the shift of the first denominator. We retain the small cofactor
+in projecting possible witnesses, bound the total density of the
+projected classes, and count surviving primes by a truncated
+Bonferroni sieve. Normalized quadratic-character averaging imposes
+the intermediate-prime conditions without multiplying the analytic
+error by the number of character terms. The counting theorem is
+formalized in Lean~4 with Dirichlet GRH as its explicit hypothesis.
+\end{abstract}
+
+\section{The search parameter and the result}
+
+The Erd\H{o}s--Straus conjecture asserts that \(4/n\) is a sum of three
+positive unit fractions for every integer \(n\ge2\). For prime \(p\),
+Type~I and Type~II solutions have respectively one and two denominators
+divisible by \(p\) \cite[\S2]{et}. We study a divisor used to construct
+Type~II solutions, not an algorithm's running time.
+
+A \emph{witness modulus} for \(p\) is a positive integer \(R\equiv3\pmod4\)
+such that there are positive integers \(a,t\) with
+\begin{equation}\label{eq:witness}
+ at\mid (R+1)/4,\qquad R\mid pt+a .
+\end{equation}
+This is Dahan's criterion \cite[Theorem~3.9(ii)]{dahan1}, with his
+\((s,u,a)\) equal to our \((R,a,t)\). To see the conversion, write
+\(R=4ath-1\), \(v=(pt+a)/R\). Then \(pt+a+v=4athv\), so
+\[
+ \frac4p=\frac1{avh}+\frac1{ptah}+\frac1{ptvh}.
+\]
+The first denominator cannot be divisible by \(p\): otherwise,
+after multiplying by \(p\), the right side would be at most \(3\).
+The shift of the first denominator \(avh=(p+c)/4\) is
+\(c=(a+v)/t\), not \(R\).
+Write \(d_{\mathrm{II}}(p)\) for the minimum witness modulus,
+using \(+\infty\) if none exists.
+
+For fixed \(0<\delta\le1\), let \(N_\delta(X)\) count the primes
+\(p\in(X/2,X]\) with \(p\equiv1\pmod{840}\) and
+\(d_{\mathrm{II}}(p)>(\log p)^2(\log\log p)^{1-\delta}\).
+
+\begin{theorem}\label{thm:main}
+Assume Dirichlet GRH. For each \(0<\delta\le1\) there exist
+\(C_\delta>0\) and \(X_0(\delta)\) such that, for every integer
+\(X\ge X_0(\delta)\),
+\[
+ N_\delta(X)\ge X\exp\!\left(-\frac{C_\delta\log X}
+                              {(\log\log X)^{\delta/2}}\right).
+\]
+\end{theorem}
+
+Here Dirichlet GRH asserts that a zero of any Dirichlet \(L\)-function
+in \(0<\Re s<1\) has \(\Re s=1/2\). The case \(\delta=1\) reaches
+the exponent \(2\), and smaller fixed \(\delta\) gives a positive
+power of \(\log\log p\) in addition. The lower bound is of size
+\(X^{1-o(1)}\) for fixed \(\delta\); it does not assert positive
+relative density among the primes. It also does not assert the
+existence of a Type~II solution for the primes counted, or rule out
+Type~I solutions.
+
+\paragraph{Relation to previous work.}
+Dahan \cite[Theorem~9.7(a)]{dahan2} uses the least prime in a
+progression to obtain an infinite sequence with a lower bound of
+logarithmic order for the same modulus, including under GRH.
+The present result improves the scale for that modulus and gives
+a quantitative count in every sufficiently large dyadic interval.
+Dahan also bounds a separate product in the reconstruction,
+which is not addressed here. Dahan's upper bounds for primes
+missed by a box of auxiliary parameters \cite[Theorems~4.3,
+4.18]{dahan1}, and fixed-shift Type~II upper bounds such as
+\cite[Theorem~2]{md}, use different cutoffs. Dahan's use of
+Bonferroni truncation and CRT in an exceptional-set upper bound
+\cite[\S7]{dahan2} is also distinct: we seek a lower bound on
+primes missed by \emph{every} witness modulus up to a growing
+threshold, not an upper bound on failures of the equation itself.
+
+\paragraph{Proof outline.}
+Fix a witness cutoff \(B\). We force all small primes to have
+positive quadratic symbol at \(p\). If a witness of size at most
+\(B\) exists, a larger prime factor \(q\) must carry the negative
+symbol. Its cofactor \(s\) is small, so \(p\equiv1\pmod s\).
+Keeping this restriction when projecting to \(q\) makes the
+sieve sparse. The middle range of primes, too expensive to fix
+to one progression, is handled by normalized character averaging.
+These two savings leave a positive weighted count at the endpoint.
+
+\section{Compatible forbidden classes}
+
+If \(R\) is a witness for \(p\), then
+\begin{equation}\label{eq:jac}
+ \jac pR=-1 .
+\end{equation}
+Indeed, for any odd divisor \(d\) of \((R+1)/4\), reciprocity
+and \(R\equiv-1\pmod{4d}\) give \(\jac dR=1\). If \(2\mid
+(R+1)/4\), then \(R\equiv7\pmod8\) and \(\jac2R=1\).
+Consequently both \(\jac aR\) and \(\jac tR\) equal \(1\).
+Taking symbols in \(pt\equiv-a\pmod R\) proves \eqref{eq:jac};
+see also \cite[Theorem~2.4(b)]{dahan2}.
+
+Choose \(7\le y\le z\) with \(B\le yz\) and \(B<z^2\), and set
+\[
+ M=840\,\operatorname{lcm}(1,\ldots,y),\quad
+ I=\{\ell\text{ prime}:y<\ell\le z\},\quad
+ \mathcal Q=\{q\text{ prime}:z<q\le B\}.
+\]
+Start with primes \(p\equiv1\pmod M\) for which
+\(\jac p\ell=1\) for every \(\ell\in I\).
+For \(q\in\mathcal Q\), define \(\Omega_q\) to consist of the
+residues \(b\bmod q\) for which there are integers \(1\le s\le y\)
+and \(p'\ge1\) such that \(qs\le B\), \(p'\equiv1\pmod s\),
+\(p'\equiv b\pmod q\), and \(qs\) is a witness for \(p'\) in the
+sense of \eqref{eq:witness}. No primality of \(p'\) is required.
+Set \(w_q=|\Omega_q|/(q-1)\) and \(\mu=\sum_{q\in\mathcal Q}w_q\).
+
+If a starting prime \(p\) has a witness \(R\le B\), some prime
+\(q\mid R\) has \(\jac pq=-1\) by \eqref{eq:jac}. Every prime at
+most \(z\) has symbol \(1\) at \(p\), so \(q>z\).
+Writing \(R=qs\), we have \(s\le B/q\le y\) and \(p\equiv1\pmod s\).
+Thus \(p\bmod q\in\Omega_q\). Conversely, we need no implication
+from a forbidden class to the existence of a witness for \(p\).
+Avoiding all these classes is sufficient.
+
+Every \(b\in\Omega_q\) satisfies \(\jac bq=-1\).
+To see this, apply \eqref{eq:jac} to \(p'\) and \(qs\);
+the contribution from \(s\) equals \(1\) since \(p'\equiv1\pmod s\).
+Hence \(\Omega_q\) lies among the nonzero nonsquares and
+\(0\le w_q\le1/2\).
+
+\section{A bound for the total forbidden density}
+
+\begin{lemma}\label{lem:density}
+Uniformly for the parameters above, for every fixed \(\eta>0\),
+\(\mu\ll_\eta B^{1/6+\eta}\).
+\end{lemma}
+
+\begin{proof}
+For a compatible residue, retain the cofactor \(s\) and write
+\(qs+1=4ath\) with \(h\ge1\). The congruence modulo \(s\) gives
+\(s\mid a+t\). Since \(4ath\equiv1\pmod s\), this implies
+\begin{equation}\label{eq:three}
+ s\mid a+t,\qquad s\mid 4a^2h+1,\qquad s\mid4t^2h+1.
+\end{equation}
+Choose a largest entry of \((a,t,h)\), breaking ties arbitrarily.
+Write the other two as \((u,v)\), with the ordering shown below:
+\[
+\begin{array}{c|c|c}
+ \text{largest entry}&(u,v)&\text{integer divisible by }s\\ \hline
+ h&(a,t)&u+v\\
+ t&(a,h)&4u^2v+1\\
+ a&(t,h)&4u^2v+1
+\end{array}
+\]
+The largest entry is at least both \(u\) and \(v\), so
+\((uv)^3\le(ath)^2\le B^2\). Once \(q,s,u,v\) and the row are
+fixed, the third entry is determined by \(qs+1=4ath\).
+Thus each choice yields at most one class \(b\equiv-at^{-1}\pmod q\).
+
+For a fixed row and \((u,v)\), let \(P(u,v)\) be the integer
+in the last column. For each divisor \(s\mid P(u,v)\), a valid \(q\)
+must satisfy \(qs+1\equiv0\pmod{4uv}\). If this congruence is
+solvable, \(s\) is coprime to \(4uv\) and it selects one residue
+class modulo \(m=4uv\). Among all integers \(z<q\le B\) in
+one such class, there is at most one with each quotient
+\(j=\lfloor q/m\rfloor\). The contribution of \(j=0\) to the
+sum of \(1/(q-1)\) is at most \(1/z\). For \(j\ge1\),
+\(1/(q-1)\le2/(mj)\). Thus the sum is at most
+\(1/z+2H_B/m\), where \(H_B=\sum_{j\le B}1/j\).
+
+We may enlarge the count to all pairs with \(1\le u,v\le B\)
+and \(uv\le K=\lceil B^{2/3}\rceil\).
+Their number is at most \(K H_B\), and their reciprocal
+products sum to at most \(H_B^2\). Let
+\(D_B=\max_{1\le n\le 4B^3+2}\tau(n)\). Summing the preceding
+bound over the at most \(D_B\) divisors, all pairs and all
+three rows gives
+\[
+ \mu\le 3D_B\left(\frac{K H_B}{z}+\frac{H_B^3}{2}\right).
+\]
+There is no charge for multiplicity: counting repeated
+residues only increases the upper bound. Finally \(z>\sqrt B\),
+\(H_B\le1+\log B\), and \(D_B\ll_\epsilon B^\epsilon\)
+for every \(\epsilon>0\) by the elementary divisor bound.
+Absorbing the logarithms proves the lemma.
+\end{proof}
+
+\section{Prime counts with quadratic conditions}
+
+For a Dirichlet character \(\chi\bmod D\), extended by zero
+on nonunits, define
+\[
+ F_\chi(x)=\sum_{p<x}(\log p)(1-p/x)\chi(p).
+\]
+Under Dirichlet GRH, uniformly for integers \(x\ge144\),
+\begin{equation}\label{eq:twisted}
+ F_\chi(x)=\one_{\chi=\chi_0}\,\frac x2+
+                 O\bigl(\sqrt x\log^2(xD)\bigr).
+\end{equation}
+We use the Bach-type smoothed character estimate, including
+imprimitive characters, from the pinned formal library
+\cite{bach,bslean}, and the smoothed principal estimate
+\cite[Lemma~1, eq.~(3)]{mtt}. More explicitly, the von Mangoldt
+sum for the nonprincipal characters is bounded by a constant
+times \(\sqrt{x}\log(xD)\); restricting the unrestricted
+principal sum to units removes at most \(\omega(D)\log x\).
+Passing from prime powers to primes costs
+\(O(\sqrt{x}\log^2 x)\): there are at most \(\log x/\log 2\)
+exponents \(j\ge2\) and at most \(\sqrt x\) bases for each.
+In the Lean development the explicit bound in \eqref{eq:twisted}
+is \(200\sqrt{x}\log^2(xD)\). Its right-half nonvanishing input
+follows from Dirichlet GRH in the strip and nonvanishing on
+\(\Re s\ge1\) away from the principal pole.
+
+\begin{lemma}\label{lem:mask}
+Let \(Q\ge1\), \(b\) be a reduced class modulo \(Q\), and \(I\)
+a finite set of odd primes not dividing \(Q\). Put
+\(D=Q\prod_{\ell\in I}\ell\). Sum \((\log p)(1-p/x)\) over
+primes \(p<x\) in that class, coprime to \(D\), with
+\(\jac p\ell=1\) for every \(\ell\in I\). Under Dirichlet GRH
+the sum is
+\[
+ \frac{x}{2\varphi(Q)2^{|I|}}+
+                     O\bigl(\sqrt x\log^2(xD)\bigr),
+\]
+with an absolute implied constant, independent of \(|I|\).
+\end{lemma}
+
+\begin{proof}
+On the units modulo \(D\), expand the class indicator by
+characters modulo \(Q\), and expand each quadratic indicator
+as \((1+\chi_\ell(p))/2\), where \(\chi_\ell\) is the quadratic
+character modulo \(\ell\). The terms lift to Dirichlet
+characters modulo \(D\); as characters modulo \(D\) they vanish
+on nonunits. Their coefficients have absolute value
+\(1/(\varphi(Q)2^{|I|})\), so their absolute values sum to \(1\).
+Exactly one term is principal: if the product uses a quadratic
+character at \(\ell\), the CRT gives a unit that is a nonsquare
+at that \(\ell\) and \(1\) at \(Q\) and at every other prime
+in \(I\). The product has value \(-1\) there. If no quadratic
+character is used, the lift from \(Q\) is principal only for
+the principal character of \(Q\), again by CRT. Its coefficient
+is \(1/(\varphi(Q)2^{|I|})\). Now apply \eqref{eq:twisted}
+and the triangle inequality.
+\end{proof}
+
+For \(X\ge288\) a multiple of four, use the weight
+\begin{equation}\label{eq:tent}
+ W_X(p)=\frac{\log p}{X}\bigl((X-p)_+-2(3X/4-p)_+
+                            +(X/2-p)_+\bigr),\qquad
+ t_+=\max(t,0).
+\end{equation}
+It is nonnegative, vanishes outside \((X/2,X)\), and is at
+most \(\log X\) on the interval. The sum with this weight,
+in the setting of Lemma~\ref{lem:mask}, has main term
+\(X/(16\varphi(Q)2^{|I|})\) and the same shape of error with
+\(x\) replaced by \(X\). Indeed, multiply the three sums in
+the lemma by their endpoints, take the combination
+\(1,-2,1\), and divide by \(X\). For the main term the numerator
+is \(X^2-2(3X/4)^2+(X/2)^2=X^2/8\).
+
+\section{The sieve and the endpoint choice}
+
+Let \(S\subseteq\mathcal Q\), \(Q_S=M\prod_{q\in S}q\) and
+\(C_S=\prod_{q\in S}|\Omega_q|\). Among starting primes
+(the class \(1\bmod M\), with all the middle quadratic conditions),
+let \(\mathcal M_X(S)\) be the sum of \(W_X\) over those in the
+forbidden class set at every \(q\in S\). Because the classes at
+the selected primes are reduced, these intersections consist
+of exactly \(C_S\) reduced classes modulo \(Q_S\), by CRT.
+They are coprime to every prime in \(S\); when imposing the
+quadratic conditions they are also coprime to every prime in
+\(I\). The preceding weighted form of Lemma~\ref{lem:mask}
+therefore gives
+\begin{equation}\label{eq:moment}
+ \mathcal M_X(S)=\frac{X}{16\varphi(M)2^{|I|}}\prod_{q\in S}w_q
+       +O\!\left(C_S\sqrt X\log^2\!\left(X Q_S\prod_{\ell\in I}\ell\right)\right).
+\end{equation}
+The empty subset gives the starting prime count.
+
+For an odd integer \(k\), the alternating sum of these moments
+over \(|S|\le k\) is a lower bound on the weight of primes
+avoiding all the forbidden classes. Pointwise this follows
+by evaluating the truncated alternating binomial sum at the
+number of forbidden conditions a prime satisfies. The same
+alternating sum on the main-term side retains at least half
+the full product if \(k\ge10(1+\mu)\). In fact,
+\(\prod_q(1-w_q)\ge e^{-2\mu}\), and the absolute omitted tail
+is at most
+\[
+ \sum_{j>k}\frac{\mu^j}{j!}
+       \le \sum_{j>k}3^{-j}
+       =\tfrac12\,3^{-k}\le\tfrac12 e^{-2\mu}.
+\]
+The first inequality follows by expanding \(\mu^j\) and
+using \(j!\ge(j/e)^j\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First let \(X\) be a large multiple of four. Fix \(\delta\) and put
+\[
+ T=\log X,\qquad L=\log T,\qquad V=\frac{T}{L^{\delta/2}},\qquad
+ B=\lceil V^2 L\rceil,\quad y=\lceil V\rceil,\quad z=\lceil2VL\rceil .
+\]
+For large \(X\) these satisfy \(B\le yz\), \(B<z^2\) and
+\(7\le y\le z\). The cutoff dominates
+\((\log p)^2(\log\log p)^{1-\delta}\) for primes in the interval
+because \(V^2L=T^2L^{1-\delta}\) and both factors are nondecreasing
+there. The Chebyshev bounds
+\(\log\operatorname{lcm}(1,\ldots,y)\ll y\),
+\(\pi(z)\ll z/\log z\) and \(\sum_{\ell\le z}\log\ell\ll z\)
+give
+\[
+ \log M\ll V,\qquad |I|\ll V,\qquad
+ \log\prod_{\ell\in I}\ell\ll VL .
+\]
+Here the second bound uses \(\log z\asymp L\).
+Lemma~\ref{lem:density} with \(\eta=1/12\) gives
+\(\mu\ll B^{1/4}\ll T^{3/4}\), using \(B\ll T^3\).
+Choose the least odd \(k\ge10(1+\mu)\). Then
+\(k\log(1+B)=o(T)\) and \(\mu=o(V)\).
+
+The sieve main term is at least
+\[
+ \frac{X}{32\varphi(M)2^{|I|}}e^{-2\mu}
+     \ \ge\ X e^{-O_\delta(V)}.
+\]
+The number of subsets in the sum is at most \((1+B)^k\);
+also \(C_S\le B^k\). The logarithm in \eqref{eq:moment} is
+\(O_\delta(TL)\), since it is bounded by the sum of
+\(T,\log M,k\log B\) and the logarithm of the middle prime product.
+Thus the sum of absolute errors is \(X^{1/2+o(1)}\).
+Since \(V=o(T)\), it is smaller than half the lower bound
+for the main term for all sufficiently large \(X\).
+Dividing by the maximum weight \(T\) leaves at least
+\(X e^{-C_\delta V}\) surviving primes, with an enlarged
+constant. The coverage argument proves the desired bound
+on the witness modulus for every survivor.
+
+For general integer \(X\), use the largest multiple of four
+\(Y\le X\). The interval \((Y/2,Y]\) loses at most three integers
+when restricted to \((X/2,X]\); the witness condition depends
+only on \(p\), not on the choice of endpoint. Also \(Y=X+O(1)\)
+and \(\log Y/(\log\log Y)^{\delta/2}\sim V\). The lower bound
+at \(Y\) tends to infinity. Increasing \(C_\delta\) and
+\(X_0(\delta)\) absorbs these changes and proves the claim.
+\end{proof}
+
+\section{Formal verification}
+
+The repository \href{https://github.com/planicrand/erdos-straus-depth-lean}
+{\lean{planicrand/erdos-straus-depth-lean}} contains the Lean source
+and build log. The entry point is
+\lean{ESCDepthEndpoint.Integration.endpoint\_counting\_bound}.
+Its conclusion counts a finite set in the interval with the
+strict inequality against every witness modulus. The proof above
+uses asymptotic notation for the parameter bookkeeping; Lean
+uses explicit inequalities and a finite parameter budget.
+
+\begin{center}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.61\linewidth}@{}}
+\textbf{Step} & \textbf{Declaration (short name)}\\
+\hline
+Witness coverage & \lean{compatible\_coverage}\\
+Total forbidden density & \lean{strong\_global\_density\_bound}\\
+Quadratic conditions & \lean{maskedCesaro\_error\_GRH}\\
+CRT and finite sieve & \lean{compatible\_moment\_GRH},
+                       \lean{finite\_endpoint\_GRH}\\
+Parameter growth and rounding & \lean{endpoint\_budget\_growth},\newline
+                                  \lean{endpoint\_counting\_from\_growth}
+\end{tabular}
+\end{center}
+
+The command \lean{lake env lean -j2 ESCDepthEndpoint.lean}
+completed in Lean 4.36.0 using the pinned Bach--Sorenson library
+\cite{bslean} and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}
+{\lean{fc4f59e577fe}}.
+For the main theorem, \lean{\#print axioms} reports
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound},
+with no \lean{sorryAx}. Dirichlet GRH is a hypothesis of the
+theorem, not an added Lean axiom. This check does not constitute
+a proof of GRH or of the Erd\H{o}s--Straus conjecture.
+
+\paragraph{AI disclosure.}
+ChatGPT assisted with proof development, Lean formalization and
+verification, and the drafting and editing of the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{bach}
+E.~Bach and J.~Sorenson,
+\emph{Explicit bounds for primes in residue classes},
+Math. Comp. \textbf{65} (1996), 1717--1735.
+\href{https://doi.org/10.1090/S0025-5718-96-00763-6}{doi:10.1090/S0025-5718-96-00763-6}.
+
+\bibitem{dahan1}
+B.~Dahan, \emph{Sieve dimension and search depth for the Erd\H{o}s--Straus
+conjecture, \(n\equiv1\pmod{24}\)},
+\href{https://arxiv.org/abs/2608.24035v2}{arXiv:2608.24035v2} (2026).
+
+\bibitem{dahan2}
+B.~Dahan, \emph{Composite witness sieves, Kneser--Plancherel containers,
+and the exponent \(5/7\) for the Erd\H{o}s--Straus conjecture},
+\href{https://arxiv.org/abs/2611.08717}{arXiv:2611.08717} (2026).
+
+\bibitem{et}
+C.~Elsholtz and T.~Tao,
+\emph{Counting the number of solutions to the Erd\H{o}s--Straus equation
+on unit fractions}, J. Aust. Math. Soc. \textbf{94} (2013), 50--105.
+\href{https://doi.org/10.1017/S1446788712000468}{doi:10.1017/S1446788712000468}.
+
+\bibitem{md}
+Math Discoveries, \emph{Erd\H{o}s--Straus: a sieve bound on the Type II
+branch}, edition 5 (2026).
+\href{https://mathdiscoveries.org/results/erdos-straus-type-ii}
+{mathdiscoveries.org/results/erdos-straus-type-ii}.
+
+\bibitem{mtt}
+K.~McGown, E.~Trevi\~no and T.~Trudgian,
+\emph{Resolving Grosswald's conjecture on GRH},
+Funct. Approx. Comment. Math. \textbf{55} (2016), 215--225.
+\href{https://arxiv.org/abs/1508.05182}{arXiv:1508.05182}.
+
+\bibitem{bslean}
+\emph{Bach--Sorenson under GRH}, Lean~4 repository,
+\href{https://github.com/senamakel/bach-sorenson-grh/tree/748ccada55268ab97125c80c1a21bc2d1b9f8521}
+{\lean{senamakel/bach-sorenson-grh}}, revision \lean{748ccada5526}.
+
+\end{thebibliography}
+\end{document}
