@@ -1,0 +1,7 @@
+v8 Rankin exact modular build: Lean 4.36.0
+BachSorenson 748ccada55268ab97125c80c1a21bc2d1b9f8521
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+'ESCShiftedRankin.rankin_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin' depends on axioms: [propext, Classical.choice, Quot.sound]

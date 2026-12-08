@@ -1,0 +1,2 @@
+PASS: 1001 binomial cases; 2000 tau and 2000 weight cases; 500 witness moduli; 8 harmonic/density cutoffs.
+This checks arithmetic examples only, not Lean proof terms.

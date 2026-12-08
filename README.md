@@ -1,5 +1,20 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Rankin refinement for Type II search depth
+
+Under Dirichlet GRH, for each fixed \(0<\alpha<1/7\) there exist
+\(\varepsilon,C>0\) with \(\alpha<1/(7+\varepsilon)\) such that, for all
+sufficiently large \(X\), at least
+\(X\exp[-C(\log X)^{(6+\varepsilon)\alpha}]\) primes in \((X/2,X]\)
+have no Type II witness modulus up to
+\(\lfloor\exp((\log X)^\alpha)\rfloor\).
+The shifted mean estimate is proved in Lean; it is not an extra hypothesis.
+The endpoint \(\alpha=1/7\) and the Erdős–Straus conjecture itself are not claimed.
+
+- [Preprint (PDF)](preprint/erdos-straus-rankin-depth.pdf) and [LaTeX source](preprint/erdos-straus-rankin-depth.tex)
+- [Lean formalization and build instructions](lean/rankin/RANKIN_COMPLETE_README.md)
+- [Final build output](lean/rankin/RANKIN_BUILD.log) and [axiom audit](lean/rankin/RANKIN_FINAL_AXIOMS.txt)
+
 ## Prime congruence avoidance: Lean-verified (v8)
 
 The general theorem counts primes that avoid a family of forbidden residue

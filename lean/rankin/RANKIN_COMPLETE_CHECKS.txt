@@ -1,0 +1,4 @@
+Polynomial / finite geometric bounds: 1501 cases passed
+Tagged divisor splits and weight bounds: 35232 cases passed
+Large-prime bucket parameters (synthetic logarithms): 38 cases passed
+These checks are not Lean elaboration or kernel verification.

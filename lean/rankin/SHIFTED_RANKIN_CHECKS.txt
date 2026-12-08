@@ -1,0 +1,4 @@
+Finite CRT inequalities: 21803
+Sorted prime-prefix cases: 6160
+Exact local divisor increments: 1200
+These are finite checks, not Lean kernel validation.

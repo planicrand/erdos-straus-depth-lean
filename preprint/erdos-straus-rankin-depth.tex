@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\title[Rankin bounds for Type II search depth]{A Rankin bound for stretched-exponential Type II search depth in the Erd\H{o}s--Straus equation}
+\author{Teruaki Murakami}
+\date{December 8, 2026}
+\subjclass[2020]{11D68, 11N13, 11N36, 11N37}
+\keywords{Erd\H{o}s--Straus equation, Type II witnesses, Rankin's trick, shifted divisor sums, Dirichlet GRH, Lean}
+\begin{document}
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+For each \(0<\alpha<1/7\), some \(\varepsilon,C>0\), with
+\(\alpha<1/(7+\varepsilon)\), give at least
+\(X\exp(-C(\log X)^{(6+\varepsilon)\alpha})\) primes \(p\) in every sufficiently large interval \((X/2,X]\) for which every Type II witness modulus exceeds \(\exp((\log X)^\alpha)\).
+The arithmetic input is an unconditional shifted mean for
+\(c^{\omega(4m-1)}(4m-1)\tau_3(m)/\varphi(4m-1)\), \(2<c\le3\).
+We prove it by positive divisor expansions and a Rankin tilt applied to the first crossing of a size threshold by a sorted prime-factor prefix. No general shifted-sieve theorem is needed in this route. The Lean development proves this shifted mean and combines it with the general prime congruence avoidance theorem.
+\end{abstract}
+\maketitle
+\enlargethispage{\baselineskip}
+
+\section{Introduction and counting theorem}
+The Erd\H{o}s--Straus conjecture asks for positive integers \(x,y,z\) with \(4/n=1/x+1/y+1/z\) for every \(n\ge2\). At a prime \(p\), a Type~II solution has exactly two denominators divisible by \(p\); see Elsholtz and Tao \cite{et}. We study the size of a congruence modulus used to certify this type of solution. For a positive integer \(n\), call \(R\) a \emph{Type~II witness modulus} if
+\begin{equation}\label{eq:witness}
+ R\equiv3\pmod4,\qquad at\mid (R+1)/4,\qquad R\mid nt+a,
+\end{equation}
+for some integers \(a,t\ge1\). This is the divisor \(s\) in Dahan's Type~II criterion \cite[Theorem~3.9(ii)]{dahan}, after relabeling the two parameters. It is not the denominator shift or a bound on those two parameters individually.
+\begin{theorem}\label{th:main}
+Assume Dirichlet GRH, namely that all zeros in the open critical strip of each Dirichlet \(L\)-function have real part \(1/2\).
+Fix \(0<\alpha<1/7\) and put
+\[
+ B_X=\left\lfloor\exp((\log X)^\alpha)\right\rfloor.
+\]
+There exist \(\varepsilon>0\) with \(\alpha<1/(7+\varepsilon)\), \(C>0\), and \(X_0\in\N\) such that for each integer \(X\ge X_0\), at least
+\[
+ X\exp\!\left(-C(\log X)^{(6+\varepsilon)\alpha}\right)
+\]
+primes in \((X/2,X]\) have no Type~II witness modulus \(R\le B_X\).
+\end{theorem}
+Every witness modulus for such a prime therefore exceeds \(\exp((\log X)^\alpha)\), hence also \(\exp((\log p)^\alpha)\). The count is at least \(X^{1-o(1)}\) for each fixed admissible \(\alpha\); a positive proportion of primes is not asserted. The counting conclusion does not impose a residue-class filter on \(p\). It does not reach \(\alpha=1/7\), and absence of a witness up to \(B_X\) is not absence of a Type~II solution.
+
+For the same witness modulus, Dahan \cite[Theorem~9.7(a)]{dahan2} obtains a logarithmic depth bound along an infinite sequence of primes. The earlier stretched-depth development \cite{v7} works in the class \(1\bmod840\) and reaches \(0<\alpha<1/83\), with counting loss exponent \(42\alpha\). The general avoidance theorem \cite{v8} separates the prime-counting step from the arithmetic specification of a forbidden family. Its earlier prose application at \(K=40\) reaches \(0<\alpha<1/43\) without that extra residue-class filter. The new input here improves the weighted density exponent to \(K=4+\varepsilon\), via a shifted mean. This stronger shifted mean also follows in ordinary mathematics from classical estimates for multiplicative weights at two polynomial values, such as Nair--Tenenbaum \cite{nt} or Henriot \cite[Corollary~2]{henriot}; we do not claim a new general shifted-sum estimate. Our direct proof reduces this particular mean to elementary prime estimates and finite divisor sums, to make the result accessible to the proof assistant.
+
+\section{The shifted mean and the witness density}
+Let \(\omega\) count distinct prime factors, \(\Omega\) count prime factors with multiplicity, let \(\varphi\) be Euler's totient, and let \(\tau_3(m)\) count ordered triples of positive integers of product \(m\).
+For \(2<c\le3\), set
+\[
+ F_1(n)=c^{\omega(n)}n/\varphi(n),\qquad F_2(n)=\tau_3(n)
+ \quad(n\ge1).
+\]
+\begin{proposition}[Shifted mean]\label{prop:mean}
+For \(2<c\le3\) and each integer \(T\ge1\),
+\[
+ \sum_{1\le m\le T}F_1(4m-1)F_2(m)
+ \ll_c T(1+\log T)^{c+1}.
+\]
+\end{proposition}
+
+We first explain the implication for congruence avoidance. For \(R\ge2\) let \(W_R\subseteq\mathbb Z/R\mathbb Z\) be the classes of \(n\) for which \eqref{eq:witness} holds; it is empty unless \(R\equiv3\bmod4\).
+Put \(m=(R+1)/4\) when \(R\equiv3\bmod4\). Every divisor \(d\mid m\) is coprime to \(R\) and has Jacobi symbol \((d/R)=1\): for odd primes \(\ell\mid d\) use \(R\equiv-1\pmod{4\ell}\) and quadratic reciprocity, and if \(2\mid d\), use \(R\equiv7\bmod8\). Consequently \(nt\equiv-a\bmod R\) implies that \(n\) is a unit modulo \(R\) of Jacobi symbol \(-1\). Moreover, the pair \((a,t)\) fixes at most one residue class, since \(t\) is invertible. There are \(\tau_3(m)\) pairs with \(at\mid m\), by placing the remaining factor \(m/(at)\) in the third coordinate. Thus
+\begin{equation}\label{eq:density}
+ \sum_{2\le R\le B}c^{\omega(R)}\frac{|W_R|}{\varphi(R)}
+ \le \sum_{m\le B}\frac{F_1(4m-1)F_2(m)}{m}
+ \ll_c (1+\log B)^{c+2}.
+\end{equation}
+For the first inequality use \(m\le R=4m-1\) and enlarge the range to \(m\le B\). For the second, write \(A(t)=\sum_{m\le t}F_1(4m-1)F_2(m)\) and apply partial summation:
+the harmonic sum is \(A(B)/B+\int_1^B A(t)\,dt/t^2\), which has the stated bound by Proposition~\ref{prop:mean}.
+
+\section{Positive tilted divisor sums}
+Both \(F_i\) are multiplicative, with \(F_i(1)=1\). For each prime \(q\) and \(j\ge1\) their local values are
+\[
+ F_1(q^j)=c q/(q-1),\qquad F_2(q^j)=\binom{j+2}{2}.
+\]
+They are nondecreasing in \(j\), and both functions are submultiplicative on arbitrary products. Locally this is immediate for \(F_1\). For \(F_2\), each triple of exponents totaling \(j+k\) can be written as a coordinatewise sum of triples totaling \(j\) and \(k\): allocate \(j\) among the coordinates without exceeding the given triple. Thus the number of triples of total \(j+k\) is at most the product of the two smaller counts. Also \(F_i(n)\le6^{\Omega(n)}\). Finally for every fixed \(\eta>0\), \(F_i(n)\ll_{\eta,c}n^\eta\). At large primes \(6\le q^\eta\) suffices, and at the finitely many small primes the local weights are bounded or polynomial in \(j\) and each \(F_i(q^j)q^{-\eta j}\) has a finite supremum.
+
+For \(r\ge0\), define multiplicative coefficients \(g_{i,r}\) by \(g_{i,r}(1)=1\) and
+\[
+ g_{i,r}(q^j)=q^{rj}F_i(q^j)-q^{r(j-1)}F_i(q^{j-1})
+ \quad (j\ge1).
+\]
+They are nonnegative, and \(a^r F_i(a)=\sum_{d\mid a}g_{i,r}(d)\) by telescoping at prime powers. For \(z\ge1\) and \(T\ge1\), let \(S(T,z)\) consist of the positive integer pairs \((d,e)\) with \(de\le T\) and all prime factors of \(de\) at most \(z\). Define
+\[
+ U_r(T,z;m)=
+ \sum_{\substack{(d,e)\in S(T,z)\\d\mid 4m-1,\ e\mid m}}
+                  g_{1,r}(d)g_{2,r}(e).
+\]
+If \(a\mid4m-1\), \(b\mid m\), and \((a,b)\in S(T,z)\), then every pair of divisors of \(a,b\) is allowed and hence
+\begin{equation}\label{eq:rectangle}
+ (ab)^r F_1(a)F_2(b)\le U_r(T,z;m).
+\end{equation}
+For fixed \((d,e)\), the two divisibility conditions either have no solution or determine one class modulo \(de\). Indeed, \(d\) must be coprime to \(4\), and \(d,e\) must be coprime because \(\gcd(4m-1,m)=1\). Thus the count for \(m\le T\) is at most \(T/(de)+1\le2T/(de)\). By summing and enlarging the nonnegative divisor sum to all supported pairs, for \(0\le r\le1/4\) we get
+\begin{align}
+ \sum_{m\le T} U_r(T,z;m)&\le 2T\,E_r(z),\label{eq:CRT}\\
+ E_r(z)&=\prod_{q\le z,\ q\ {\rm prime}}\ \prod_{i=1}^2
+    \left(1+\sum_{j\ge1}\frac{g_{i,r}(q^j)}{q^j}\right).\notag
+\end{align}
+The formal proof uses finite Euler products with each \(q\)-power truncated at the largest \(q^j\le T\). The displayed infinite local series simplify the prose and bound all those truncations.
+
+\section{A uniform bound for the tilted mass}
+\begin{lemma}\label{lem:euler}
+Uniformly when \(1\le z\le T\), \(0\le r\le1/4\) and \(r\log z\le100\), one has \(E_r(z)\ll_c(1+\log z)^{c+1}\).
+\end{lemma}
+\begin{proof}
+For \(z<2\) the product is empty. Otherwise, write \(\rho_q=q^{-(1-r)}\le2^{-3/4}\). For each \(i\) the local tail satisfies
+\[
+ \sum_{j\ge2} \frac{g_{i,r}(q^j)}{q^j}
+ \ \ll \sum_{j\ge2}(j+2)^2\rho_q^j
+ \ \ll \rho_q^2\le q^{-3/2},
+\]
+by the polynomial bound on \(F_i(q^j)\). The sum of the two terms at \(j=1\) equals
+\[
+ \frac{c+1}{q}+\frac{c}{q(q-1)}
+ +\frac{(q^r-1)(F_1(q)+F_2(q))}{q}.
+\]
+Since \(q^r-1\le e^{100}r\log q\) for \(q\le z\), and \(F_1(q)+F_2(q)\le9\), taking logarithms and using \(\log(1+x)\le x\) gives
+\[
+ \log E_r(z)\le (c+1)\sum_{q\le z}\frac1q
+       +O\!\left(1+r\sum_{q\le z}\frac{\log q}{q}\right).
+\]
+We use two elementary bounds:
+\[
+ \sum_{q\le z}\frac{\log q}{q}\ll1+\log z,
+ \qquad\prod_{q\le z}(1-1/q)^{-1}\ll1+\log z.
+\]
+For the first, take \(N=\lfloor z\rfloor\) and compare \(\log(N!)\) with the contribution \(\sum_{q\le N}\lfloor N/q\rfloor\log q\). Chebyshev's elementary estimate \(\sum_{q\le N}\log q\ll N\) controls the rounding cost. For the second compare the logarithms of the products at exponents \(1\) and \(s=1+1/\log z\); their difference is at most
+\(2(s-1)\sum_{q\le z}(\log q)/q=O(1)\), using \(q\ge2\) and \(1-e^{-v}\le v\). The product at \(s\) is bounded by \(\sum_{n\ge1}n^{-s}\le1+\log z\).
+In particular \(\sum_{q\le z}1/q\le\log\!\prod_{q\le z}(1-1/q)^{-1}\). The tilt term is bounded because \(r\log z\le100\) and \(r\le1/4\), proving the claim.
+\end{proof}
+The first-order coefficient \(c+1\) is important. It comes from the \emph{increments} \(F_i(q)-1\), not the prime values \(F_i(q)\) themselves. The higher prime powers and the tilt add only a bounded quantity to \(\log E_r(z)\).
+
+\section{Cutting a sorted list of prime factors}
+We now prove Proposition~\ref{prop:mean}. It suffices to consider \(T\ge4\); increase the constant for the remaining three values. For \(m\le T\), the product \(n=(4m-1)m\) is at most \(T^3\). Sort its prime factors with multiplicity. Each occurrence is tagged by which of \(4m-1\) or \(m\) it comes from; the forms are coprime. A prefix yields \(a\mid4m-1\), \(b\mid m\); the suffix products are \(a_1=(4m-1)/a\) and \(b_1=m/b\). By submultiplicativity and \eqref{eq:rectangle}, whenever \((a,b)\in S(T,z)\),
+\begin{equation}\label{eq:rankin}
+ F_1(4m-1)F_2(m)
+ \le F_1(a_1)F_2(b_1)(ab)^{-r} U_r(T,z;m).
+\end{equation}
+Put \(Y=T^{1/4}\). Look for the first prefix with product \(>Y\). If there is no such prefix, use the entire list; if the prime at the crossing exceeds \(Y\), take the prefix strictly before crossing. The chosen prefix has product at most \(Y\), and every suffix prime exceeds \(Y\) when the suffix is nonempty. There can be at most twelve such factors. Therefore \eqref{eq:rankin} with \(r=0,z=T\) bounds the summand by \(6^{12}U_0(T,T;m)\).
+
+Otherwise the crossing prime \(q\le Y\), and we include it in the prefix. Then \(Y<ab\le Yq\le T\), its prime factors are at most \(q\), and the suffix primes are at least \(q\). There are two cases.
+\smallskip
+
+\noindent\emph{Small crossing prime.}
+If \(q\le e^{400}\), take \(r=1/4\) and \(z=\min\{T,e^{400}\}\). With \(\eta=1/100\) the subpower bound gives \(F_1(a_1)F_2(b_1)\ll_c T^{3/100}\), whereas \((ab)^{-1/4}\le T^{-1/16}\). The ratio in \eqref{eq:rankin} is bounded uniformly, and \(r\log z\le100\).
+\smallskip
+
+\noindent\emph{Large crossing prime.}
+If \(q>e^{400}\), take
+\[
+ j=\left\lfloor\frac{\log T}{\log q}\right\rfloor,\qquad
+ z_j=\exp((\log T)/j),\qquad r_j=100j/\log T.
+\]
+We have \(j\ge4\), \(q\le z_j\le T\), \(r_j<1/4\), and \(r_j\log z_j=100\). The suffix contains at most \(3\log T/\log q<3(j+1)\le6j\) factors. Since \((ab)^{-r_j}\le e^{-25j}\), the factor in \eqref{eq:rankin} is at most \(6^{6j}e^{-25j}\le e^{-j}\).
+
+\smallskip
+The parameters in each of these cases depend only on \(T\) and the case or index, not on \(m\). Consequently a single pointwise upper bound is the easy-case majorant plus the small-prime majorant plus the nonnegative sum of \(e^{-j}U_{r_j}(T,z_j;m)\) over admissible indices. The list of indices is finite for fixed \(T\), and the sum of their coefficients is bounded by \(\sum_{j\ge4}e^{-j}\). Apply \eqref{eq:CRT} and Lemma~\ref{lem:euler} to each term, using \(z\le T\) throughout. This gives \(O_c(T(1+\log T)^{c+1})\) and proves Proposition~\ref{prop:mean}. This argument retains the two tags in the smooth prefix; its counting step only concerns divisibility by a single pair \((d,e)\).
+
+\section{Applying the general avoidance theorem}
+For reference, the general counting theorem \cite{v8} applies to any family \(W_R\) of forbidden classes empty for even \(R\) and consisting only of odd-modulus units of Jacobi symbol \(-1\). If
+\[
+ \sum_{2\le R\le B}c^{\omega(R)} |W_R|/\varphi(R)
+ \ll (1+\log B)^K,\quad c>2,\quad K\ge0,
+\]
+then Dirichlet GRH gives a lower bound of
+\(X\exp(-C(\log X)^{(K+2)\alpha})\) for the number of primes in \((X/2,X]\) avoiding all the classes through \(B_X\), provided \(\alpha<1/(\max\{K,2\}+3)\).
+The argument first conditions the finite Chinese remainder model by fixing square prime-power coordinates with large event loads. The local lemma gives survival probability at least \(e^{-4H}\) for \(H=O((1+\log B)^K)\) at progression cost \(\log M=O(H(1+\log B)^2)\). The remaining acceptance test is encoded by a CNF with width and log-size \(O((1+\log B)^2)\). A one-sided Boolean polynomial transfers survival from the model to primes using smoothed progression estimates under GRH. The resulting Fourier degree is \(O((1+\log B)^{\max\{K,2\}+2})\), and each parity reads at most that many prime-power coordinates. Their combined logarithmic modulus cost explains the term \(\max\{K,2\}+3\). These steps and their analytic inputs are as in \cite{v7,v8}.
+
+Equation \eqref{eq:density} supplies \(K=c+2\) unconditionally for the Type~II family, so set \(c=2+\varepsilon\). For any fixed \(0<\alpha<1/7\), one may take \(\varepsilon=(1-7\alpha)/2\), which is in \((0,1]\) and satisfies \(\alpha(7+\varepsilon)<1\). Then \(K=4+\varepsilon\) and the displayed counting loss exponent is \((6+\varepsilon)\alpha\). This proves Theorem~\ref{th:main}. Neither letting \(c\) equal \(2\) nor setting \(\alpha=1/7\) is justified by this argument.
+
+\section{Formal verification and reproducibility}
+The accompanying \href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/rankin}{Lean sources and audit material} include the finite Rankin cover, the shifted mean and its composition with the general counting theorem. The final declaration is in namespace \texttt{ESCShiftedRankin}:
+\begin{center}
+\texttt{es\_stretched\_counting\_one\_seventh\_rankin}.
+\end{center}
+The theorem takes Dirichlet GRH explicitly. In particular, neither a shifted mean nor a Rankin cover nor an unformalized general sieve theorem remains as an additional hypothesis. Relevant intermediate declarations include \texttt{rankin\_cover} and \texttt{shifted\_mean}. The standard axiom audit for the final theorem lists
+\begin{center}
+\texttt{propext},\qquad \texttt{Classical.choice},\qquad \texttt{Quot.sound}.
+\end{center}
+The \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_BUILD.log}{modular build} and \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/main/lean/rankin/RANKIN_FINAL_AXIOMS.txt}{post-import audit} passed.
+
+The build used Lean~4.36.0, Mathlib revision \texttt{fc4f59e577f}, and Bach--Sorenson revision \texttt{748ccada552}. The elementary prime estimates in the Lean proof are adapted from \cite{upstream}; the repository records the pinned dependency and license. The earlier analytic and Boolean Fourier modules are inherited from the companion formalizations. The theorem remains conditional on Dirichlet GRH even though GRH is a theorem parameter rather than a new Lean axiom.
+
+\section*{AI-use disclosure}
+ChatGPT assisted in drafting and revising the text throughout the manuscript and in preparing, debugging, and checking the Lean formalization.
+
+\begin{thebibliography}{10}
+\bibitem{dahan} B.~Dahan, Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, \(n\equiv1\bmod24\), preprint (2026).
+\href{https://arxiv.org/abs/2608.24035v1}{arXiv:2608.24035v1}.
+\bibitem{dahan2} B.~Dahan, Composite witness sieves, Kneser--Plancherel containers, and the exponent \(5/7\) for the Erd\H{o}s--Straus conjecture, preprint (2026).
+\href{https://arxiv.org/abs/2611.08717v1}{arXiv:2611.08717v1}.
+\bibitem{et} C.~Elsholtz and T.~Tao, Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions, \emph{J. Aust. Math. Soc.} \textbf{94} (2013), 50--105.
+\href{https://doi.org/10.1017/S1446788712000468}{doi:10.1017/S1446788712000468}.
+\bibitem{henriot} K.~Henriot, Nair--Tenenbaum bounds uniform with respect to the discriminant, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{152} (2012), 405--424.
+\href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643}.
+\bibitem{v7} T.~Murakami, Stretched-exponential lower bounds for Type II search depth in the Erd\H{o}s--Straus equation, preprint and Lean sources (2026).
+\href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/stretched}{Source and audit}.
+\bibitem{v8} T.~Murakami, Prime congruence avoidance with a Jacobi-symbol obstruction under GRH, preprint and Lean sources (2026).
+\href{https://github.com/planicrand/erdos-straus-depth-lean/tree/main/lean/general-avoidance}{Source and audit}.
+\bibitem{nt} M.~Nair and G.~Tenenbaum, Short sums of certain arithmetic functions, \emph{Acta Math.} \textbf{180} (1998), 119--144.
+\href{https://doi.org/10.1007/BF02392880}{doi:10.1007/BF02392880}.
+\bibitem{upstream} OpenAI, \emph{LongGapsBetweenPrimes}, Lean repository, revision \texttt{03a1190d0b}.
+\href{https://github.com/openai/LongGapsBetweenPrimes/blob/03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b/LongGapsBetweenPrimes.lean}{Source}.
+\end{thebibliography}
+\end{document}

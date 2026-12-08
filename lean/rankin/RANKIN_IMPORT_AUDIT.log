@@ -1,0 +1,17 @@
+ESCShiftedRankin.rankin_cover : ESCShiftedRankin.RankinCoverInput
+ESCShiftedRankin.shifted_mean : ESCDensityShifted.ShiftedMeanInput
+ESCShiftedRankin.es_stretched_counting_one_seventh_rankin : ESCDepthMain.DirichletGRH →
+  ∀ (α : ℝ),
+    0 < α →
+      α < 1 / 7 →
+        ∃ ε,
+          0 < ε ∧
+            α < 1 / (7 + ε) ∧
+              ∃ C,
+                0 < C ∧
+                  ∃ X₀,
+                    ∀ (X : ℕ),
+                      X₀ ≤ X → ↑X * Real.exp (-C * Real.log ↑X ^ ((6 + ε) * α)) ≤ ↑(ESCDensityK7.esGoodPrimes α X).card
+'ESCShiftedRankin.rankin_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCShiftedRankin.es_stretched_counting_one_seventh_rankin' depends on axioms: [propext, Classical.choice, Quot.sound]

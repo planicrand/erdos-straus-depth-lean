@@ -1,0 +1,8 @@
+import ESCShiftedRankinMain
+
+#check @ESCShiftedRankin.rankin_cover
+#check @ESCShiftedRankin.shifted_mean
+#check @ESCShiftedRankin.es_stretched_counting_one_seventh_rankin
+#print axioms ESCShiftedRankin.rankin_cover
+#print axioms ESCShiftedRankin.shifted_mean
+#print axioms ESCShiftedRankin.es_stretched_counting_one_seventh_rankin
