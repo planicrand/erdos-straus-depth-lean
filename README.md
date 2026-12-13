@@ -1,5 +1,16 @@
 # A lower bound on Type II search depth in the Erdős–Straus equation
 
+## Companion preprint: sharp factor two and the quarter barrier (v0.7.1)
+
+**[Preprint (PDF)](preprint/quarter-barrier-v0.7.1.pdf) · [LaTeX](preprint/quarter-barrier-v0.7.1.tex) · [Verified Lean project](lean/quarter-barrier-v0.7.1/) · [Verification scope](lean/quarter-barrier-v0.7.1/verification-v071/README.md)**
+
+This separate paper studies a sharp factor-two budget for rare Bernoulli
+product approximation and applies it to Type II witness avoidance. The new
+Lean replay uses a checked maximal Bombieri–Vinogradov theorem for the
+unconditional reciprocal-mean and explicit rectangle results. The common
+cutoff refinement for prime counts is outside this formalization; the
+preprint below on untwisted prime avoidance is unchanged.
+
 ## High moments and the Type II (1/4) bound
 
 **[Preprint (PDF)](preprint/quarter-range-prime-avoidance.pdf) · [LaTeX](preprint/quarter-range-prime-avoidance.tex) · [Lean source, build instructions and axiom audit](lean/quarter-range/README.md)**

@@ -1,0 +1,50 @@
+--- a/QuarterBarrier/V071MeanRectangle.lean
++++ b/QuarterBarrier/V071MeanRectangle.lean
+@@ -132,7 +132,7 @@
+         |progression B l' u' v - logSpan l' u' * harmonicTerm v| ≤ E (v.1*v.2.1) := by
+       rcases v with ⟨a,t,s⟩
+       obtain ⟨r,hm0,hm1,hr,hEq⟩ := lattice_ap hv hk hB hz hm l' u'
+-      have hn : 0 < a*t := by omega
++      have hn : 0 < a*t := by rw [mul_assoc] at hm0; omega
+       have hn' : ((a*t:ℕ):ℝ) ≤ Real.exp ((k.x₁+k.w₁)*logB B) := by
+         push_cast at hm1 ⊢
+         nlinarith only [hm1]
+@@ -188,7 +188,8 @@
+     have hmul := (div_le_iff₀ hε).mp hh'
+     apply (div_le_iff₀ (pow_pos hp 3)).mpr
+     nlinarith only [mul_le_mul_of_nonneg_right hmul (sq_nonneg (logB B))]
+-  refine (abs_sub_le _ (c * harmonicMass k B z) _).trans (add_le_add he' ?_ |>.trans ?_)
++  refine (abs_sub_le _ (c * harmonicMass k B z) _).trans (add_le_add he'
++    (show |c * harmonicMass k B z - c * coeff k| ≤ |c| * δ from ?_) |>.trans ?_)
+   · rw [← mul_sub,abs_mul]
+     exact mul_le_mul_of_nonneg_left hc (abs_nonneg _)
+   · have hd : δ * (2*(|c|+1)) = ε := div_mul_cancel₀ _ (by positivity)
+--- a/QuarterBarrier/V071ReciprocalMean.lean
++++ b/QuarterBarrier/V071ReciprocalMean.lean
+@@ -168,7 +168,7 @@
+     T^14*(∑ n ∈ Finset.Icc 1 B, (6*e n + (T^18)⁻¹*((4*n).totient:ℝ)⁻¹)) ≤ 1 := by
+   have hT₀ : 0 < T := by linarith
+   have hS : 0 ≤ ∑ n ∈ Finset.Icc 1 B, e n := sum_nonneg (fun n _ => he n)
+-  have hpow : 1 ≤ T^2 := one_le_pow₀ (by linarith) _
++  have hpow : 1 ≤ T^2 := one_le_pow₀ (by linarith)
+   have hpow' : 6*T^14 ≤ 16*T^16 := by
+     have hh : T^14 ≤ T^16 := by
+       rw [show T^16 = T^14*T^2 by ring]
+@@ -179,7 +179,7 @@
+     linarith only [mul_le_mul_of_nonneg_right hpow' hS,hsmall]
+   have h₂ : T^14*((T^18)⁻¹ * ∑ n ∈ Finset.Icc 1 B, ((4*n).totient:ℝ)⁻¹) ≤ 1/2 := by
+     apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hφ (by positivity)) (by positivity)).trans
+-    have hh : T^14*((T^18)⁻¹*T^2) = (T^2)⁻¹ := by field_simp [hT₀.ne']; ring
++    have hh : T^14*((T^18)⁻¹*T^2) = (T^2)⁻¹ := by field_simp [hT₀.ne']
+     rw [hh]
+     exact (inv_anti₀ (by norm_num : (0:ℝ)<2) (by nlinarith : (2:ℝ) ≤ T^2)).trans_eq (by norm_num)
+   rw [sum_add_distrib,←mul_sum,←mul_sum,mul_add]
+@@ -288,7 +288,7 @@
+       exact hh.trans (by linarith only [he n])
+     have ha := V071Abel.reciprocal_error_of_theta hB (by omega : 0 < 4*n)
+       hl hlu hu (he n) hδ hδ' hX hX' hθ
+-    have hb := error_cap hB hn hmB hmX hl hlu hu hT hTexp hH
++    have hb := error_cap (r := r) hB hn hmB hmX hl hlu hu hT hTexp hH
+     simp only [E,if_pos hnB]
+     exact le_min ha hb
+ 

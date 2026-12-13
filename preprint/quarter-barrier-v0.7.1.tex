@@ -1,0 +1,1020 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Sharp Factor Two in Rare Bernoulli Product Approximation and Erdos--Straus Witness Avoidance},pdfauthor={Teruaki Murakami},pdfsubject={Type II witness avoidance and Fourier lower bounds}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{momentlemma}{Exceptional moment lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{The Sharp Factor Two in Rare Bernoulli Product Approximation\\and Erd\H{o}s--Straus Witness Avoidance}
+\author{Teruaki Murakami}
+\date{13 December 2026 --- Draft v0.7.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading constant for positive-mean pointwise minorants of an all-good indicator. For coordinate-local forbidden events with probabilities $p_i$, total intensity $\lambda=\sum p_i\to\infty$, maximal probability $\max p_i\to0$, and coordinate costs $aL\le c_i\le L$ for fixed $a>0$, put $m=\sum c_i p_i$. The least weighted support budget is $(2+o(1))m$, in contrast to $(1+o(1))m$ for fixed relative squared $L^2$ error. The same factor two holds for fixed relative $L^1$ error, and the upper minorant achieves relative mean $1-o(1)$. Our lower bound uses a Poisson polynomial evaluation inequality proved by a zero-free generating function and the Fej\'er kernel, finite-dimensional duality, a strict-margin lift to nonidentical Bernoulli variables, and tensor products. The matching upper bound uses spectral projection and an exact boundary identity. We apply the theorem to Type II Erd\H{o}s--Straus witness avoidance at cutoff $B$. Unconditionally the full CRT density is $\exp(-\Theta((\log B)^3))$ and optimal log-conductor and log relative Fourier norm budgets are $\Theta((\log B)^4)$. The independent fibers have sharp factor-two constants, Gaussian spectral transitions, explicit spectral large-deviation rates and lower constants for the full family, all unconditionally. For profinite twists we also give full-dimensional residual Haar-null exceptional sets unconditionally, and almost-everywhere one-third depth with uniform relative prime counts at small constant-scaled one-third cutoffs under GRH. The actual untwisted prime problem beyond the quarter exponent remains open.
+\end{abstract}
+\noindent\textbf{Keywords.} Erd\H{o}s--Straus equation; congruence avoidance; Fourier minorants; bounded independence; Dirichlet GRH.\\
+\textbf{MSC 2020.} 11N36, 11N69, 42A16.
+
+\section{Introduction and main results}
+Our principal result is a finite-product approximation theorem, independent of number theory. For a sequence of finite products $\Omega=\prod_i\Omega_i$ of finite full-support probability spaces $(\Omega_i,U_i)$, fix a set $A_i\subseteq\Omega_i$ for each coordinate and put $Y_i(x)=\1_{A_i}(x_i)$, with $p_i=U_i(A_i)$. Let $G=\prod_i(1-Y_i)$ and $U=\bigotimes_i U_i$. The forbidden events are coordinate-local, not merely mutually independent. A function has support cost at most $D$ if it is a sum of functions on coordinate sets $J$ with $\sum_{i\in J}c_i\le D$. The coordinate costs may vary with the product. Define $D_{\min}^{\rm prod}$ as the least support budget of a real $P\le G$ with $\E_U P>0$.
+\begin{theorem}[Sharp factor-two theorem]\label{thm:factor}
+Suppose along a sequence of such finite products with the coordinate-local forbidden events just specified that $\lambda=\sum_i p_i\to\infty$, $\max_i p_i\to0$, and $aL\le c_i\le L$ for some fixed $a>0$ and positive scale $L$. Put $m=\sum_i c_i p_i$. Then
+\[
+ D_{\min}^{\rm prod}=(2+o(1))m.
+\]
+There exist minorants of budget $(2+o(1))m$ and mean $(1-o(1))\E G$. For each fixed $0<\eta<1$, the least budget of a real approximation with $\E|P-G|\le\eta\E G$ is also $(2+o(1))m$. For each fixed $0<\varepsilon<1$, the least budget with $\E|P-G|^2\le\varepsilon\E G$ is $(1+o(1))m$.
+\end{theorem}
+Coordinate locality is essential: independence alone would allow all the forbidden bits to be encoded in a single low-cost coordinate. For example, take $n^2$ coordinates of cost one, with the first coordinate consisting of $n^2$ independent uniform draws from $\{1,\ldots,n\}$. Define the $i$th forbidden bit to be the event that draw $i$ equals one. Then $\lambda=m=n$, but the all-good indicator depends only on the first coordinate and has cost one. This example is excluded by the stated locality condition. The theorem is proved in Section~\ref{sec:factor}; the distinction between relative $L^1$ and squared $L^2$ errors is essential. In finite uniform abelian product groups the support budget is exactly the weighted nonprincipal Fourier-coordinate budget. In particular, this theorem applies to independent prime-coordinate fibers without requiring the minorant to be a polynomial in the forbidden indicators. We next describe the arithmetic setting.
+
+For a positive integer $B$, set $M_B=\lcm(1,\ldots,B)$ and $G_B=(\Z/M_B\Z)^\times$, equipped with uniform probability $U_B$. Write $L=\log B$. A Type II witness modulus for a prime $p$ is an integer $R=4abt-1$ with $a,b,t\in\N$ positive and $R\mid pt+a$. This is the divisor parameter in Dahan's Type II criterion \cite{dahan1}. We study this particular search parameter, rather than the smallest denominator or the running time of an algorithm. Let
+\[
+ W_R=\{-at^{-1}\bmod R: a,t\ge1,\ at\mid (R+1)/4\}
+\]
+when $R\equiv3\pmod4$, and let $W_R=\varnothing$ otherwise. All indicated residues are units. Define
+\[
+ F_B(x)=\prod_{2\le R\le B}(1-\1_{W_R}(x\bmod R)),\qquad
+ \mu_B=\E_{U_B} F_B.
+\]
+For $B\ge840$ put $H_B=\{x\in G_B:x\equiv1\pmod{840}\}$ and $F_{B,840}=F_B\1_{H_B}$. Fourier transforms are normalized: $\widehat P(\chi)=\E_{U_B}P\overline\chi$, $P=\sum_\chi\widehat P(\chi)\chi$, and $\|\widehat P\|_1=\sum_\chi|\widehat P(\chi)|$. The conductor is the usual primitive Dirichlet conductor, dividing $M_B$. For a character $\psi$ of the subgroup $H_B$, define
+\[
+ \cond_{H_B}(\psi)=\min\{\cond(\chi):\chi\in\widehat G_B,\ \chi|_{H_B}=\psi\}.
+\]
+Every character of a subgroup of a finite abelian group extends to the full group. All extensions have the same local components away from the primes dividing 840, since their quotients are characters of $G_B/H_B$. In statements on $H_B$ the conductor means this minimum, and Fourier coefficients use the uniform probability on $H_B$.
+
+The companion preprint \cite{quarter} reports a GRH-conditional counting theorem for all fixed $\alpha<1/4$ at the cutoff $B=\lfloor\exp((\log X)^\alpha)\rfloor$, using an arithmetic CRT construction followed by weighted pointwise Fourier approximation. The present question is a converse: can one improve the exponent of the conductor budget merely by changing the pointwise minorant? Our main result is negative.
+
+\begin{theorem}[Fourier obstruction]\label{thm:main}
+There are absolute constants $c>0$ and $B_0$ such that for $B\ge B_0$ there exists a probability measure $\nu_B$ on $G_B$ satisfying
+\begin{align}
+ 0\le\nu_B\le2U_B,\qquad &\int F_B\,d\nu_B=0,\label{eq:kill}\\
+ \int\chi\,d\nu_B&=\E_{U_B}\chi \quad\text{if }\log\cond(\chi)<cL^4,\label{eq:match}\\
+ \left|\int\chi\,d(\nu_B-U_B)\right|&\le\exp(-cL^4)\quad\text{for every }\chi.\label{eq:bias}
+\end{align}
+The same assertions hold on $H_B$ with its uniform probability and restricted characters (with the minimum-extension conductor defined above). In particular, if $F$ is either $F_B$ or $F_{B,840}$ and $P:G_B\to\mathbb R$ satisfies $P\le F$ and $\E_{U_B}P>0$, then
+\begin{align}
+ \max_{\widehat P(\chi)\ne0}\log\cond(\chi)&\ge cL^4,\label{eq:degree}\\
+ \|\widehat P\|_1&\ge \exp(cL^4)\E_{U_B}P.\label{eq:norm}
+\end{align}
+\end{theorem}
+
+The lower bound requires no prescribed approximation accuracy. It applies to every positive-mean pointwise minorant, not only to those obtained from a particular approximation theorem. The main arithmetic contribution, distinct from the general approximation theorem, is the independent subfamily in Section~\ref{sec:arithmetic} and its use in a sharp obstruction. We prove all estimates specific to this congruence problem, including the sharp cubic density bound. Appendix~\ref{app:weighted} supplies the complete weighted approximation argument, so that the mathematical statements below do not depend on results asserted in an unpublished companion paper.
+
+\paragraph{Logical dependencies.} Section~\ref{sec:factor} proves the unconditional general factor-two theorem using the finite-product construction in Section~\ref{sec:dual}. The arithmetic sections through Section~\ref{sec:sharp} establish the product obstruction, independent mass and cubic density unconditionally (the original rectangle calculation retains a separate GRH proof). Section~\ref{sec:sets} is an unconditional construction of abstract residue sets. Section~\ref{sec:metric} gives an unconditional almost-everywhere upper exponent and a GRH-conditional matching lower exponent; its category and dimension statements are unconditional. Section~\ref{sec:endpoint} proves the optimal budgets unconditionally using Appendix~\ref{app:weighted}; its prime transfer uses GRH. Section~\ref{sec:rate} proves explicit cubic rates unconditionally using maximal Bombieri--Vinogradov; only their transfer to primes uses GRH. Section~\ref{sec:spectral} develops unconditional spectral and square-form results. Section~\ref{sec:ldp} applies the main theorem to independent fibers and gives unconditional explicit constants and large-deviation rates. No assertion about the actual untwisted primes above the quarter exponent follows from these results.
+
+The result concerns a restricted proof architecture. It does not imply that GRH fails to entail a depth exponent above $1/4$, that every conceivable Fourier argument must fail, or that the actual optimal search exponent is $1/4$. In particular, signed cancellation among character sums on the primes is not excluded.
+
+\section{A product-space dual measure}\label{sec:dual}
+We first prove the obstruction without number theory. The finite product construction allows forbidden sets and their probabilities to depend on the fixed coordinates.
+\begin{lemma}[Dual measure on a product]\label{lem:product}
+Let $G=Z\times\prod_{i\in I}G_i$ be a finite product of finite abelian groups, with uniform probability $U$. Given $z\in Z$, let $A_i(z)\subset G_i$ be forbidden, let $p_i(z)=|A_i(z)|/|G_i|$, and suppose uniformly in $z$ that
+\[
+ \sum_i p_i(z)\ge m,\qquad 0\le p_i(z)\le h<1/2.
+\]
+Let $d$ be a positive integer with $d\le m/2$. Put $w=h/(1-h)$. There is a real signed measure $\sigma$ such that $|\sigma|\le U$, $\sigma(G)=0$, and $\sigma=U$ on the set where all forbidden sets are avoided. If a function depends on fewer than $d$ of the coordinates in $I$ (and arbitrarily on $z$), its integral against $\sigma$ is zero. For a character nontrivial on exactly $t$ of these coordinates,
+\[
+ \left|\int\chi\,d\sigma\right|\le
+ \begin{cases}0,&t<d,\\ 2^d\binom{t}{d}w^t,&t\ge d.\end{cases}
+\]
+In particular,
+\begin{equation}\label{eq:generalbias}
+ \sup_\chi\left|\int\chi\,d\sigma\right|\le \frac{(2w)^d}{(1-w)^{d+1}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $z$, suppress it in the notation, and discard coordinates of zero forbidden probability from the selection below (they retain their uniform distribution). Let $U_i$ be uniform on $G_i$, $G_i^0$ uniform on its good set, $G_i^1$ uniform on its forbidden set, and $w_i=p_i/(1-p_i)$. Write $b=\prod_i(1-p_i)$ and $e_r=e_r((w_i)_i)$ for elementary symmetric sums. Choose a $d$-element subset $J$ with probability $\prod_{i\in J}w_i/e_d$. This is well defined since $\sum_iw_i\ge m$ and $w_i<1$, so there are more than $d$ positive coordinates.
+
+For $1\le r\le d$, the identity
+\[
+ r e_r=\sum_{|K|=r-1}\Big(\prod_{i\in K}w_i\Big)\sum_{i\notin K}w_i
+ \ge (m-(r-1)w)e_{r-1}
+\]
+implies $e_r\ge e_{r-1}$: indeed $r\le m/2$ and $w<1$. For any set $K$ with $|K|\le d$,
+\begin{equation}\label{eq:inclusion}
+ \Pp(K\subseteq J)=\Big(\prod_{i\in K}w_i\Big)
+ \frac{e_{d-|K|}(w_{I\setminus K})}{e_d(w_I)}\le\prod_{i\in K}w_i.
+\end{equation}
+Define the conditional signed measure
+\begin{equation}\label{eq:sigma}
+ \sigma_z=b\,\E_J\left[\bigotimes_{i\in J}(G_i^0-G_i^1)
+ \otimes\bigotimes_{i\notin J}G_i^0\right].
+\end{equation}
+At a point with forbidden-coordinate set $K$, its density with respect to the conditional uniform measure is
+\[
+ (-1)^{|K|}\frac{\Pp(K\subseteq J)}{\prod_{i\in K}w_i}.
+\]
+Indeed each forbidden coordinate contributes $-1/p_i$ instead of $1/(1-p_i)$, and every good coordinate contributes $1/(1-p_i)$; the prefactor $b$ cancels the latter product. The density is zero if $|K|>d$ and equals one if $K=\varnothing$. By \eqref{eq:inclusion} its absolute value is at most one. Each factor $G_i^0-G_i^1$ has mass zero, proving both the total mass and the asserted annihilation.
+
+For a nonprincipal local character $\chi_i$, uniform mean zero gives $|\int\chi_i\,dG_i^0|\le w_i$ and $|\int\chi_i\,d(G_i^0-G_i^1)|\le2$. Only selections $J$ contained in the $t$ nontrivial coordinates contribute. Summing their probabilities via \eqref{eq:inclusion} yields the bound $b2^d\binom{t}{d}w^t\le2^d\binom{t}{d}w^t$. Finally $\binom{t}{d}w^{t-d}\le\sum_{j\ge0}\binom{j+d}{d}w^j=(1-w)^{-d-1}$. Average $\sigma_z$ over uniform $z$ to conclude.
+\end{proof}
+\begin{corollary}[General congruence obstruction]\label{cor:general}
+Suppose an avoidance indicator $F$ on a finite CRT unit group vanishes whenever any one of the conditional forbidden sets of Lemma~\ref{lem:product} occurs. Assume that the selected coordinates correspond to distinct primes at least $Q$, with $h<1/2$ as in the lemma. For any positive-mean real minorant $P\le F$, some nonzero Fourier coefficient has conductor at least $Q^d$, and
+\[
+ \frac{\|\widehat P\|_1}{\E P}\ge \frac{(1-w)^{d+1}}{(2w)^d}.
+\]
+These statements remain true with arbitrary prime-power coordinates, provided the forbidden set and probability are defined on the whole local unit group.
+\end{corollary}
+\begin{proof}
+Set $\nu=U-\sigma$. It is a probability with $0\le\nu\le2U$ and $\int F\,d\nu=0$. Any character with conductor $<Q^d$ depends nontrivially on fewer than $d$ selected coordinates. If all characters in $P$ have this property, $\E P=\int P\,d\nu\le0$, a contradiction. For the norm bound use $\E P\le\int P\,d\sigma\le\|\widehat P\|_1\sup_\chi|\int\chi\,d\sigma|$ and \eqref{eq:generalbias}.
+\end{proof}
+
+\section{Sharp factor two for rare-event products}\label{sec:factor}
+We prove Theorem~\ref{thm:factor} for arbitrary finite independent probability spaces restricted to their probability supports. The result is not restricted to polynomials in the event indicators: a function of any local coordinates is allowed, with the cost of each summand measured by the sum of costs of its supporting coordinates. For a Boolean product this is the usual weighted multilinear degree. Conditioning a summand on the event indicators cannot increase its support cost, and conditioning preserves its mean and the minorant inequality. Thus the result also identifies the optimal budget in the Boolean model. Zero-probability forbidden sets may be omitted: averaging over their independent coordinates preserves the mean and the minorant property, does not increase support cost, and by Jensen's inequality does not increase either absolute or squared error. Conversely a function on the remaining coordinates lifts with unchanged budget. Throughout the asymptotic argument all remaining probabilities lie strictly between zero and one.
+
+\subsection{A Poisson polynomial obstruction}
+\begin{lemma}[Poisson weighted evaluation]\label{lem:poisson}
+There is an absolute constant $C$ such that, for all sufficiently large $\Lambda$, any real polynomial $P$ with $P(0)\ne0$ and
+\[
+ \sum_{n\ge1}\frac{\Lambda^n}{n!}|P(n)|\le |P(0)|
+\]
+has degree at least $2\Lambda-C\Lambda^{2/3}$.
+\end{lemma}
+\begin{proof}
+Normalize $P(0)=1$. With $k=\deg P$, the exponential generating function
+\[
+ H(z)=\sum_{n\ge0} P(n)\frac{\Lambda^nz^n}{n!}=e^{\Lambda z}Q(z)
+\]
+has $Q(0)=1$ and $\deg Q\le k$, as is seen by expanding $P$ in the falling factorials $(n)_j$. On $|z|<1$, the hypothesis gives $|H(z)-1|\le |z|<1$. In particular $\Re H>0$. Thus $Q$ has no roots in the open unit disc and admits the factorization $Q(z)=\prod_{j=1}^s(1-a_jz)$, $s\le k$, $|a_j|\le1$. The analytic logarithm with value zero at zero satisfies
+\[
+ \log H(z)=\Lambda z-\sum_{r\ge1}\frac{z^r}{r}A_r,
+ \qquad A_r=\sum_{j=1}^s a_j^r.
+\]
+Its imaginary part lies in $(-\pi/2,\pi/2)$. If $b_r$ is a positive-index Taylor coefficient of $\log H$, the $r$th Fourier coefficient of its imaginary part on the circle of radius $t<1$ is $b_rt^r/(2i)$. Hence $|b_r|t^r\le\pi$, and letting $t\uparrow1$ gives $|A_1-\Lambda|\le\pi$, $|A_r|\le\pi r$ for $r\ge2$.
+
+For every integer $M\ge1$, the Fej\'er kernel
+\[
+ 1+2\sum_{r=1}^M\left(1-\frac r{M+1}\right)\cos(r\theta)
+ =\frac1{M+1}\left|\sum_{j=0}^M e^{ij\theta}\right|^2
+\]
+is nonnegative. Its harmonic extension to the closed unit disc is nonnegative as well, by the minimum principle. Evaluating at $-a_j$ and summing gives
+\begin{align*}
+ 0&\le s+2\sum_{r=1}^M\left(1-\frac r{M+1}\right)(-1)^r\Re A_r\\
+ &\le s-\frac{2M}{M+1}\Lambda+O(M^2),
+\end{align*}
+with an absolute implied constant. Consequently $k\ge s\ge2\Lambda-O(\Lambda/M+M^2)$. Taking $M=\lfloor\Lambda^{1/3}\rfloor$ proves the claim.
+\end{proof}
+
+\begin{lemma}[Finite strict Poisson certificate]\label{lem:poissondual}
+Fix $0<\epsilon<1$, and take $\Lambda$ sufficiently large in terms of $\epsilon$. Set $d=\lfloor(2-\epsilon)\Lambda\rfloor$. There exist an integer $N\ge d$ and real numbers $g_0,\ldots,g_N$, depending only on $\Lambda,d$, such that $g_0=1$, $\max_{1\le n\le N}|g_n|<1$, and
+\[
+ \sum_{n=0}^N\frac{\Lambda^n}{n!}g_n P(n)=0\qquad(\deg P<d).
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:poisson} gives the strict inequality $\sum_{n\ge1}\Lambda^n|P(n)|/n!>|P(0)|$ for $P(0)\ne0$ of degree $<d$. For some finite $N\ge d$, the minimum of $\sum_{n=1}^N\Lambda^n|P(n)|/n!$ over such polynomials normalized by $P(0)=1$ is strictly greater than 1. Otherwise, for arbitrarily large $N$ choose polynomials with normalized value 1 and truncated sum at most $1+1/N$. Their values on $1,\ldots,d$ are bounded, so their coefficients are bounded by interpolation. A coefficientwise convergent subsequence gives a polynomial of degree $<d$ with value 1 at zero and every finite truncated sum at most 1, contradicting the strict inequality. Thus for some $\eta<1$ and all polynomials of degree $<d$,
+\[
+ |P(0)|\le\eta\sum_{n=1}^N\frac{\Lambda^n}{n!}|P(n)|.
+\]
+On the subspace of evaluation vectors $(P(1),\ldots,P(N))$, the functional $-P(0)$ is well defined by interpolation and has norm at most $\eta$ in the indicated weighted $\ell^1$ norm. Extend it with the same norm by finite-dimensional Hahn--Banach. The dual weighted representation gives coefficients $g_n$ of absolute value at most $\eta$ satisfying the assertion with $g_0=1$.
+\end{proof}
+
+\subsection{An exact lift to inhomogeneous Bernoulli blocks}
+\begin{lemma}[Strict-margin block lift]\label{lem:blocklift}
+For fixed $\Lambda,d$ as in Lemma~\ref{lem:poissondual}, consider a finite product of independent local spaces with forbidden probabilities $p_i\in(0,1)$, odds $w_i=p_i/(1-p_i)$, $W=\sum_iw_i$ and $h=\max_iw_i$. If $|W-\Lambda|+h$ is sufficiently small (depending only on $\Lambda,d$), there is a signed measure $\sigma$ with $|\sigma|\le U$, equal to $U$ on the all-good set, and annihilating every function of fewer than $d$ coordinates. If the local spaces are finite abelian groups with uniform measures, then also
+\begin{equation}\label{eq:blockbias}
+ \sup_{\chi}|\textstyle\int\chi\,d\sigma|\le C_{\Lambda,d} h^d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A(z)=\sum_{n=0}^Ng_n\Lambda^nz^n/n!$ for the certificate just obtained. Applying it to falling factorials gives $A^{(r)}(1)=0$ for $0\le r<d$. Hence $A(z)=\sum_{j=d}^Nb_j(1-z)^j$ and $\sum b_j=A(0)=1$.
+
+For every $j=d,\ldots,N$ form $\sigma_j$ by the selection and tensor formula \eqref{eq:sigma} with $j$ in place of $d$; here we do not require the original inequality $j\le m/2$. There are enough positive coordinates since $W/h\to\infty$. The formula is well defined, annihilates functions of fewer than $j$ coordinates and equals $U$ on the all-good set, regardless of domination. At a point whose forbidden-coordinate set is $K$, its density is
+\[
+ (-1)^{|K|}\frac{e_{j-|K|}(w_{I\setminus K})}{e_j(w_I)}
+\]
+if $|K|\le j$, and zero otherwise. For each fixed $r\le N$, $r!e_r(w)=W^r+O_N(h(1+W)^r)$: in expanding $W^r$, the total weight of ordered tuples with repeated indices is at most $\binom r2 hW^{r-1}$. The estimate is uniform after deleting at most $N$ coordinates. Thus $e_r(w)\to\Lambda^r/r!$ uniformly in those deletions.
+
+Set $\sigma=\sum_{j=d}^Nb_j\sigma_j$. For $1\le k=|K|\le N$ its density converges uniformly to
+\[
+ (-1)^k\sum_{j=d}^N b_j(j)_k/\Lambda^k=g_k,
+\]
+where terms with $j<k$ vanish, by comparing coefficients in $A(z)$. The strict margin $\max_{k\ge1}|g_k|<1$ therefore gives domination for all sufficiently small $|W-\Lambda|+h$. For $K=\varnothing$ the density is exactly $\sum b_j=1$, and for $|K|>N$ it is zero. Annihilation holds exactly by linearity, not just in the limit.
+
+For the character bound, a character nonprincipal on $t$ coordinates has zero integral for $t<d$. For fixed $j\le N$, the inclusion probability for a chosen $j$-set containing a particular $j$-set $J$ is $\prod_{i\in J}w_i/e_j(w)\le C_{\Lambda,N}\prod_{i\in J}w_i$. Only selections within the nonprincipal support contribute. The good-set local mean is bounded by $w_i$ and the good-minus-bad mean by 2, as in Lemma~\ref{lem:product}. Hence $|\int\chi\,d\sigma_j|\le C_{\Lambda,N}2^j\binom tj h^t$. For $t\ge j\ge d$ and $h\le1/2$ this is at most $C'_{\Lambda,N}h^d$, by the binomial generating series or by bounding $\sup_{t\ge j}\binom tj 2^{-(t-j)}$. Summing with the fixed coefficients $b_j$ proves \eqref{eq:blockbias}.
+\end{proof}
+
+\subsection{Lower and upper budgets}
+\begin{proof}[Proof of Theorem~\ref{thm:factor}, lower bound]
+Fix $0<\epsilon<1$ and a sufficiently large fixed $\Lambda$ with $d=\lfloor(2-\epsilon)\Lambda\rfloor$. Arrange the coordinates by nondecreasing cost $c_i$, and greedily form consecutive blocks by stopping when their total odds first reach $\Lambda$. Complete blocks have mass in $[\Lambda,\Lambda+h]$, and the final incomplete block has mass $<\Lambda$. All complete blocks satisfy Lemma~\ref{lem:blocklift} once the maximal odds $h$ is small. Tensor their signed measures, taking the original probability measure on the leftover block, to obtain $\Sigma$. It is dominated by $U$, equals $U$ on the all-good set, and has total mass zero (there is at least one complete block eventually). In particular $U-\Sigma$ is a probability supported off the all-good set.
+
+Write $l_j,u_j$ for the minimum and maximum cost of complete block $j$. Any summand with support cost less than $d\sum_jl_j$ must use fewer than $d$ coordinates of at least one complete block, hence is annihilated by $\Sigma$ by Fubini. The same holds for sums of such summands. If $P\le G$ has positive mean, however, $\int P\,d\Sigma\ge\E P>0$ because $\int P\,d(U-\Sigma)\le0$. Moreover any function $P$ of that low cost has $\E|G-P|\ge\int(G-P)\,d\Sigma=\E G$, with equality attained by zero.
+
+The sorted blocks satisfy $\sum_j(u_j-l_j)\le L$. Their weighted cost obeys
+\[
+ m\le\sum_i w_ic_i\le(\Lambda+h)\sum_j l_j+(2\Lambda+h)L.
+\]
+Here we used the upper bound on each block's odds mass and the leftover cost bound $\Lambda L$. Since $m\ge a L\lambda$ and $\lambda\to\infty$, we have $L=o(m)$. Thus the annihilation threshold is at least $(d/\Lambda-o(1))m$. Choose $\Lambda$ arbitrarily large for fixed $\epsilon$, then let $\epsilon\downarrow0$. This proves both lower bounds, including the relative $L^1$ assertion. In particular, no rate coupling the growth of $\lambda$ and decay of $h$ is assumed: the order of limits fixes the Poisson block before passing to the triangular array.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:factor}, upper bound and spectral law]
+Let $Y_i$ be the forbidden event indicators, $S=\sum_iY_i$, and $b=\E G=\prod_i(1-p_i)$. In the real orthonormal basis $\psi_J=\prod_{i\in J}(p_i-Y_i)/\sqrt{p_i(1-p_i)}$, the expansion of $G$ has coefficients $b\prod_{i\in J}\sqrt{w_i}$. Put $\gamma_J=\sqrt{b\prod_{i\in J}w_i}$. Then $\gamma_J^2$ is the probability of support $J$ under independent Bernoulli draws with probabilities $p_i$. Projection onto supports $J$ with $\sum_{i\in J}c_i\le D$ is denoted $Q_D$. This is the orthogonal projection also in the full local spaces: the local expansion of $G$ lies in the span of $1,\psi_i$, and all other local orthogonal directions have zero coefficients. Thus, writing $V=\sum_i c_iY_i$ for the spectral random variable,
+\begin{equation}\label{eq:generalprojection}
+ \|Q_D\|_2^2/b=\Pp(V\le D),\qquad
+ Q_D\big|_{S=0}=\Pp(V\le D),\qquad
+ \|G-Q_D\|_2^2/b=\Pp(V>D).
+\end{equation}
+The identical symbol $Y_i$ in the probability on the right denotes an independent draw with the same law; it need not be coupled to a point at which $Q_D$ is evaluated.
+
+On the Boolean basis, multiplication by $S$ has diagonal $\lambda+\sum_{i\in J}(1-2p_i)$ and off-diagonal $-\sqrt{p_i(1-p_i)}$ between $J$ and $J\triangle\{i\}$. Denote this symmetric matrix by $H$. The vector $\gamma$ lies in its kernel since $SG=0$. Let $\mathcal A=\{J:\sum_{i\in J}c_i\le D\}$ and write $\gamma_{\mathcal A}$ for the vector with coordinates outside $\mathcal A$ set to zero. Then
+\begin{align}
+ \E[SQ_D^2]/b
+ &=\langle\gamma_{\mathcal A},H\gamma_{\mathcal A}\rangle
+ =-\langle\gamma_{\mathcal A},H\gamma_{\mathcal A^c}\rangle\notag\\
+ &=\E\left[\1_{\{V\le D\}}\sum_{i:Y_i=0,\, V+c_i>D}p_i\right]\label{eq:boundaryflux}\\
+ &\le\lambda\Pp(V>D-L).\notag
+\end{align}
+Indeed a crossing edge is necessarily an addition $J\mapsto J\cup\{i\}$. Its weight is
+\[
+ \sqrt{p_i(1-p_i)}\gamma_J\gamma_{J\cup\{i\}}=p_i\gamma_J^2.
+\]
+This proves the boundary identity with no approximation.
+
+Take $D=(1+\delta)m$ for fixed $\delta>0$. Since $m/L\ge a\lambda$, eventually $D-L\ge(1+\delta/2)m$. For $t>0$,
+\[
+ \log\E e^{tV/L}\le\sum_i p_i(e^{tc_i/L}-1)
+ \le(e^t-1)m/L
+\]
+by convexity on $[0,1]$. Choosing a sufficiently small fixed $t=t(\delta)$ and applying Markov's inequality gives $\Pp(V>D-L)\le e^{-c_\delta m/L}\le e^{-a c_\delta\lambda}$. Set $P_D=(1-S)Q_D^2$. It is nonpositive off the all-good set and at most 1 on that set by \eqref{eq:generalprojection}, hence a minorant. Products add support costs, so its cost is at most $2D+L$. Equations \eqref{eq:generalprojection} and \eqref{eq:boundaryflux} imply
+\[
+ 1\ge \E P_D/b\ge1-(1+\lambda)\Pp(V>D-L)=1-o(1).
+\]
+This is a near-full-mean minorant, with cost $\le(2+2\delta+o(1))m$. Taking $\delta\downarrow0$ proves the matching upper asymptotic (a diagonal choice yields a single sequence with cost $(2+o(1))m$ and relative mean tending to one). Also, $\operatorname{Var} V\le Lm$, so $V/m\to1$ in probability, giving the fixed-error relative squared $L^2$ threshold $m$ by \eqref{eq:generalprojection}. The relative $L^1$ upper threshold follows since a pointwise minorant satisfies $\E|G-P_D|=b-\E P_D=o(b)$. This completes the proof.
+\end{proof}
+\begin{remark}
+The factor two is for the independent product and weighted support cost. It is not an exact finite-size formula for arbitrary minorants, nor a matching constant for the full, dependent Type II avoidance indicator. The proof uses a dominated dual certificate and the strict finite-dimensional lift, rather than assuming that Poisson convergence alone preserves all moment constraints.
+\end{remark}
+
+\section{An arithmetic independent subfamily}\label{sec:arithmetic}
+We retain the following original rectangle and its direct GRH proof for comparison with the unconditional explicit rates in Section~\ref{sec:rate}. A narrower rectangle below supplies the unconditional mass used for the main theorem. Use the subfamily
+\begin{align*}
+ R=qs=4abt-1,\quad &q\text{ prime},\quad B^{3/4}\le q\le B^{7/8},\\
+ &1\le s\le B^{1/64},\quad s\text{ odd},\\
+ &B^{1/16}\le a,t\le B^{1/12},\quad (a,t)=1.
+\end{align*}
+These constraints ensure $R\le B$, $q^2>B$, and all primes dividing $s$ lie outside the selected set of $q$'s. Fix the other CRT coordinates $z$. Let $A_q(z)$ consist of the unit residues modulo $q$ that realize a witness in this subfamily, compatibly with $z$. Thus $F_B$ is bounded above by the indicator of avoiding all $A_q(z)$. The same is true in the progression $1\bmod840$, which constrains only unselected coordinates for large $B$.
+
+\begin{lemma}[Uniform independent mass]\label{lem:mass}
+Under Dirichlet GRH, uniformly in $z$,
+\[
+ \sum_q p_q(z)\gg L^3,\qquad \max_q p_q(z)\ll B^{-7/12},
+ \qquad p_q(z)=\frac{|A_q(z)|}{q-1}.
+\]
+\end{lemma}
+\begin{proof}
+The admissible triples $(a,t,s)$ for a fixed $q$ are characterized by
+\begin{equation}\label{eq:compat}
+ (a,t)=1,\quad(t,s)=1,\quad a+zt\equiv0\pmod s,
+ \quad qs\equiv-1\pmod{4at}.
+\end{equation}
+Indeed the last relation ensures positive integral $b=(qs+1)/(4at)$, and the first three conditions together with $x\equiv-at^{-1}\pmod q$ ensure $R\mid xt+a$. Conversely a witness in the subfamily satisfies these conditions. Here $s$ is odd; the compatibility congruence and $(t,s)=1$ ensure $(s,4at)=1$. The residues modulo $q$ corresponding to distinct primitive pairs $(a,t)$ are distinct: equality implies $q\mid at'-a't$, whose absolute value is less than $B^{1/6}<q$. Equality of the rational numbers then forces equality of the primitive pairs. For each fixed $q,a,t$, the last congruence determines at most one $s$, since $s\le B^{1/64}<4at$ and $q$ is a unit modulo $4at$. Hence the cardinality of $A_q(z)$ counts triples without repetition and is $O(B^{1/6})$. This proves the claimed maximum.
+
+For each $(a,t,s)$ satisfying the first three conditions of \eqref{eq:compat}, the $q$ condition is one reduced class modulo $4at$. The GRH prime number theorem in arithmetic progressions and partial summation (e.g. \cite[Ch.~5]{ik}) give, uniformly for these triples,
+\begin{equation}\label{eq:primesum}
+ \sum_{\substack{B^{3/4}\le q\le B^{7/8}\\qs\equiv-1\ (4at)}}\frac1{q-1}
+ =\frac{\log(7/6)}{\varphi(4at)}+O(B^{-3/8}L^2).
+\end{equation}
+There are $O(B^{1/6+1/64})$ candidate triples, so the sum of these errors is $o(1)$. We show next that the remaining harmonic main term is $\gg L^3$ uniformly.
+
+Take disjoint dyadic intervals $[A,2A)$ and $[U,2U)$ contained in $[B^{1/16},B^{1/12}]$. Each variable has $\gg L$ such intervals. For fixed $s,z$, let $N_s(A,U;z)$ count pairs from these intervals satisfying the first three conditions of \eqref{eq:compat}. To count them, apply $\sum_{d\mid(a,t)}\mu(d)$, truncating at $D=\lfloor B^{1/24}\rfloor$. Only $(d,s)=1$ contributes because $(t,s)=1$. Write $a=da'$, $t=dt'$; then $a'+zt'\equiv0\pmod s$. The number of eligible $t'$ in the rescaled interval is $(U/d)\varphi(s)/s+O(\tau(s))$. For each, the number of $a'$ is $A/(ds)+O(1)$. Consequently the summand is
+\[
+ \frac{AU\varphi(s)}{d^2s^2}+O\big((A+U)/d+s\big).
+\]
+The discarded absolute contribution is at most
+\[
+ \sum_{D<d\le 2\min(A,U)}(A/d+1)(U/d+1)
+ \ll AU/D+(A+U)L.
+\]
+Thus
+\begin{align*}
+ N_s(A,U;z)&=\frac{AU\varphi(s)}{s^2}
+ \prod_{\ell\nmid s}(1-\ell^{-2})\\
+ &\quad+O\big((A+U)L+Ds+AU/D\big),
+\end{align*}
+where the Euler product is over primes. The product is bounded below by $1/\zeta(2)$. Using $s/\varphi(s)\ll1+\log s$ (from the elementary Mertens bound), the error is $o(AU\varphi(s)/s^2)$ uniformly: the three relative errors are bounded by fixed powers of $L$ times, respectively, $B^{1/64-1/16}$, $B^{1/24+2/64-2/16}$, and $B^{1/64-1/24}$. All exponents are negative. In each box $1/\varphi(4at)\ge1/(4at)\gg1/(AU)$. Summing over the boxes therefore yields
+\begin{equation}\label{eq:harmonicpairs}
+ \sum_{\substack{B^{1/16}\le a,t\le B^{1/12}\\(a,t)=1,\ (t,s)=1,\ a+zt\equiv0\ (s)}}
+ \frac1{\varphi(4at)}\gg L^2\frac{\varphi(s)}{s^2}.
+\end{equation}
+Finally, $\sum_{s\le Y,\ s\text{ odd}}\varphi(s)/s^2\asymp\log Y$. For completeness, expand $\varphi(s)/s=\sum_{d\mid s}\mu(d)/d$, and use $\sum_{k\le V,\ k\text{ odd}}1/k=\frac12\log V+O(1)$ to obtain a leading coefficient $\frac12\prod_{\ell>2}(1-\ell^{-2})>0$ with bounded error. With $Y=B^{1/64}$, summing \eqref{eq:harmonicpairs} and \eqref{eq:primesum} gives $\sum_qp_q(z)\gg L^3$ as claimed.
+\end{proof}
+
+\subsection{Unconditional independent mass}
+We use the same selected prime interval, with a narrower range of witness variables. For a sufficiently small fixed $\delta>0$, take
+\begin{equation}\label{eq:narrow}
+ B^{3/4}\le q\le B^{7/8},\quad 1\le s\le B^{\delta/10},\quad
+ B^{\delta/2}\le a,t\le B^\delta,\quad s\text{ odd},\quad (a,t)=1.
+\end{equation}
+As above require $qs=4abt-1$ and compatibility with the fixed coordinates $z$. Denote the associated forbidden sets by $A_q^*(z)$ and probabilities by $p_q^*(z)$. No exceptional-prime restriction is part of this family: we discard some triples only in proving its lower bound.
+
+\begin{lemma}[Unconditional independent mass]\label{lem:uncondmass}
+For an absolute choice of $0<\delta<1/100$, uniformly in $z$ and all sufficiently large $B$,
+\[
+ c_0 L^3\le\sum_qp_q^*(z)\le C_0L^3,\qquad
+ \max_qp_q^*(z)\ll B^{2\delta-3/4}.
+\]
+The constants are independent of $B,z$; no GRH is assumed.
+\end{lemma}
+\begin{proof}
+The uniqueness of primitive pairs and of $s$ for fixed $q,a,t$ follows exactly from the determinant and size arguments preceding \eqref{eq:primesum}: $|at'-a't|<B^{2\delta}<q$ and $s<4at<q$. Thus the local set counts compatible triples without repetition and has cardinality $O(B^{2\delta})$. All such witnesses lie below $B$, since $qs\le B^{7/8+\delta/10}$.
+
+We first obtain a uniform lower prime-count estimate for moduli $m=4at$. The classical Landau--Page theorem (see, e.g., \cite[Corollary 11.10, p.~369]{montvaughan}) provides an absolute $c_P>0$ such that among primitive real nonprincipal characters of conductor at most $Q_*=B^{3\delta}$ at most one has a real zero exceeding $1-c_P/\log Q_*$. If that character exists, write $f_*$ for its conductor. For sufficiently large $B$, $f_*$ has an odd prime divisor $\ell_*$: a primitive real character of power-of-two conductor has conductor at most 8 (all odd squares are 1 modulo 8 and every unit 1 modulo 8 is a square at higher powers), and the finitely many such nonprincipal characters have no zero at 1. Their zeros cannot lie in the shrinking interval for large $B$. Discard triples with $\ell_*\mid at$. When no exceptional character exists, no restriction is imposed. Then $m\le Q_*$ and $f_*\nmid m$ in the exceptional case. Any exceptional real zero $\beta$ of the product of Dirichlet $L$-functions modulo $m$ therefore satisfies $1-\beta\ge c_P/\log Q_*$. Indeed its inducing primitive character has conductor dividing $m$, and the extra Euler factors of an imprimitive character have no zero near 1.
+
+Apply Thorner--Zaman \cite[Theorem 1.1]{thornerzaman} to $x\in[2B^{3/4},B^{7/8}]$, interval length $h=x/2$ and reduced class $b_0\bmod m$. If a real exceptional zero occurs, their main-term multiplier is the average of $1-\chi_1(b_0)v^{\beta-1}$ on $[x/2,x]$; otherwise it is 1. In either case the multiplier is between $1-\exp(-c_P/(4\delta))$ and 2, because $\log(x/2)\ge3L/4$. By decreasing $\delta$ it is at least $1/2$. Fix $\epsilon=1/100$ in their theorem. Since $m\le B^{3\delta}$, the main term is at least $x/(4m)>x^{32/37+\epsilon}$ for all sufficiently large $B$ and $\delta<1/100$. The relative error in their estimate is bounded by
+\[
+ C_\epsilon\exp\left(-\frac{c_\epsilon\log x}{\log m+O(1)+(\log x)^{2/5}(\log\log x)^{1/5}}\right).
+\]
+The exponent is at most $-c'_\epsilon/\delta$ for all large $B$, with $c'_\epsilon>0$ independent of $\delta$. Fix $\delta$ sufficiently small that this error is at most $1/2$. The theorem then gives a weighted prime count $\gg x/\varphi(m)$ in each such interval. Summing reciprocal primes on the disjoint dyadic intervals $[x/2,x]$ inside the selected range (using half-open endpoints) gives
+\begin{equation}\label{eq:uncondprime}
+ \sum_{\substack{B^{3/4}\le q\le B^{7/8}\\qs\equiv-1\ (4at)}}\frac1{q-1}\gg\frac1{\varphi(4at)}
+\end{equation}
+for every admissible retained triple, since each interval contributes $\gg 1/(L\varphi(m))$ and there are $\gg L$ intervals. The class is reduced by \eqref{eq:compat}. The corresponding upper bound, for all triples including discarded ones, follows from the Brun--Titchmarsh inequality \cite{ik} on the same dyadic scale (or a cover by such intervals), since $m\le B^{3\delta}$ and $\log(x/m)\gg L$.
+
+Here is the uniform lattice estimate, including the possible exceptional-prime exclusion. For dyadic boxes $[A,2A)$, $[U,2U)$ inside the two variable ranges of \eqref{eq:narrow}, and fixed $s,z$, count $(a,t)$ with $(a,t)=1$, $(t,s)=1$, $a+zt=0\bmod s$ and, if imposed, $(at,\ell_*)=1$. Apply M\"obius inversion, truncating at $D=\lfloor B^{\delta/4}\rfloor$. Only $d$ coprime to $s$ and, if imposed, to $\ell_*$ contributes. After dividing $a,t$ by $d$, the $t$ count is $(U/d)(\varphi(s)/s)\gamma+O(\tau(s))$, and the count for $a$ given $t$ is $(A/(ds))\gamma+O(1)$, where $\gamma=1-1/\ell_*$ if the exclusion is imposed and $\ell_*\nmid s$, and $\gamma=1$ otherwise. These formulas follow by inclusion--exclusion over divisors of $s$ and the extra single prime for $t$, and by subtracting a single CRT class modulo $s\ell_*$ for $a$. The error bounds are uniform even when $\ell_*$ exceeds the box lengths. If $\ell_*\mid s$, both variables are already units at that prime. The product main term is $AU\varphi(s)\gamma^2/(d^2s^2)$ and the error is $O((A+U)/d+s)$.
+The tail of the divisor inversion is bounded by $O(AU/D+(A+U)L)$ as in the proof of Lemma~\ref{lem:mass}. Extending the main divisor sum to infinity changes it by $O(AU/D)$. Hence the count is
+\[
+ \frac{AU\varphi(s)}{s^2}\gamma^2
+ \prod_{\substack{r\text{ prime}\\r\nmid s,\ r\ne\ell_*}}(1-r^{-2})
+ +O((A+U)L+Ds+AU/D),
+\]
+where $r\ne\ell_*$ is omitted if there is no exclusion. The coefficient apart from $AU\varphi(s)/s^2$ is at least $4/(9\zeta(2))$. All error terms are relatively $o(1)$ uniformly, since $s\le B^{\delta/10}$, $A,U\ge B^{\delta/2}$, $D\asymp B^{\delta/4}$ and $s/\varphi(s)\ll 1+\log s$. Thus summing $1/\varphi(4at)\ge1/(4at)$ over the $\gg L^2$ boxes and then over odd $s$ gives a lower bound $\gg L^3$, as in \eqref{eq:harmonicpairs}. Together with \eqref{eq:uncondprime} this proves the desired lower mass.
+
+For the upper mass drop primitivity and the exceptional-prime exclusion, but retain $(t,s)=1$ and the compatibility class for $a$. In a dyadic box, the elementary identity $n/\varphi(n)=\sum_{d\mid n}\mu(d)^2/\varphi(d)$ gives
+\[
+ \sum_{A\le a<2A,\ a\equiv b\ (s)}\frac1{\varphi(a)}\ll\frac1s+\frac{\log(2A)}A\ll\frac1s
+\]
+for a unit class $b$, since $A\ge B^{\delta/2}$ and $s\le B^{\delta/10}$. The unrestricted corresponding sum for $t$ is $O(1)$. Using $\varphi(4at)\ge\varphi(a)\varphi(t)$, the weighted count is $O(1/s)$ per box, and there are $O(L^2)$ boxes (including truncated end boxes). The upper bound for the reciprocal-prime sum and $\sum_{s\le B^{\delta/10}}1/s\ll L$ give $O(L^3)$. This proves all claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:product} with the forbidden sets $A_q^*(z)$ and the CRT factorization into the selected $q$-coordinates and all other coordinates. By Lemma~\ref{lem:uncondmass}, we may take $m=c_0 L^3$, $h=C_0B^{2\delta-3/4}$, and $d=\lfloor c_0L^3/2\rfloor$. The lower bound for selected primes is $Q=B^{3/4}$. Thus $d\log Q\gg L^4$; moreover $\log w\le-(3/4-2\delta)L+O(1)$, and \eqref{eq:generalbias} is $\le\exp(-cL^4)$ after decreasing $c$. Apply the corollary and take $\nu_B=U_B-\sigma$. Restricting to $H_B$ changes only the uniform distribution of the fixed coordinates. On $H_B$, each character has an extension to $G_B$; its components on selected primes are independent of this choice. This gives the asserted restricted version. Since $0\le F_{B,840}\le F_B$, the full-group measure proves the minorant bounds for both indicators.
+\end{proof}
+
+There is an analogous obstruction for additive Fourier expansions, which are natural in attempts to transfer through integer multiples rather than through multiplicative characters.
+\begin{corollary}[Additive Fourier obstruction]\label{cor:additive}
+Extend $F_B$ by zero outside $G_B$ to the full residue ring $\Z/M_B\Z$, and denote this extension by $F_B^{\rm add}$. Use uniform probability on that ring. For a real minorant $P\le F_B^{\rm add}$ with positive mean, some nonzero additive Fourier coefficient has log conductor $\gg L^4$, where the additive conductor is the reduced denominator of the frequency $k/M_B$. Moreover $\|\widehat P_{\rm add}\|_1/\E P\ge\exp(cL^4)$ for an absolute $c>0$.
+\end{corollary}
+\begin{proof}
+Use the signed measure of the proof of Theorem~\ref{thm:main}, scaled by $|G_B|/M_B$ and extended by zero on nonunits, to obtain $\sigma^{\rm add}$. It is dominated in absolute value by the uniform ring measure $U^{\rm add}$, has mass zero, and equals $U^{\rm add}$ on the support of $F_B^{\rm add}$. Therefore $U^{\rm add}-\sigma^{\rm add}$ is a probability annihilating the indicator. An additive character decomposes over the CRT prime-power coordinates just as a multiplicative character does; its nontrivial selected coordinates have primes $q\ge B^{3/4}$ with $q^2>B$. On such a coordinate the uniform unit mean of a nontrivial additive character is $-1/(q-1)$. The good-set mean is consequently bounded by $(1/(q-1)+p_q^*)/(1-p_q^*)\ll B^{2\delta-3/4}$. The difference of good and bad means is at most 2 in absolute value. The inclusion probability argument in Lemma~\ref{lem:product} then applies with a common upper bound $h'=C B^{2\delta-3/4}$ for both the good-set means and the odds, giving additive bias at most $(2h')^d/(1-h')^{d+1}\le e^{-cL^4}$. The measure annihilates every character with fewer than $d$ nontrivial selected coordinates, hence every character of log conductor $< (3/4)dL$. The same duality argument as in Corollary~\ref{cor:general} completes the proof.
+\end{proof}
+
+The construction also yields a relative approximation obstruction, without pointwise ordering.
+\begin{corollary}\label{cor:relative}
+Under the assumptions of Theorem~\ref{thm:main}, let $F$ be $F_B$ or $F_{B,840}$ and let $P$ be real with $\E|P-F|\le\eta\E F$ for $0\le\eta<1$. Then
+\[
+ \max_{\widehat P(\chi)\ne0}\log\cond(\chi)\ge cL^4,
+ \qquad
+ \|\widehat P\|_1\ge(1-\eta)\E F\,\exp(cL^4).
+\]
+In fact the best $L^1(U_B)$ error among real functions supported on characters with $\log\cond(\chi)<cL^4$ is exactly $\E F$.
+\end{corollary}
+\begin{proof}
+Since $\sigma=U_B$ on the support of $F$, $\int F\,d\sigma=\E F$. Also $|\sigma|\le U_B$. Thus $\int P\,d\sigma\ge(1-\eta)\E F>0$; here the positive mean follows, for instance, from the Jacobi obstruction at the unit 1 established in Lemma~\ref{lem:jacobi}. The annihilation of all lower-conductor characters proves the conductor bound, and the character bias bound proves the norm claim. More generally, for any function supported in the lower-conductor range, $\int P\,d\sigma=0$, so $\E|P-F|\ge|\int (F-P)\,d\sigma|=\E F$. Equality is achieved by $P=0$. The same argument works on $H_B$ with its uniform measure and minimum-extension conductor, and on the full residue ring for the zero-extended indicator with additive characters and the measure of Corollary~\ref{cor:additive}.
+\end{proof}
+
+\begin{lemma}[Jacobi obstruction]\label{lem:jacobi}
+For $R=4abt-1$ and $w=-at^{-1}\pmod R$, the Jacobi symbol $(w/R)$ equals $-1$. In particular, every unit that is a square modulo each prime dividing $R$ avoids $W_R$.
+\end{lemma}
+\begin{proof}
+We have $(w/R)=(-at/R)$, since multiplying $w$ by the square $t^2$ does not change its symbol. Write $at=2^j d$ with $d$ odd. As $R\equiv-1\pmod{4at}$, quadratic reciprocity gives $(d/R)=1$: for each odd prime divisor $\ell$ of $d$, $(R/\ell)=(-1/\ell)$ and the reciprocity sign cancels this value because $R\equiv3\pmod4$. If $j>0$, then $R\equiv-1\pmod8$, so $(2/R)=1$. Finally $(-1/R)=-1$. The square-unit assertion follows by factoring the Jacobi symbol over the odd prime powers of $R$.
+\end{proof}
+
+\section{A sharp cubic CRT bound}\label{sec:sharp}
+We prove the sharp cubic order of the CRT avoidance density. The new ingredient is to retain roughness of the free part and the two simultaneous congruences on the witness variables. The exceptional-range estimates follow from the elementary moment kernel below, which is included with proof rather than invoked as an additional hypothesis. Throughout this section write $L=\log B$ and take $B$ sufficiently large.
+
+\begin{lemma}[Rough affine mean]\label{lem:rough}
+Let $1\le c\le2$, $f_c(n)=c^{\omega(n)}n/\varphi(n)$, and $F(v)=Av+D$ with positive integral $A$, integral $D$, $(A,D)=1$, and $1\le F(v)\le U^6$ for $0\le v<U$, where $U\ge4$ is integral. Uniformly in the coefficients,
+\[
+ \sum_{0\le v<U} f_c(F(v))\ll U(1+\log U)^{c-1}.
+\]
+If $y\ge3$ and $\log U/(\log y(1+\log\log y))$ is sufficiently large, then also
+\begin{equation}\label{eq:roughmean}
+ \sum_{\substack{0\le v<U\\P^-(F(v))>y}} f_c(F(v))
+ \ll U(1+\log U)^{c-1}\prod_{\substack{\ell\le y\\\ell\nmid A}}(1-1/\ell),
+\end{equation}
+where products are over primes and $P^-(1)=\infty$. The constants are absolute.
+\end{lemma}
+\begin{proof}
+We give the short-divisor argument, in the spirit of the affine estimate of \cite{quarter}, to ensure uniformity even when $c$ tends to one. Define nonnegative multiplicative increments
+\[
+ \Delta_r(\ell^j)=\ell^{jr}f_c(\ell^j)-\ell^{(j-1)r}f_c(\ell^{j-1}),\qquad \Delta_r(1)=1.
+\]
+Then $\sum_{d\mid n}\Delta_r(d)=n^rf_c(n)$. For $0\le r\le1/4$, $r\log z\le100$, the Euler product gives
+\begin{equation}\label{eq:incmean}
+ \sum_{P^+(d)\le z}\frac{\Delta_r(d)}d\ll (1+\log U)^{c-1}\qquad(2\le z\le U).
+\end{equation}
+Indeed the first-power increment contributes $(c-1)/\ell+O(\ell^{-2}+r\log\ell/\ell)$, and the higher powers sum to $O(\ell^{-3/2})$. Mertens' estimates and $r\log z\le100$ give the assertion with uniform constants.
+
+For $n\le U^6$, order its prime factors increasingly, with multiplicity. Take their longest initial product at most $U^{1/4}$, including the next factor $p$ if there is one and $p\le U^{1/4}$. The resulting divisor $d_0$ is at most $U^{1/2}$. If no factor is included beyond the threshold, all remaining factors exceed $U^{1/4}$, and there are at most 24 of them. Submultiplicativity and $f_c(p)\le4$ give a bounded residual weight; use $(r,z)=(0,U)$. If the crossing prime satisfies $p\le e^{400}$, take $(r,z)=(1/4,\min(U,e^{400}))$. Here $d_0>U^{1/4}$, and the elementary uniform estimate $f_c(m)\ll_\eta m^\eta$ (for instance with $\eta=1/200$) bounds the remaining weight by $O(d_0^{1/4})$. Otherwise put $i=\lfloor\log U/\log p\rfloor\ge4$, $r_i=100i/\log U$, $z_i=U^{1/i}$. The remaining factors number at most $6(i+1)$; their weight is at most $4^{6(i+1)}\le e^{11i}$. As $d_0^{r_i}>e^{25i}$, the residual weight is at most $e^{-i}d_0^{r_i}$. In each case the increments over all divisors of $d_0$ majorize $f_c(d_0)d_0^r$. Thus $f_c(n)$ is bounded by a positive linear combination, with bounded total coefficient, of functions
+\[
+ \sum_{\substack{d\mid n,\ d\le U^{1/2}\\P^+(d)\le z}}\Delta_r(d).
+\]
+The pairs $(r,z)$ just specified form a common finite family for all $n$, with summable coefficients in the indexed cases. On rough $n$ all contributing $d$ are rough as well. The unrestricted mean now follows from the count $\#\{v:d\mid F(v)\}\le U/d+1\le2U/d$ and \eqref{eq:incmean}.
+
+For the rough mean, fix $d\le U^{1/2}$ with $P^-(d)>y$. If $(d,A)>1$ there are no solutions. Otherwise $d\mid F(v)$ specifies one residue class; on it the sieve conditions for primes $\ell\le y$, $\ell\nmid A$, exclude one class modulo each such $\ell$. Apply the even Bonferroni truncation of order $k$, an even integer comparable to $K(1+\log\log y)$ with sufficiently large absolute $K$. Put $H=\sum_{\ell\le y}1/\ell\le\log\log y+O(1)$. The truncated independent main term exceeds the product by at most $H^{k+1}/(k+1)!\ll(\log y)^{-2}$. Each squarefree modulus gives a counting error $O(1)$, and their number is at most $(1+y)^{k+1}$. The size assumption on $U$ makes this error $O(U^{1/2}/\log y)$, while the sieve product is $\gg1/\log y$. Consequently the count of rough hits is at most a constant times $(U/d)\prod_{\ell\le y,\ell\nmid A}(1-1/\ell)$. Summing with the nonnegative increments and using \eqref{eq:incmean} proves \eqref{eq:roughmean}.
+\end{proof}
+
+
+\begin{momentlemma}
+Fix $1\le c\le2$, $3\le y\le B$, and write $R=s_Rr_R$ with $s_R$ the $y$-smooth part. Let $M=\prod_{\ell\le y}\ell^{v_\ell(M_B)}$ and assume $840\mid M$. Sample $z$ uniformly among the unit classes modulo $M$ that are $1\bmod840$ and square modulo each odd prime $\ell\le y$. For any family $V_R\subseteq W_R$, put
+\[
+ a_c(r)=c^{\omega(r)}/\varphi(r),\quad
+ X_R(z)=a_c(r_R)|\{w\in V_R:w\equiv z\pmod{s_R}\}|.
+\]
+Let $I$ be any subset of $\{2,\dots,B\}$, and $j\in\{1,6\}$. There are constants depending only on $j$ such that the following hold. Write $K(d)=840\,2^{\omega(d)}/\varphi(d)$ for $d\mid M$ and $F_j(y)=\sum_{d\mid M}K(d)\tau(d)^j$.
+\begin{align}
+ F_j(y)&\ll_j(1+\log y)^{O_j(1)},\label{eq:kernelmass}\\
+ \E_z(\sum_{R\in I}X_R)^j&\le\sum_{d\mid M}K(d)
+ \left(\sum_{\substack{R\in I\\s_R\mid d}}a_c(r_R)|V_R|\right)^j.\label{eq:kernelbound}
+\end{align}
+If $\sum_{R\in I:s_R=s}a_c(r_R)|V_R|\le U_*$ for every $s$, the right side of \eqref{eq:kernelbound} is at most $F_j(y)U_*^j$. If instead $\sum_{R\in I:s_R=s}a_c(r_R)\le V_*$ for every $s$, it is at most
+\begin{equation}\label{eq:kerneljensen}
+ F_{j-1}(y)V_*^{j-1}\sum_{R\in I}
+ \frac{4^{\omega(s_R)}\tau(s_R)^{j-1}}{s_R}a_c(r_R)|V_R|^j.
+\end{equation}
+For $q=1$ or a prime $q>y$, let $I_q$ require $q\mid r_R$ (no restriction for $q=1$). Uniformly for $2\le H_0\le B$, the base envelope $V_*$ on $I_q\cap[2,H_0]$ is at most $q^{-1}(1+\log H_0)^{O(1)}$. With $G_j(R)=\tau(R)^{j+5}|W_R|^j$, the sum in \eqref{eq:kerneljensen} is bounded by $\sum_{R\in I}G_j(R)/R$, and
+\begin{equation}\label{eq:divisormoments}
+ \sum_{2\le R\le H_0}G_j(R)^\ell/R\ll_{j,\ell}(1+\log H_0)^{O_{j,\ell}(1)}\qquad(\ell=1,2).
+\end{equation}
+Finally, for $S\ge1$ and $0<\theta\le1/2$, $\theta\log y\le1$,
+\begin{equation}\label{eq:exceptionalrankin}
+ \sum_{R\le B:s_R>S}\frac1R\ll L S^{-\theta}(1+\log y)^{12}.
+\end{equation}
+All implied constants are independent of $c,B,y$ and of the chosen subfamilies.
+\end{momentlemma}
+\begin{proof}
+Before imposing $1\bmod840$, the coordinates are independent, and restricting to squares at an odd prime costs a factor at most 2 in the probability of a specified reduced class at any power of that prime. The event $z\equiv1\bmod840$ has conditional probability at least $1/\varphi(840)$ under those square restrictions: its local conditions are compatible with squares, and each conditional probability is at least the corresponding uniform-unit probability. Thus for every $d\mid M$ and residue $b\bmod d$, $\Pp(z\equiv b\bmod d)\le K(d)$ (zero if incompatible). Expanding the $j$th power in \eqref{eq:kernelbound} produces tuples of class tests; a consistent tuple is one class modulo the lcm of its smooth parts, and an inconsistent tuple has probability zero. In the right side the term for that lcm counts every compatible tuple with its weight, proving the bound by nonnegativity. For any fixed integer $k\ge0$ the local nonconstant terms in $\sum_{d\mid M}K(d)\tau(d)^k$ are bounded by
+\[
+ \sum_{a\ge1}\frac{2(a+1)^k}{\ell^{a-1}(\ell-1)}\ll_k\frac1\ell.
+\]
+The Euler product and Mertens' bound give \eqref{eq:kernelmass}, also for $k=0$. Grouping by smooth part gives the asserted $U_*$ estimate. For the $V_*$ estimate, weighted Jensen applied at each $d$ to weights $a_c(r_R)$, whose total is at most $V_*\tau(d)$, gives a bound of $(V_*\tau(d))^{j-1}\sum_{R:s_R\mid d}a_c(r_R)|V_R|^j$ for the inner power. The case of zero total weight contributes zero. Submultiplicativity of $2^{\omega(d)}\tau(d)^{j-1}/\varphi(d)$ and the substitution $d=sh$ give
+\[
+ \sum_{d\mid M:s\mid d}K(d)\tau(d)^{j-1}
+ \le F_{j-1}(y)\frac{4^{\omega(s)}\tau(s)^{j-1}}s,
+\]
+using $s/\varphi(s)\le 2^{\omega(s)}$. This proves \eqref{eq:kerneljensen}.
+
+For any fixed $k$, the Euler product likewise gives $\sum_{n\le H_0}\tau(n)^k/n\ll_k(1+\log H_0)^{O_k(1)}$, since the local series of positive powers is $O_k(1/\ell)$. We have $f_c(n)=c^{\omega(n)}n/\varphi(n)\le\tau(n)^4$ and $a_c(qn)\le 4\tau(n)^4/(qn)$ by submultiplicativity, also for $q=1$. For fixed $s_R=s$ and $R\in I_q$, write $R=sqn$; $R\mapsto n$ is injective. This proves the base-envelope bound. Furthermore $4^{\omega(s_R)}\le\tau(s_R)^2$ and $a_c(r_R)\le\tau(r_R)^4/r_R$, which bound the summand of \eqref{eq:kerneljensen} by $G_j(R)/R$. If $R\equiv3\pmod4$, $|W_R|\le\tau_3((R+1)/4)\le\tau((R+1)/4)^2$ by counting witness triples and comparing prime-power factors; otherwise $W_R$ is empty. Cauchy--Schwarz and the preceding harmonic divisor bound give \eqref{eq:divisormoments}: the shifted factor is summed over $m=(R+1)/4$ with $1/R\ll1/m$, and the unshifted factor is a fixed power of $\tau(R)$. 
+
+To see \eqref{eq:exceptionalrankin}, Rankin's trick gives
+\[
+ \sum_{s\mid M:s>S}\frac1s\le S^{-\theta}\prod_{\ell\le y}(1-\ell^{-1+\theta})^{-1}.
+\]
+Since $\ell^{\theta}\le e$ and $\theta\le1/2$, the nonconstant geometric sum is at most $12/\ell$ (use $\ell^{-1+\theta}\le1/\sqrt2$). The product is $O((1+\log y)^{12})$ by Mertens' bound. Summing $1/r_R$ for each $s_R=s$ costs at most $1+\log B\ll L$ for large $B$. This completes the proof. These elementary estimates follow the moment argument in \cite{quarter}, with all constants here uniform for $1\le c\le2$.
+\end{proof}
+
+\begin{lemma}[Asymmetric local lemma, probability form]\label{lem:lll}
+Let $(E_i)_{i\in I}$ be a finite family of events with a dependency graph, meaning that $E_i$ is independent of the sigma-algebra generated by events outside $\{i\}\cup\Gamma(i)$. If numbers $0\le x_i<1$ satisfy
+\[
+ \Pp(E_i)\le x_i\prod_{j\in\Gamma(i)}(1-x_j),
+\]
+then $\Pp(\bigcap_i E_i^c)\ge\prod_i(1-x_i)$.
+\end{lemma}
+\begin{proof}
+This is the asymmetric Lov\'asz local lemma (see \cite[Lemma~5.1.1]{alonspencer}). For completeness, induct on the size of a conditioning set $S\subset I\setminus\{i\}$ to show that conditioning on $\bigcap_{j\in S}E_j^c$ gives $\Pp(E_i\mid\bigcap_{j\in S}E_j^c)\le x_i$. At each induction stage the conditioning events of that size have positive probability by multiplying the lower bounds $1-x_j>0$ from smaller conditioning sets. Put $A=S\cap\Gamma(i)$ and $D=S\setminus A$. If $A$ is empty, independence gives the claim. Otherwise, conditioning first on the complements indexed by $D$, the numerator of the conditional probability is at most $\Pp(E_i)$ by independence from $D$. The denominator, the conditional probability of the complements indexed by $A$, is at least $\prod_{j\in A}(1-x_j)$ by multiplying conditional probabilities whose conditioning sets have size less than $|S|$. Thus the ratio is at most $x_i$. The base case is immediate. Finally, order $I$ and multiply the conditional complement probabilities to obtain the asserted product bound.
+\end{proof}
+
+\begin{theorem}[Sharp CRT exponent]\label{thm:sharp}
+There are absolute constants $c_1,C_1>0$ such that, unconditionally,
+\[
+ e^{-C_1L^3}\le\mu_B\le e^{-c_1L^3},\qquad
+ e^{-C_1L^3}\le\E_{H_B}F_B\le e^{-c_1L^3}.
+\]
+Neither bound requires GRH. In particular $-\log\mu_B\asymp L^3$; no limiting constant for the full family is asserted.
+\end{theorem}
+\begin{proof}
+For the upper bounds, condition on the exterior CRT coordinates and use Lemma~\ref{lem:uncondmass}: the probability of avoiding its independent subfamily is at most $\prod_q(1-p_q^*(z))\le e^{-\sum_qp_q^*(z)}\le e^{-cL^3}$. The same conditional estimate holds on $H_B$. For the lower bounds set
+\[
+ y=K L^3\log L,\qquad c=1+1/\log L,
+\]
+where $K$ will be an absolute constant. Split $R=sr$ into its $y$-smooth part $s$ and $y$-rough part $r$. Choose $z$ uniformly on the small-prime unit coordinates, subject to $z\equiv1\pmod{840}$ and the square restriction at each fixed odd prime, as in \cite{quarter}. Write $a_c(r)=c^{\omega(r)}/\varphi(r)$, and let $x_R(z)=a_c(r)|\{w\in W_R:w\equiv z\pmod s\}|$. If $r=1$ this is zero by the Jacobi obstruction. Define the load $Z_q(z)=\sum_{R:q\mid r}x_R(z)$ for primes $q>y$ and the total $Z_1(z)=\sum_R x_R(z)$. We will bound these quantities using witness triples, which can only overcount the compatible classes. When a residue has witnesses in several boxes, assign it to any one box, or count it in every relevant box for an upper bound; each partial load in the moment argument is defined by a subset of the original residue classes, not by a multiplicity-weighted list of triples.
+
+Fix a sufficiently small absolute $\rho>0$ and a sufficiently large fixed $D_0$; the choices are justified below. Put $R_0=\exp(L^\rho)$, $S_0=\exp(L^\rho/10)$, and $Q=L^{D_0}$. Consider first $R>R_0$, $s\le S_0$, $q\le Q$ (including $q=1$). Partition $a,b,t$ into dyadic boxes. Denote the largest dyadic lower endpoint by $N$ and its variable by $v$; the other variables have product $m$. Put $h=sq$. Since $R=4mv-1\le32N^3$ within the box, $N\gg R_0^{1/3}$ whenever the box contributes. In particular
+\[
+ \frac{h}{N^{1/3}}\ll \exp(-L^\rho/90)L^{D_0}=o(1),
+\]
+so $h\le N^{1/3}$ for large $B$. For fixed other variables, the constraint $h\mid R$ has no solutions unless $(4m,h)=1$, and otherwise specifies one progression $v=v_0+hu$ in the box. Shift the progression index so that $0\le u<U$ on the full interval, where $U\asymp N/h$. The quotient $R/h=4mu+D'$ is positive, and the identity $hD'=4mv_0-1$ implies $(4m,D')=1$. Also $R/h\ll N^3/h$ throughout the box, so $(R/h)/U^6\ll h^5/N^3\le N^{-4/3}$. Thus the quotient is at most $U^6$ for large $B$. Furthermore $P^-(R/h)>y$ for the original witnesses, and $\log U\gg L^\rho$. The bound $a_c(qn)\ll f_c(n)/(qn)$, valid also for $q=1$, follows from submultiplicativity of $f_c$; $n=R/h\asymp mN/h$. Lemma~\ref{lem:rough} and $(1+\log U)^{c-1}\ll1$ therefore show that for fixed other variables the sum of weights is
+\begin{equation}\label{eq:boxrough}
+ \ll\frac{1}{qm\log y}\frac{m}{\varphi(m)}=\frac{1}{q\varphi(m)\log y}.
+\end{equation}
+Here the sieve product is at most $O(m/(\varphi(m)\log y))$, because its excluded primes divide $4m$. Without roughness the same proof gives $O(1/(qm))$ from the unrestricted part of Lemma~\ref{lem:rough}.
+
+Call a box regular if all three dyadic lower endpoints are at least $S_0^2$. Compatibility with $z$ imposes $a+zt\equiv0\pmod s$ and $4abt\equiv1\pmod s$. Thus after eliminating the largest variable, fixing one of the two remaining variables determines a single unit class for the other. Specifically, if $v=b$, fix $t$ and use $a\equiv-zt$; if $v=a$, fix $t$ and use $b\equiv-(4zt^2)^{-1}$; if $v=t$, fix $a$ and use $b\equiv-z(4a^2)^{-1}$. All variables are units modulo $s$ whenever there is a witness. The elementary identity $n/\varphi(n)=\sum_{d\mid n}\mu(d)^2/\varphi(d)$ yields, for a unit class $r_0\bmod s$,
+\[
+ \sum_{V\le n<2V,\ n\equiv r_0\ (s)}\frac1{\varphi(n)}
+ \ll \frac1s+\frac{\log(2V)}V.
+\]
+Indeed only $(d,s)=1$ contributes, and the number of multiples of $d$ in the progression is at most $V/(ds)+1$; the sums of $\mu(d)^2/(d\varphi(d))$ and of $\mu(d)^2/\varphi(d)$ up to $2V$ are respectively $O(1)$ and $O(\log(2V))$. The unrestricted dyadic sum is $O(1)$. Since $V\ge S_0^2$ and $s\le S_0$, the progression sum is $O(1/s)$. Use $1/\varphi(m)\le1/(\varphi(m_1)\varphi(m_2))$ for the other variables $m_1,m_2$. Summing \eqref{eq:boxrough} in a regular box gives $O(1/(qs\log y))$ uniformly in $z$. Finally $\sum_{P^+(s)\le y}1/s\ll\log y$ by Mertens, and the number of boxes is $O(L^3)$. Thus the regular load obeys
+\begin{equation}\label{eq:regload}
+ Z_q^{\rm reg}(z)\ll L^3/q\qquad(q=1\text{ or } y<q\le Q).
+\end{equation}
+
+We record the exceptional estimates explicitly. In the same range of $R,s,q$, the boxes not regular number $O(L^{2+\rho})$. Discard compatibility and roughness, retain $s,q$, and use the unrestricted bound $O(1/(qm))$ above. Summing over the other two variables costs $O(1)$ per box. Hence the envelope at each $s$ for this exceptional family is $O(L^{2+\rho}/q)$. It bounds the total $\sum a_c(r)|W_R^{\rm exc}|$, where $W_R^{\rm exc}$ is the set of residues realized by triples in the specified exceptional boxes. The $U_*$ case of the exceptional moment lemma gives, for $j=1,6$,
+\begin{equation}\label{eq:smallmoment}
+ \E_z (Z_q^{\rm box})^j\ll (1+\log y)^{O_j(1)} L^{j(2+\rho)}/q^j.
+\end{equation}
+For the remaining exceptional ranges, the same lemma gives
+\[
+\begin{array}{c|c}
+\text{range}&\E_z(Z_q^{\rm range})^j\\ \hline
+q>Q\ (j=6)&\ll L^A/q^5\\
+R\le R_0\ (j=1,6)&\ll L/q^{j-1}\\
+s>S_0\ (j=1,6)&\ll L^{-A}/q^{j-1}.
+\end{array}
+\]
+Here $A$ can be any sufficiently large fixed constant. Indeed, in the first range apply \eqref{eq:kerneljensen} with $H_0=B$ and \eqref{eq:divisormoments} with $\ell=1$. There is a fixed exponent $C_6$ for the combined factors, giving $L^{C_6}(1+\log y)^{O(1)}/q^5$; choose $A>C_6+1$. In the short range take $H_0=R_0$, so for fixed $j=1,6$ the corresponding bound is $q^{-(j-1)} L^{\rho C_j}(1+\log y)^{O(1)}$ for fixed $C_j$. Choose $\rho$ small enough that $\rho\max(C_1,C_6)<1/2$. In the large-$s$ range, \eqref{eq:exceptionalrankin} with $\theta=L^{-\rho/2}$ and Cauchy--Schwarz give
+\[
+ \sum_{s_R>S_0}\frac{G_j(R)}R
+ \le\left(\sum_{R\le B}\frac{G_j(R)^2}R\right)^{1/2}
+ \left(\sum_{s_R>S_0}\frac1R\right)^{1/2}
+ \ll L^{O_j(1)}(1+\log y)^6\exp(-L^{\rho/2}/20).
+\]
+Multiplying by the base-envelope and kernel factors in \eqref{eq:kerneljensen} gives $L^{-A}/q^{j-1}$ for all sufficiently large $B$, for any fixed $A$. These choices can be made in the following order: fix $A$ as above, then $D_0>A+10$, then $0<\rho<1/6$ sufficiently small, and finally $K$ sufficiently large for the regular load. All asymptotic estimates hold for these fixed choices as $B\to\infty$. For $q=1$ no large-$q$ range is needed. For each $q\le Q$ the nonregular contributions can be bounded by the sum of the short, large-smooth-part and small-variable loads, with overlaps harmless by positivity. For $q>Q$ bound the entire load by the first range.
+
+Summing all sixth moments over $q>y$ and using \eqref{eq:smallmoment}, the large-$q$ contribution is $O(L^A Q^{-4})$, the short one $O(Ly^{-4})$, the large-$s$ one $O(L^{-A}y^{-4})$, and the small-variable one
+\[
+ \ll(1+\log y)^{O(1)}L^{12+6\rho}y^{-5}=L^{-3+6\rho+o(1)}.
+\]
+Overlaps or the combination of the exceptional sums cost only an absolute factor by convexity. Thus $\sum_{q>y}\E(Z_q^{\rm exc})^6=o((\log L)^{-6})$. For $q=1$, the first moments give $\E Z_1^{\rm exc}=o(L^3)$. Markov's inequality and a union bound imply that with probability $1-o(1)$, simultaneously $Z_1^{\rm exc}\le L^3$ and $Z_q^{\rm exc}\le1/(10\log L)$ for every free prime. In applying \eqref{eq:regload}, treat all moduli for $q>Q$ as exceptional; for $q=1$ there is no such restriction. Taking $K$ large enough gives $Z_1\ll L^3$ and $Z_q\le1/(5\log L)\le\tfrac12\log c$ for all free primes.
+
+In a good fiber, take one event per modulus $R$, namely membership in its entire set of compatible forbidden residues. This event has probability at most $c^{-\omega(r)}x_R$. Discard the zero-probability events with $r=1$. Join two distinct remaining events if their rough moduli share a prime. This is a dependency graph in the sense of Lemma~\ref{lem:lll}: each event is a function of its free prime-power coordinates, independent of the joint family of nonneighbors because those coordinates are disjoint. The neighbors' total weight is at most $\omega(r)\log c/2$. Since each nonzero $x_R\le1/(5\log L)<1/2$, the product of the neighbor factors $(1-x_{R'})$ is at least $\exp(-2\sum_{R'}x_{R'})\ge c^{-\omega(r)}$. Lemma~\ref{lem:lll} gives free-fiber avoidance probability at least $\prod_R(1-x_R)\ge\exp(-2Z_1)\ge\exp(-CL^3)$. The eligible small-prime restrictions cost at most $\log\varphi(840)+\pi(y)\log2=O(L^3)$ in negative log probability, since $\pi(y)\ll y/\log y$. Good fibers occupy a proportion $1-o(1)$ of eligible fibers. Averaging yields the asserted lower bounds on the full group and on $H_B$.
+\end{proof}
+
+\section{Residue sets with indistinguishable character-sum bounds}\label{sec:sets}
+The dual measure gives an explicit obstruction to deducing avoidance from individual character-sum estimates alone, even when the test distribution is an unweighted set of distinct residues.
+\begin{theorem}\label{thm:sets}
+Fix $1/4<\alpha<1/3$, put $B=\lfloor\exp((\log X)^\alpha)\rfloor$, and $n=\lfloor X/\log X\rfloor$. For sufficiently large $X$ there are two $n$-element sets $\mathcal P_0,\mathcal P_1\subset G_B$ such that every nonprincipal character $\chi$ of conductor $f$ satisfies
+\[
+ \left|\sum_{x\in\mathcal P_i}\chi(x)\right|\ll\sqrt{n\log(2Xf)}\quad(i=0,1),
+\]
+while $\sum_{x\in\mathcal P_0}F_B(x)=0$ and $\sum_{x\in\mathcal P_1}F_B(x)=(1+o(1))n\mu_B$.
+\end{theorem}
+\begin{proof}
+Take independent draws from $\nu_B$ for the first set and from $U_B$ for the second. For each character, Hoeffding's inequality applied to real and imaginary parts gives a tail bound $4\exp(-u^2/(8n))$ for the centered sum. Use $u=8\sqrt{n\log(2Xf)}$. There are at most $f$ characters of conductor $f$ in $G_B$. The union of the failure events has probability at most $8\sum_{f\ge1} f(2Xf)^{-8}=O(X^{-8})$. The bias of a nonprincipal character under $\nu_B$, multiplied by $n$, is $O(n\exp(-cL^4))=o(1)$ since $4\alpha>1$. The collision probability under either distribution is $O(n^2/|G_B|)=o(1)$ because $\nu_B\le2U_B$ and $\log|G_B|\asymp B$ by the prime number theorem and Mertens' estimate. The first sample has no avoidance points by construction. In the second sample the number of avoidance points is binomial with mean $n\mu_B$. By Theorem~\ref{thm:sharp}, $\mu_B\ge\exp(-CL^3)=X^{-o(1)}$ since $3\alpha<1$. Thus $n\mu_B\to\infty$, and the binomial count is $(1+o(1))n\mu_B$ with probability tending to one. All the required events have positive joint probability, giving distinct unweighted residue sets as claimed.
+\end{proof}
+\begin{remark}
+The sets in Theorem~\ref{thm:sets} are subsets of a finite CRT group, not subsets of the integer interval $(X/2,X]$. Their construction does not mimic the full arithmetic structure of the primes and is not a logical independence result about GRH. It establishes only the insufficiency of the stated individual character-sum bounds in an abstract transfer from residue sets.
+\end{remark}
+
+\section{A metric one-third theorem}\label{sec:metric}
+The next results distinguish the obstruction exponent four from the CRT density exponent three. Theorem~\ref{thm:sharp} supplies both density bounds; the lower metric exponent additionally uses GRH character-sum estimates, whereas the upper metric exponent, category and dimension statements are unconditional.
+
+Let $\widehat{\Z}^{\times}$ denote the profinite unit group with its Haar probability, and $\mathcal H=\{u\in\widehat{\Z}^{\times}:u\equiv1\pmod{840}\}$. For a prime $p$ define
+\[
+ R_{\min}^{(u)}(p)=\min\{4abt-1: upt+a\equiv0\pmod{4abt-1},\ a,b,t\ge1\},
+\]
+with minimum $+\infty$ for an empty set. The congruence is meaningful using the reduction of the profinite unit $u$. The actual witness search is the special case $u=1$.
+\begin{theorem}[Metric critical exponent]\label{thm:metric}
+Assume Dirichlet GRH. For Haar-almost every $u\in\mathcal H$,
+\[
+ \limsup_{\substack{p\to\infty\\p\equiv1\ (840)}}
+ \frac{\log\log R_{\min}^{(u)}(p)}{\log\log p}=\frac13.
+\]
+The analogous unrestricted-prime statement holds for Haar-almost every $u\in\widehat{\Z}^{\times}$. In both cases the upper bound $\limsup\le1/3$ holds unconditionally.
+\end{theorem}
+\begin{proof}
+We prove the progression version. Fix $0<\alpha<1/3$, let $B=\lfloor e^{(\log X)^\alpha}\rfloor$, $X=2^j$, and write $n_X$ for the number of primes $p\in(X/2,X]$, $p\equiv1\pmod{840}$. For large $X$, $p>B$ so $p$ is a unit modulo $M_B$. The projection of Haar measure on $\mathcal H$ is uniform on $H_B$. Set $m_B=\E_{H_B}F_B$ and $N_X(u)=\sum_pF_B(up)$. Fourier expansion on $H_B$, with Parseval, gives exactly
+\[
+ \E_u|N_X(u)-n_Xm_B|^2=\sum_{\chi\ne1}|\widehat F_B(\chi)|^2\left|\sum_p\chi(p)\right|^2.
+\]
+Here the transform is on $H_B$. Each nonprincipal character of $H_B$ extends to $G_B$; multiplication by any character modulo 840 cannot make the extension principal, since those characters are trivial on $H_B$. By character orthogonality modulo 840 and the GRH prime-sum estimate, the inner sum is $\ll X^{1/2}(\log(2XM_B))^2$. Since $\log M_B\ll B=X^{o(1)}$, this is $X^{1/2+o(1)}$ uniformly. Also $\sum_\chi|\widehat F_B(\chi)|^2=m_B$, since $F_B$ is an indicator. Hence the variance is at most $X^{1+o(1)}m_B$. By Theorem~\ref{thm:sharp}, $m_B\ge e^{-CL^3}=X^{-o(1)}$ since $3\alpha<1$. The prime number theorem in the fixed progression gives $n_X\asymp X/\log X$. Chebyshev therefore bounds the probability of $N_X(u)<n_Xm_B/2$ by $X^{-1+o(1)}$, summable over $X=2^j$. Borel--Cantelli implies that almost surely there are avoiding primes in every sufficiently large dyadic interval. In particular the limsup is at least $\alpha$.
+
+For the reverse inequality fix $1/3<\beta<1$ and take $B=\lfloor e^{(\log X)^\beta}\rfloor$, again at $X=2^j$. Since $B<X/2$ eventually, the mean is $n_Xm_B\le X\exp(-c(\log X)^{3\beta})$ by the upper bound of Theorem~\ref{thm:sharp}. This is summable over $j$. Markov and Borel--Cantelli show that eventually no prime in the interval avoids all moduli up to $B$, almost surely. For such primes, $\log\log R_{\min}^{(u)}(p)\le\beta\log\log X+o(1)$; $\log\log X/\log\log p\to1$ uniformly on dyadic intervals. Countable sequences of $\alpha\uparrow1/3$ and $\beta\downarrow1/3$ give the claimed equality. The unrestricted case uses $G_B$ in place of $H_B$ and omits the progression character expansion.
+\end{proof}
+
+\begin{theorem}[Uniform metric relative asymptotics]\label{thm:metricuniform}
+Assume Dirichlet GRH. There exists an absolute $\kappa>0$ such that for Haar-almost every twist, as $X=2^j\to\infty$,
+\[
+ N_X^{(u)}(B)=(1+o(1))n_X m_B
+ \quad\text{uniformly for integers }2\le B\le\exp(\kappa(\log X)^{1/3}).
+\]
+Here $n_X$ counts the allowed primes in $(X/2,X]$, $N_X^{(u)}(B)$ counts those avoiding all witnesses up to $B$ after twisting, and $m_B$ is the full-group density $\mu_B$ or the conditional density on the progression subgroup. For the subgroup and $B<840$, use the image of the subgroup under reduction modulo $M_B$.
+\end{theorem}
+\begin{proof}
+For all such $B$, $\log M_B\ll B=X^{o(1)}$ uniformly. In the progression case use the Fourier expansion on the image of $\mathcal H$ (or on the CRT group at $\max(B,840)$ with the indicator pulled back). The variance proof of Theorem~\ref{thm:metric} gives $\operatorname{Var}N_X^{(u)}(B)\ll X^{1+o(1)}m_B$ uniformly. Theorem~\ref{thm:sharp}, together with the positive density at finitely many small $B$ (the class 1 avoids), gives $m_B\ge \exp(-C(1+\log B)^3)\ge X^{-1/2}$ for sufficiently small fixed $\kappa$ and large $X$. Since $n_X\asymp X/\log X$, Chebyshev bounds the failure of relative accuracy $X^{-1/10}$ by $X^{-3/10+o(1)}$ for each $B$. There are only $X^{o(1)}$ cutoffs. The union bound is therefore summable over $X=2^j$. Borel--Cantelli gives the assertion, in fact with relative error at most $X^{-1/10}$ eventually. This is an almost-everywhere statement and does not specify the untwisted point.
+\end{proof}
+
+A useful caution is that the metric theorem cannot be promoted to every twist by density or continuity. In fact a contrasting category statement holds without GRH.
+\begin{proposition}[Topological contrast]\label{prop:category}
+In $\mathcal H$, the set of twists for which the limsup in Theorem~\ref{thm:metric} is infinite contains a dense $G_\delta$ subset. The same holds without the progression restriction in the full profinite unit group.
+\end{proposition}
+\begin{proof}
+For integers $k,N\ge1$ let $\mathcal O_{k,N}$ be the set of $u\in\mathcal H$ for which some prime $p>N$, $p\equiv1\pmod{840}$ satisfies $R_{\min}^{(u)}(p)>\lfloor\exp((\log p)^k)\rfloor$. This set is open, as each test for fixed $p$ depends on finitely many coordinates. To prove density, take a nonempty basic cylinder in $\mathcal H$ specified by $u\equiv v\pmod m$, with $840\mid m$ after enlarging $m$. By Dirichlet's theorem choose a prime $p>N$ with $p\equiv v^{-1}\pmod m$. We must also avoid a nonunit issue: for primes $q=p$ occurring among witness moduli, $upt+a\equiv a\pmod p$, and if $p\mid R$ then $(a,p)=1$ because $R=4abt-1$. Hence no witness with $p\mid R$ can occur for any twist. For every other prime $q\le \lfloor\exp((\log p)^k)\rfloor$, extend the cylinder by choosing $u\equiv p^{-1}\pmod q$ whenever $q\nmid m$. At primes dividing $m$, $up\equiv1\pmod q$ already. The finite restrictions are compatible by CRT and extend to a profinite unit. Every $R$ in the cutoff with $(p,R)=1$ then has $(up/R)=+1$, whereas witnesses require $-1$ by the Jacobi obstruction in Lemma~\ref{lem:jacobi}. Thus this extended cylinder contains twists in $\mathcal O_{k,N}$. Baire's theorem gives density of $\bigcap_{k,N}\mathcal O_{k,N}$ and the infinite limsup there. For the unrestricted case the proof is identical with arbitrary $m$.
+\end{proof}
+
+\subsection{Full Hausdorff dimension of extreme twists}
+Equip the full profinite unit group with the CRT ultrametric $d(u,u)=0$ and, for $u\ne v$,
+\[
+ d(u,v)=|G_{n(u,v)}|^{-1},\qquad n(u,v)=\max\{n\ge1:u\equiv v\pmod{M_n}\}.
+\]
+Repeated values of $M_n$ cause no ambiguity. A level-$n$ cylinder consists of units in one class modulo $M_n$ and has diameter at most $|G_n|^{-1}$. We use the restriction of this same metric on $\mathcal H$; the dimensions of the ambient spaces are both 1. Indeed the level-$n$ covers give dimension at most 1, while uniform Haar measure gives cylinder mass $1/|G_n|$ on the full group and $\varphi(840)/|G_n|$ on $\mathcal H$ for $n\ge840$. Balls are cylinders (with levels chosen from the distinct $M_n$), so the mass distribution principle gives the reverse inequality.
+
+\begin{theorem}[Full-dimensional exceptional sets]\label{thm:hausdorff}
+Let $g$ be any finite-valued positive function of a prime. In the full group, or in $\mathcal H$ with primes restricted to $1\bmod840$, the set of twists $u$ satisfying $R_{\min}^{(u)}(p)>g(p)$ for infinitely many allowed primes has Hausdorff dimension 1. Moreover the set of twists of infinite limsup depth exponent is residual, Haar-null and of Hausdorff dimension 1 in both spaces. These assertions are unconditional.
+\end{theorem}
+\begin{proof}
+We give the construction on $\mathcal H$; omit the fixed progression condition for the full group. Start with any single cylinder at an integer level $n_0\ge840$, inside $\mathcal H$. At stage $j$, there are finitely many retained cylinders at a common level $n_j$. In each retained cylinder with class $v\bmod M_{n_j}$, choose, by Dirichlet's theorem, a prime $p_v>\max(n_j,j)$ with $p_v\equiv v^{-1}\pmod{M_{n_j}}$. This prime is $1\bmod840$. Choose a common integer level $n_{j+1}>n_j$ greater than or equal to all $p_v$, all $\lceil g(p_v)\rceil$ and all $\lceil\exp((\log p_v)^j)\rceil$. Retain within the parent exactly those descendant cylinders at level $n_{j+1}$ for which $up_v$ is a square modulo each new odd prime $q\in(n_j,n_{j+1}]$ other than $p_v$. No new condition is placed on higher prime-power digits of old primes, on $q=p_v$, or on the 2-coordinate. Every old prime already satisfies $up_v=1$ modulo that prime. Each new restriction selects exactly half of the units modulo $q$ and is independent of the other new coordinates. In particular every parent has descendants. By the Jacobi obstruction, any $R\le n_{j+1}$ coprime to $p_v$ cannot be a witness. If $p_v\mid R$, then $up_vt+a\equiv a\not\equiv0\pmod{p_v}$ since $R=4abt-1$. Thus every retained descendant has $R_{\min}^{(u)}(p_v)>n_{j+1}$.
+
+Let $K$ be the intersection of the nested unions of retained cylinders. It is nonempty and compact. Along each branch the selected primes are strictly increasing, since $p_v>n_j$ and the previous prime is at most $n_j$. Hence $K$ is contained both in the infinite-depth-exponent set and in the set associated to $g$.
+
+Give the initial cylinder mass 1, and distribute each parent's mass uniformly among its retained descendants. These consistent finite measures define a probability $\rho$ supported on $K$. More explicitly, the extension of a parent at each intermediate level is uniform over all CRT digits allowed at that level: later constraints within the same stage act only on different new prime coordinates, and higher prime-power lifts have equal multiplicity. Consequently, for every level-$n$ cylinder $C$, including levels strictly between stage endpoints,
+\[
+ \rho(C)\le |G_{n_0}|\frac{2^{\pi(n)}}{|G_n|}\qquad(n\ge n_0).
+\]
+To see this directly, the unrestricted conditional mass of a descendant at level $n$ in its parent at level $m$ is $|G_m|/|G_n|$. Each square constraint on a new prime $q\le n$ increases this by exactly 2 if compatible, and constraints on primes $q>n$ cancel in the marginal. At most $\pi(n)$ primes can contribute such factors along a branch, because a prime is restricted only when it first enters the CRT modulus. The bound follows by multiplication across all stages. This also justifies consistency at intermediate levels without assuming equal branching across different parents.
+
+The prime number theorem and Mertens' estimates yield $\log|G_n|=\log M_n+\sum_{q\le n}\log(1-1/q)\sim n$ and $\pi(n)=o(n)$. For every $0<s_0<1$ the displayed cylinder estimate implies $\rho(C)\le C_{s_0}|G_n|^{-s_0}$ for all $n$, after increasing the constant for finitely many initial levels. For a ball of radius $r>0$ sufficiently small, choose the first level with $|G_n|^{-1}\le r$; the ball of that radius is a cylinder at that level (for closed balls; open balls follow by inclusion). It has mass $\le C_{s_0}r^{s_0}$. The mass distribution principle gives $\dim_H K\ge s_0$ for every $s_0<1$, and hence dimension 1. Residuality of the infinite-exponent set follows from Proposition~\ref{prop:category}. Its Haar-nullity follows from the unconditional upper bound in Theorem~\ref{thm:metric}. This completes the proof.
+\end{proof}
+\begin{remark}
+The dimension statement depends on the specified ultrametric; it is not asserted for every compatible metric on the profinite group. The general $g$-set need not be Haar-null for slowly growing $g$.
+\end{remark}
+
+\section{Matching Fourier budgets and a constant-scaled quarter range}\label{sec:endpoint}
+\begin{lemma}[Two-sided approximation]\label{lem:two}
+For either $F=F_B$ or $F_{B,840}$ and $0<\xi<1$, Lemmas~\ref{lem:weighted} and \ref{lem:digit} in Appendix~\ref{app:weighted} yield real functions $P^-\le F\le P^+$ on $G_B$ with $\E(P^+-P^-)\le\xi$, log conductors at most $D\ll L(L+\log(1/\xi))$, and $\|\widehat P^\pm\|_1\ll e^{2D}$ (enlarging $D$ by an absolute constant).
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:weighted} directly on all CRT digit alphabets of Lemma~\ref{lem:digit}, without fixing any small-prime class, taking $W=4\log B$. The forbidden residue tests use digit blocks of total cost at most $4\log R$; the extra condition for $F_{B,840}$ is expressed by forbidding all unit classes other than 1 modulo 840. The total number $m$ of terms is $O(B^2)$. The weighted pointwise approximation gives a lower minorant with deficit at most $\xi/2$ and the claimed conductor bound. For the upper approximant, order the forbidden tests $C_i$ (their values are zero or one), and write $F_i=\prod_{j\le i}(1-C_j)$, $F_0=1$. The identity $1-F=\sum_{i=1}^m C_iF_{i-1}$ is exact. Take lower minorants $A_{i-1}\le F_{i-1}$ of mean deficit at most $\xi/(2m)$ and put $P^+=1-\sum_i C_iA_{i-1}$. Then $P^+\ge F$ and $\E(P^+-F)\le\xi/2$. Multiplication by a test increases coordinate cost by at most $O(L)$; $\log m=O(L)$, so the same order of conductor bound holds for all terms. Also $\E|P^-|\le\E F+\xi$ and $\E|P^+|=\E P^+\le\E F+\xi$. Counting primitive characters of conductor at most $e^D$ gives the stated norm bound.
+\end{proof}
+
+Let $D_{\min}(B)$ be the smallest possible maximum log conductor of a real positive-mean minorant of $F_B$ (or of $F_{B,840}$), and define $A_{\min}(B)$ to be the infimum of $\|\widehat P\|_1/\E P$ over the same class. These quantities are finite since the indicators themselves are nonzero; for example the unit $1$ avoids every forbidden residue, by Lemma~\ref{lem:jacobi}.
+\begin{theorem}[Sharp order of the optimal budgets]\label{thm:optimal}\label{cor:sharpbudget}
+Unconditionally, for either choice $F=F_B$ or $F_{B,840}$,
+\[
+ D_{\min}(B)\asymp L^4,\qquad \log A_{\min}(B)\asymp L^4.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:sharp} the mean is at least $e^{-CL^3}$ (absorb the constant progression density). In Lemma~\ref{lem:two} take $\xi=e^{-2CL^3}$, increasing $C$ if needed. Then $P^-$ has positive mean $\gg e^{-CL^3}$, $D=O(L^4)$ and norm at most $O(e^{2D})$. Combine with Theorem~\ref{thm:main}.
+\end{proof}
+
+For $L=(\log X)^\alpha$ with $\alpha>1/4$, the lower bound $\log A_{\min}(B)\gg (\log X)^{4\alpha}$ exceeds every fixed multiple of $\log X$. Consequently a transfer using the individual GRH character-sum estimate and a uniform absolute-value Fourier norm bound cannot certify a positive prime mean by making its error smaller than the positive uniform mean. This is a statement about this specific absolute-error argument. It is not an impossibility result for a signed Fourier correlation or for the use of additional arithmetic information.
+
+\begin{theorem}[Constant-scaled quarter range]\label{thm:endpoint}
+Assume Dirichlet GRH. There is an absolute $\kappa_0>0$ such that for each fixed $0<\kappa\le\kappa_0$ and $B=\lfloor\exp(\kappa(\log X)^{1/4})\rfloor$,
+\[
+ \frac{\sum_{X/2<p\le X} F(p)}{\pi(X)-\pi(X/2)}=(1+o(1))\E_{U_B}F,
+ \qquad F=F_B\text{ or }F_{B,840}.
+\]
+In particular the number in the progression $1\bmod840$ that avoids all witness moduli up to $B$ is $X\exp(-\Theta((\log X)^{3/4}))$, with constants allowed to depend on $\kappa$.
+\end{theorem}
+\begin{proof}
+Take $P^\pm$ as in Lemma~\ref{lem:two} with $\xi=e^{-2CL^3}$ as above. Write $T=\log X$; all primes in the interval exceed $B$. The GRH prime-sum bound for a nonprincipal character of conductor $f\le e^D$ is $O(X^{1/2}\log^2(2Xf))$. The induced character on $G_B$ agrees with its primitive character at all these primes. Thus the normalized error in replacing either approximant's prime mean by its CRT mean is $O(X^{-1/2}T(T+D+1)^2e^{2D})$. Since $D\le C_2L^4$ for an absolute $C_2$, choose $\kappa_0$ so $2C_2\kappa_0^4<1/4$. This error is $O(X^{-1/4+o(1)})$, negligible relative to $\E F\ge e^{-CL^3}$. The approximation gap is also relatively negligible. Sandwiching proves the formula; the two-sided density bound and the prime number theorem yield the count. This is a constant-scaled endpoint, not the assertion at arbitrary $\kappa$ or at any exponent above $1/4$.
+\end{proof}
+
+\section{An explicit cubic rate for independent subfamilies}\label{sec:rate}
+The full-family limiting rate is unknown. Here we calculate it for a fixed rectangular subfamily and for finite unions of rectangles, giving an explicit lower bound for any full-family rate. This refinement is independent of Theorem~\ref{thm:sharp}.
+
+Let $u=\log q/L$, $x=\log a/L$, $w=\log t/L$, $v=\log s/L$, and define the open region
+\[
+ \Omega=\{(u,x,w,v):\ 1/2<u<1,\ x,w,v>0,\ x+w<u/2,\ 2v<\min(x,w),\ u+v<1\}.
+\]
+Let $\mathcal K=[u_0,u_1]\times[x_0,x_1]\times[w_0,w_1]\times[v_0,v_1]$ be a closed rectangle contained in $\Omega$, with positive side lengths. Use half-open intervals in the corresponding witness family, so adjacent rectangles can be disjoint. Select $R=qs=4abt-1$ with prime $q$, odd $s$, primitive $(a,t)$, and these logarithmic coordinates. Write $\mu_{\mathcal K}$ for the CRT probability of avoiding this family, with or without conditioning on $H_B$.
+\begin{theorem}[Explicit independent rate]\label{thm:rate}
+Unconditionally, uniformly in the fixed coordinates outside the selected primes,
+\[
+ -\log\mu_{\mathcal K}(z)=(C_{\mathcal K}+o(1))L^3,\qquad
+ C_{\mathcal K}=\frac{3}{14\zeta(3)}\int_{\mathcal K}\frac{du\,dx\,dw\,dv}{u}.
+\]
+The result also holds for a finite disjoint union of such rectangles with the constants added. In particular, the original subfamily of Section~\ref{sec:arithmetic} has rate
+\[
+ C_* = \frac{3\log(7/6)}{14\cdot64\cdot48^2\zeta(3)}=1.86359\ldots\times10^{-7}.
+\]
+For that rectangle one takes the lower endpoint $v_0=0$; the same proof allows this boundary because the other inequalities have strict margins. For the complete family,
+\begin{equation}\label{eq:ratebound}
+ \liminf_{B\to\infty}\frac{-\log\mu_B}{L^3}\ge
+ \frac{512\log(9/8)-1441/24}{896\zeta(3)}=0.0002444169759\ldots.
+\end{equation}
+The same lower bound holds for the conditional mean on $H_B$.
+\end{theorem}
+\begin{proof}
+Every selected $q>B^{1/2}$ and $s<B^{1/2}$, so each witness uses just one selected coordinate. Distinct primitive pairs for a fixed $q$ give distinct residues: each variable is below $q^{1/2}$ and equality of residues forces $at'-a't=0$. For fixed $q,a,t$, $s<4at$ and $qs\equiv-1\pmod{4at}$ give uniqueness of $s$. These arguments apply across rectangles as well. Fix $z$ on the other coordinates and use the compatibility conditions \eqref{eq:compat}. We replace the individual GRH prime estimate by a mean estimate. Put $T_0=B^{u_0}$, $T_1=B^{u_1}$ and $M=4B^{x_1+w_1}$. For integer $m\le M$ let
+\[
+ e_m=\max_{(b,m)=1}\left|\sum_{\substack{T_0\le q<T_1\\q\equiv b\ (m)}}\frac1{q-1}
+ -\frac{\log(u_1/u_0)}{\varphi(m)}\right|,
+\]
+where the sum is over primes. The maximal Bombieri--Vinogradov theorem (e.g. \cite{vaughanBV}), in its prime-counting form obtained by partial summation, gives for every $A>0$
+\begin{equation}\label{eq:BVmean}
+ \sum_{m\le M} e_m\ll_{A,\mathcal K} L^{-A}.
+\end{equation}
+Indeed, for $t\in[T_0,T_1]$ the fixed power margin $x_1+w_1<u_0/2$ ensures $M\le t^{1/2}/(\log t)^C$ for any fixed $C$, once $B$ is large. Thus the sum of the maximal reduced-class prime-counting discrepancies at $t$ is $\ll_{A'}t/(\log t)^{A'}$ for arbitrarily large $A'$. Partial summation against $1/(t-1)$, including both endpoints, yields \eqref{eq:BVmean} on taking $A'$ sufficiently large. Replacing $1/(t-1)$ in the main integral by $1/t$ costs $O(T_0^{-1}\sum_{m\le M}1/\varphi(m))=o(L^{-A})$. Endpoint jumps, if included or excluded, cost $O(M/T_0)=o(L^{-A})$. We also have the elementary estimate $e_m\ll L/m$: the reciprocal sum over all integers in a single progression in this interval is $O(L/m+T_0^{-1})$, and $1/\varphi(m)\ll (1+\log m)/m$.
+
+To handle repeated use of a modulus, let $J(a,t)$ be the number of odd $s$ in the box compatible with the first three conditions of \eqref{eq:compat}; set it to zero for nonprimitive $(a,t)$. We claim, uniformly in $z$,
+\begin{equation}\label{eq:hsecond}
+ \sum_{a,t}\frac{J(a,t)^2}{at}\ll_{\mathcal K} L^5.
+\end{equation}
+For fixed $t,s,s'$, simultaneous compatibility either fails or puts $a$ in one class modulo $[s,s']$. Since $[s,s']\le B^{2v_1}<B^{x_0}$, the harmonic sum of such $a$ in its interval is $O(L/[s,s'])$, uniformly in the class (by comparison with an integral, with error $O(B^{-x_0})$). The sum over $t$ of $1/t$ is $O(L)$. Finally, for $S=B^{v_1}$,
+\[
+ \sum_{s,s'\le S}\frac1{[s,s']}
+ \le \sum_{g\le S}\frac1g\left(\sum_{j\le S/g}\frac1j\right)^2
+ \ll (1+\log S)^3.
+\]
+Here $s=gj,s'=gj'$ with $g=(s,s')$, and dropping coprimality only increases the sum. This proves \eqref{eq:hsecond}.
+
+For fixed $(a,t,s)$ the prime condition is a reduced class modulo $4at$, so the total absolute discrepancy is at most $\sum_{a,t}e_{4at}J(a,t)$. Cauchy--Schwarz twice, and the fact that at most $\tau(m)$ pairs have $4at=m$, give
+\begin{align*}
+ \sum_{a,t} e_{4at}J(a,t)
+ &\le \left(\sum_{a,t} e_{4at}\right)^{1/2}
+      \left(\sum_{a,t}e_{4at}J(a,t)^2\right)^{1/2}\\
+ &\ll \left(\sum_{m\le M}e_m\right)^{1/4}
+       \left(\sum_{m\le M}\tau(m)^2e_m\right)^{1/4}
+       \left(L\sum_{a,t}\frac{J(a,t)^2}{at}\right)^{1/2}\\
+ &\ll_{A,\mathcal K} L^{17/4-A/4}.
+\end{align*}
+The last estimate uses $\tau^2\le\tau_4$, $\sum_{m\le M}\tau_4(m)/m\ll(1+\log M)^4$, and \eqref{eq:BVmean}--\eqref{eq:hsecond}. Choosing $A=24$ makes the discrepancy $o(1)$. The constants are independent of the exterior coordinate. We have therefore reduced the prime sum, unconditionally, to $\log(u_1/u_0)$ times the compatible harmonic sum with weight $1/\varphi(4at)$.
+
+Let $\Delta_x=x_1-x_0$, $\Delta_w=w_1-w_0$. Define
+\[
+ H(a,t)=\1_{(a,t)=1}\prod_{\ell\mid at,\ \ell>2}\frac{\ell}{\ell-1}.
+\]
+Then $\1_{(a,t)=1}/\varphi(4at)=H(a,t)/(2at)$. For fixed $s$ first restrict $a,t$ to units modulo $s$ (equivalent to the unit condition on $t$ in the compatibility congruence). On this restricted sum expand $H(a,t)=\sum_{d\mid a,e\mid t}\gamma(d,e)$ using a two-variable multiplicative coefficient, supported on squarefree $d,e$. At odd primes $\ell$, the coefficients for $(\ell,1),(1,\ell),(\ell,\ell)$ are $1/(\ell-1),1/(\ell-1),-(\ell+1)/(\ell-1)$; at 2 they are $0,0,-1$. Consequently $\sum_{d,e}|\gamma(d,e)|(d^r+e^r)/(de)<\infty$ for every fixed $0<r<1$. Choose a constant $D_1$ satisfying $v_1<D_1<\min(x_0,w_0)-v_1$ and $r<1$ with $rD_1>v_1$. Truncate at $d,e\le B^{D_1}$. Even with the compatibility dropped, the tail contributes $O(L^2 B^{-rD_1})$, since the unrestricted harmonic weight of multiples of $d$ is $O(L/d)$. This is $o(L^2\varphi(s)/s^2)$ uniformly for $s\le B^{v_1}$ by $s/\varphi(s)\ll1+\log s$.
+
+For the retained terms only $(de,s)=1$ contributes. For each of the $\varphi(s)$ unit classes of $t\bmod s$, the class of $a$ is prescribed. Combining with $d\mid a,e\mid t$ gives independent single progressions modulo $ds,es$. The two harmonic sums have main terms $\Delta_x L/(ds)$ and $\Delta_w L/(es)$ and errors $O(B^{-x_0})$ and $O(B^{-w_0})$. The errors are uniformly relatively $o(1)$ by $D_1+v_1<\min(x_0,w_0)$. Absolute convergence of the coefficient sum permits summation of the errors, and the Euler product tail is relatively $o(1)$. Hence the harmonic sum for fixed $s,z$ is
+\[
+ (1+o(1))\frac{3\Delta_x\Delta_w L^2}{8}\frac{\varphi(s)}{s^2}
+ \prod_{\ell>2,\ \ell\nmid s}(1+\ell^{-2}).
+\]
+Here the factor $3/4$ is the local factor at 2, and at odd $\ell\nmid s$ the factor is $1+2/(\ell(\ell-1))-(\ell+1)/(\ell^2(\ell-1))=1+\ell^{-2}$. At primes of $s$ it is omitted. The factor $1/2$ comes from $1/\varphi(4at)$.
+
+For the sum over odd $s$ let $g(s)=\prod_{\ell\mid s}(1-1/\ell)/(1+1/\ell^2)$. The harmonic mean of $g(s)$ on the odd integers up to $Y$ is $\frac12\log Y\prod_{\ell>2}(1+(g(\ell)-1)/\ell)+O(1)$. This follows by expanding $g=1*k$ on the odd integers, with $k$ supported on squarefree integers and $k(\ell)=g(\ell)-1=O(1/\ell)$, and using the harmonic sum over odd multiples; both $\sum |k(d)|/d$ and $\sum |k(d)|\log d/d$ converge. Multiplying Euler factors gives $(1+\ell^{-2})(1+(g(\ell)-1)/\ell)=1-\ell^{-3}$. The product over odd primes is $8/(7\zeta(3))$. Subtract the harmonic sums at the endpoints of the $s$ interval. It follows that the conditional sum of local forbidden probabilities is
+\[
+ (1+o(1))\frac{3\Delta_x\Delta_w(v_1-v_0)\log(u_1/u_0)}{14\zeta(3)}L^3.
+\]
+All errors were uniform in $z$. The largest local probability is $O(q^{-1/2}\log q)=O(B^{-1/4}L)$, since the primitive pairs satisfy $at<\sqrt q$. Independence thus gives $-\log\mu_{\mathcal K}(z)=\sum_qp_q(z)+O(\sum_qp_q(z)^2)$, where the latter error is $o(1)$. For a finite union of rectangles the same counting and bounds apply, and all leading constants add. Averaging over $z$ preserves the logarithmic asymptotic.
+
+For the full-family bound, take arbitrary finite unions of disjoint rectangles inside $\Omega$. Their avoidance probabilities bound $\mu_B$ above. The supremum of their integrals is the integral over $\Omega$ (no estimate on witness counts at the boundary is required). For fixed $u$, the remaining three-dimensional volume is
+\[
+ 2\int_0^{u/4}(u/2-2m)\min(m/2,1-u)\,dm
+ =\frac{u^3-(9u-8)_+^3}{192}.
+\]
+Hence the rate lower bound is $(896\zeta(3))^{-1}\int_{1/2}^1[u^3-(9u-8)_+^3]du/u$, which evaluates to \eqref{eq:ratebound} by splitting at $u=8/9$.
+\end{proof}
+
+\begin{corollary}[Prime counts for the explicit subfamilies]\label{cor:rateprime}
+Assume Dirichlet GRH. For a fixed rectangle or finite union in Theorem~\ref{thm:rate}, and fixed $0<\alpha<1/4$, put $B=\lfloor e^{(\log X)^\alpha}\rfloor$. The negative logarithm of the fraction of primes in $(X/2,X]$ in the progression $1\bmod840$ avoiding that subfamily is $(C_{\mathcal K}+o(1))L^3$. The same holds for $B=\lfloor e^{\kappa(\log X)^{1/4}}\rfloor$ for every fixed $0<\kappa\le\kappa_0$, where $\kappa_0>0$ can be taken independent of the chosen subfamily. In particular the liminf bound \eqref{eq:ratebound} applies to the negative logarithm of the full-family relative prime count divided by $L^3$ in both the subcritical and the stated constant-scaled endpoint ranges.
+\end{corollary}
+\begin{proof}
+The two-sided approximation proof applies verbatim to a subfamily with at most $O(B^2)$ terms and to its progression restriction. Its mean is at least that of full avoidance with the same progression restriction, hence at least $e^{-CL^3}$ with the absolute constant of Theorem~\ref{thm:sharp}. The term count and digit cost bounds are also bounded by those of full avoidance. Apply the proof of Theorem~\ref{thm:endpoint} with the same absolute bounds on $D=O(L^4)$ and the same sufficiently small $\kappa_0$. This gives relative transfer in both stated ranges, with a common admissible cutoff constant. Divide by the prime count in the fixed progression. For full avoidance apply the full-family relative transfer directly and then \eqref{eq:ratebound}; no limiting rate for full avoidance is required.
+\end{proof}
+
+\section{Spectral transitions and exact square-form thresholds}\label{sec:spectral}
+The lower conductor obstruction is a statement about the full avoidance indicator. On a fixed independent fiber, the spectral distribution of the simpler product indicator admits a much more precise description. In this section we use the unconditional family \eqref{eq:narrow} and write $p_q=p_q^*(z)$, omitting coordinates of zero forbidden probability when convenient.
+
+\begin{theorem}[Exact spectral law and Gaussian transition]\label{thm:spectral}
+For each fixed exterior coordinate $z$, let $G_z(x)=\prod_q(1-\1_{A_q^*(z)}(x_q))$ on $\prod_q(\Z/q\Z)^\times$ with uniform measure. Let $Y_q$ be independent Bernoulli variables with probabilities $p_q$, and set $V=\sum_q (\log q)Y_q$, $m_z=\E V$, $s_z^2=\operatorname{Var}V$. For any real $D\ge0$,
+\begin{equation}\label{eq:spectralidentity}
+ \inf_{\operatorname{supp}\widehat P\subseteq\{\log\cond\le D\}}
+ \frac{\|P-G_z\|_2^2}{\|G_z\|_2^2}=\Pp(V>D).
+\end{equation}
+Here the norm is on the fixed fiber; the conductor is the product of selected primes at which the character is nonprincipal. Unconditionally and uniformly in $z$,
+\[
+ m_z\asymp L^4,\qquad s_z^2\asymp L^5,
+\]
+and for all real $t$ with $m_z+t s_z\ge0$, the left side of \eqref{eq:spectralidentity} at $D=m_z+t s_z$ equals
+\begin{equation}\label{eq:gaussian}
+ 1-\Phi(t)+O(L^{-3/2}),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. If $D<0$ the approximation space is $\{0\}$ and the best relative squared error is 1, which also satisfies \eqref{eq:gaussian}.
+\end{theorem}
+\begin{proof}
+Let $g_q=1-\1_{A_q^*(z)}$. Its total squared Fourier mass is $1-p_q$ by Parseval and its principal mass is $(1-p_q)^2$. The nonprincipal mass is thus $p_q(1-p_q)$. Normalizing the squared mass by $\|g_q\|_2^2$ gives local weights $1-p_q$ and $p_q$ for the principal and nonprincipal alternatives. The product Fourier transform is a tensor product, so its squared mass after normalization has exactly the independent Bernoulli support law. At a selected prime $q$ every nonprincipal character has conductor $q$; the local groups have prime modulus because $q^2>B$. Orthogonal projection onto characters of log conductor at most $D$ attains the best squared error, which is the omitted squared Fourier mass. The projection is real because the conductor set is invariant under complex conjugation. This proves \eqref{eq:spectralidentity}.
+
+By Lemma~\ref{lem:uncondmass}, $\sum p_q\asymp L^3$ and $\max p_q=o(1)$. Since $3L/4\le\log q\le7L/8$, the claimed orders for $m_z$ and $s_z^2$ follow from $\E Y_q=p_q$ and $\operatorname{Var}Y_q=p_q(1-p_q)$. Put $X_q=(\log q)(Y_q-p_q)$. Then $\E|X_q|^3\le 2L^3 p_q$, so $\sum_q\E|X_q|^3\ll L^6$. The Berry--Esseen theorem for independent, not necessarily identically distributed summands \cite{petrov} bounds the uniform difference between the distribution function of $\sum X_q/s_z$ and $\Phi$ by $C\sum\E|X_q|^3/s_z^3=O(L^{-3/2})$. Taking the complementary distribution proves \eqref{eq:gaussian}, including all real $t$. 
+\end{proof}
+\begin{corollary}[Fixed error quantiles]\label{cor:quantile}
+For $0<\varepsilon<1$ fixed, let $D_\varepsilon(z)$ be the least budget attaining relative squared error at most $\varepsilon$ on this fiber. Then
+\[
+ D_\varepsilon(z)=m_z+s_z\Phi^{-1}(1-\varepsilon)+O_\varepsilon(L).
+\]
+\end{corollary}
+\begin{proof}
+The uniform error in \eqref{eq:gaussian} is $O(L^{-3/2})$. On a fixed neighborhood of the normal quantile its density is bounded away from zero. Bracketing the desired distribution quantile by the two shifted normal quantiles at probability levels $1-\varepsilon\pm C L^{-3/2}$ proves the estimate, since $s_z\asymp L^{5/2}$. The argument uses distribution inequalities, so does not require continuity of the discrete law.
+\end{proof}
+\begin{remark}
+The transition and quantile estimates apply to the independent subfamily on a fixed fiber, not to $F_B$ on the full CRT group. They characterize unrestricted orthogonal projection, not pointwise minorants. Theorem~\ref{thm:factor} determines the asymptotic budget of arbitrary minorants; the following finite-size theorem concerns a different, square-form class of pointwise minorants.
+\end{remark}
+
+\begin{theorem}[Exact square-form threshold]\label{thm:rayleigh}
+Let $Y_1,\ldots,Y_n$ be independent Bernoulli variables with $0<p_i=\Pp(Y_i=1)<1$, let $S=\sum_iY_i$ and $\lambda=\sum_ip_i$. For integers $0\le k\le n$ define
+\[
+ \rho_k=\min_{Q\ne0,\ \deg Q\le k}\frac{\E[SQ^2]}{\E Q^2},
+\]
+where $Q$ is a real multilinear polynomial on the Boolean product (nonzero in $L^2$). Then
+\[
+ \operatorname{sgn}(\rho_k-1)=\operatorname{sgn}(\lambda-k-1).
+\]
+The smallest degree of $Q$ for which a positive-mean minorant of $\1_{\{S=0\}}$ of the form $P=c(1-S)Q^2$, with $c>0$, exists is $\lfloor\lambda\rfloor$.
+\end{theorem}
+\begin{proof}
+Write $v_i=p_i(1-p_i)$, $e_J=\prod_{i\in J}(Y_i-p_i)/\sqrt{v_i}$ for $J\subseteq[ n]$. The $e_J$ form a real orthonormal basis. Multiplication by $S$, compressed to $|J|\le k$, has diagonal $\lambda+\sum_{i\in J}(1-2p_i)$ and off-diagonal $\sqrt{v_i}$ for pairs $J,J\triangle\{i\}$ within this index set, zero otherwise. These formulas follow from $Y_i^2=Y_i$, or the two-dimensional multiplication matrix on $1,(Y_i-p_i)/\sqrt{v_i}$. The compression is a real symmetric matrix whose smallest eigenvalue is $\rho_k$ by the Rayleigh principle. Conjugation by the diagonal signs $(-1)^{|J|}$ changes its off-diagonal entries to $-\sqrt{v_i}$; denote the resulting matrix by $H$.
+
+The graph of its nonzero off-diagonal entries is connected (all vertices link to the empty set through removals), and all these entries are negative. For a sufficiently large scalar $C$, $CI-H$ is a nonnegative irreducible matrix. Perron--Frobenius, or the one-dimensional case directly when $k=0$, gives a strictly positive eigenvector $w$ of $H$ for its least eigenvalue $\rho_k$.
+
+Put $b_J=\prod_{i\in J}\sqrt{p_i/(1-p_i)}$ and $u_J=(k+1-|J|)b_J>0$ for $|J|\le k$. With $j=|J|$ and $P_J=\sum_{i\in J}p_i$, direct multiplication gives
+\begin{align*}
+ ((H-I)u)_J/b_J={}&(k+1-j)(\lambda+j-2P_J-1)\\
+ &-(k+2-j)(j-P_J)-(k-j)(\lambda-P_J)\\
+ ={}&\lambda-k-1.
+\end{align*}
+At $j=k$ the addition coefficient vanishes, so this includes the boundary; the empty-set removal sum is zero. At $k=n$, the only potential addition outside the full index set is likewise absent. Taking inner products with $w$ and using symmetry yields $(\rho_k-1)\langle w,u\rangle=(\lambda-k-1)\langle w,b\rangle$. Both inner products are strictly positive, proving the sign identity.
+
+A square-form expression has positive expectation exactly when $\E[SQ^2]<\E Q^2$. This is feasible iff $\rho_k<1$, hence iff $k>\lambda-1$. Because $0<\lambda<n$, the least such integer $k$ is $\lfloor\lambda\rfloor$, including integer $\lambda$. At every point with $S\ge1$ the expression $(1-S)Q^2$ is nonpositive. At the all-zero point its value is $Q(0)^2$. Positive expectation forces $Q(0)\ne0$, and choosing $c=1/Q(0)^2$ gives a pointwise minorant of positive mean. Conversely any positive-mean minorant of this form implies the stated Rayleigh condition. This proves the threshold.
+\end{proof}
+\begin{remark}
+For the independent witness family on each fiber, $\lambda\asymp L^3$ unconditionally. Theorem~\ref{thm:rayleigh} therefore gives an exact finite-model degree threshold of cubic order for the square root polynomial $Q$. Its square-form certificate has degree at most $2\lfloor\lambda\rfloor+1$ after multilinearization, and its local-coordinate expansion has log conductor $O(L^4)$. The finite-size identity is not a minimum-degree formula for arbitrary minorants; their asymptotic optimal cost is instead given by Theorem~\ref{thm:factor}. The use of eigenvalue methods for extremal polynomials is classical; the exact sign calculation here is included for the inhomogeneous Bernoulli product, without a claim of priority.
+\end{remark}
+
+\subsection{Sharp independent constants and large deviations}\label{sec:ldp}
+For the rest of this subsection use any fixed positive-volume rectangle or finite disjoint union $\mathcal K$ as in Theorem~\ref{thm:rate}. The unconditional rectangle estimate of Section~\ref{sec:rate} also supplies all explicit constants below. Write $G_{\mathcal K,z}$ for the product avoidance indicator, $p_q$ for its local probabilities, and define a measure on the logarithmic prime coordinate by
+\[
+ \int f\,d\tau_{\mathcal K}=\frac{3}{14\zeta(3)}\int_{\mathcal K} f(u)\frac{du\,dx\,dw\,dv}{u},
+ \qquad r_{\mathcal K}=\int u\,d\tau_{\mathcal K}>0.
+\]
+\begin{lemma}[Weighted independent mass]\label{lem:weightedmass}
+For each continuous $f$ on $[1/2,1]$,
+\[
+ L^{-3}\sum_q p_q f(\log q/L)\longrightarrow\int f\,d\tau_{\mathcal K}
+\]
+uniformly in the exterior CRT coordinate $z$.
+\end{lemma}
+\begin{proof}
+Subdivide each rectangle in the $u$-coordinate into finitely many half-open rectangles. The proof of Theorem~\ref{thm:rate} gives the asserted mass limit separately on each subrectangle; the counting of pairs is injective across rectangles. Thus the result holds for the associated step functions in $u$. Uniform approximation of a continuous function by these step functions, together with the uniform $O(L^3)$ bound on the total mass, proves the result. In particular $m_z=\sum_q p_q\log q=(r_{\mathcal K}+o(1))L^4$ uniformly in $z$.
+\end{proof}
+\begin{theorem}[Sharp independent conductor constant]\label{thm:indconstant}
+For the conditional independent fiber of the unconditional narrow family of Lemma~\ref{lem:uncondmass}, the least log-conductor budget of a positive-mean minorant is $(2+o(1))m_z$, uniformly in $z$. For the explicit family $\mathcal K$, this reads
+\[
+ D_{\min}^{\rm ind}(B,z)=(2r_{\mathcal K}+o(1))L^4.
+\]
+The same asymptotic holds for achieving any fixed relative $L^1$ error in $(0,1)$, whereas fixed relative squared $L^2$ error has threshold $(r_{\mathcal K}+o(1))L^4$. The upper minorant can have relative mean $1-o(1)$.
+\end{theorem}
+\begin{proof}
+On a selected prime coordinate any nonprincipal character costs exactly $\log q$, so the Fourier budget and the support-cost budget in Theorem~\ref{thm:factor} coincide. All coordinates have costs in $[L/2,L]$. Both families have $\sum p_q\asymp L^3$, $\max p_q=o(1)$ uniformly in $z$ by Lemma~\ref{lem:uncondmass} or Theorem~\ref{thm:rate}. Consequently the proof of Theorem~\ref{thm:factor}, including the block tolerances and Chernoff bound, is uniform in $z$. For the explicit family use Lemma~\ref{lem:weightedmass}.
+\end{proof}
+\begin{corollary}[Explicit lower constants for full avoidance]\label{cor:fullconstant}
+Unconditionally, for either full-group indicator $F_B$ or $F_{B,840}$,
+\[
+ \liminf_{B\to\infty}\frac{D_{\min}(B)}{L^4}\ge \frac{119}{258048\zeta(3)},\qquad
+ \liminf_{B\to\infty}\frac{\log A_{\min}(B)}{L^4}\ge\frac{119}{516096\zeta(3)}.
+\]
+The same conductor lower bound holds for any sequence of relative $L^1$ approximants of fixed relative error $<1$.
+\end{corollary}
+\begin{proof}
+Fix $\mathcal K$ and a Poisson block with fixed parameters $\Lambda,d$ from Lemma~\ref{lem:poissondual}. On every exterior fiber use the sorted-block construction of Theorem~\ref{thm:factor} to obtain $\Sigma_z$. Average over the exterior coordinate to obtain $\Sigma$. It is dominated by $U_B$, has mass zero, and equals $U_B$ on the full avoidance set (also on the support of $F_{B,840}$). Every character of log conductor below $(d/\Lambda-o(1))r_{\mathcal K}L^4$ is annihilated, because the sum of the costs of its nonprincipal selected coordinates is at most its log conductor. The threshold is uniform by Lemma~\ref{lem:weightedmass}. Duality gives the corresponding minorant and relative $L^1$ lower bounds.
+
+For the norm, Theorem~\ref{thm:rate} bounds $p_q\ll q^{-1/2}L$. In block $j$ with least cost $l_j$, its maximum odds are $h_j\ll Le^{-l_j/2}$. Lemma~\ref{lem:blocklift} therefore bounds the absolute character integral by $C_{\Lambda,d}h_j^d$. Their tensor product is at most
+\[
+ \exp\left(-\tfrac d2\sum_j l_j+O_{\Lambda,d}(J\log L)\right),
+\]
+where $J=O_\Lambda(L^3)$ is the number of complete blocks. The leftover and exterior character integrals cost at most one. Since $\sum_j l_j\ge m_z/(\Lambda+o(1))-O(L)$, this gives a uniform bias bound $\exp(-(d/(2\Lambda)-o(1))r_{\mathcal K}L^4)$. For positive-mean minorants use $\E P\le\int P\,d\Sigma\le\|\widehat P\|_1\sup_\chi|\int\chi\,d\Sigma|$. Let $d/\Lambda$ approach 2 as in the proof of Theorem~\ref{thm:factor}. Finally take the supremum over finite internal unions $\mathcal K\subset\Omega$; no uniform asymptotic at the boundary of $\Omega$ is needed. The volume calculation in Theorem~\ref{thm:rate} gives
+\[
+ \sup_{\mathcal K}r_{\mathcal K}=\frac1{896\zeta(3)}\int_{1/2}^{1}\big[u^3-(9u-8)_+^3\big]du
+ =\frac{119}{516096\zeta(3)}.
+\]
+Multiplying by 2 for the conductor proves the result. These are lower constants for the dependent full family, not matching constants for that family.
+\end{proof}
+
+\begin{theorem}[Spectral large deviations]\label{thm:ldp}
+Set $K(\theta)=\int(e^{\theta u}-1)\,d\tau_{\mathcal K}$ and $I(r)=\sup_{\theta\in\mathbb R}(\theta r-K(\theta))$. For the relative best squared $L^2$ error $\mathcal E_{B,z}(D)$ of $G_{\mathcal K,z}$, uniformly in $z$,
+\begin{align*}
+ L^{-3}\log\mathcal E_{B,z}(rL^4)&\longrightarrow -I(r) &&(r>r_{\mathcal K}),\\
+ L^{-3}\log(1-\mathcal E_{B,z}(rL^4))&\longrightarrow -I(r) &&(0<r<r_{\mathcal K}).
+\end{align*}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:generalprojection}, the error is $\Pp(V>D)$ for $V=\sum_q(\log q)Y_q$. Put $Z=V/L^4$ and $K_{B,z}(\theta)=L^{-3}\log\E\exp(\theta L^3 Z)$. Independence gives
+\[
+ K_{B,z}(\theta)=L^{-3}\sum_q\log(1+p_q(e^{\theta u_q}-1)),\qquad u_q=\log q/L.
+\]
+The error of replacing each logarithm by its linear term is $O_\theta(\sum_qp_q^2/L^3)=o(1)$. By Lemma~\ref{lem:weightedmass}, $K_{B,z}\to K$ uniformly in $z$ for fixed $\theta$; differentiating the finite expressions gives the same convergence for the first two derivatives, using the same quadratic error. The positive measure $\tau_{\mathcal K}$ is supported in $[1/2,1]$, so $K''(\theta)>0$ and $K'$ increases from zero to infinity. For every $r>0$ there is a unique $\theta_r$ with $K'(\theta_r)=r$, giving $I(r)=\theta_r r-K(\theta_r)$, a continuous function of $r>0$.
+
+The exponential Markov inequality with $\theta_r>0$ for the upper tail or $\theta_r<0$ for the lower tail gives the claimed upper exponential bounds. For the reverse inequalities choose $r'$ strictly inside the corresponding tail and tilt the distribution by $\exp(\theta_{r'}L^3 Z-L^3K_{B,z}(\theta_{r'}))$. Under this tilted probability the mean of $Z$ tends uniformly to $r'$ and its variance is $L^{-3}K''_{B,z}(\theta_{r'})=O(L^{-3})$. A fixed sufficiently small interval $|Z-r'|<\eta$ inside the tail has tilted probability $1-o(1)$. Undoing the tilt gives original probability at least $\exp(L^3(K_{B,z}(\theta_{r'})-\theta_{r'}r'-|\theta_{r'}|\eta))(1-o(1))$. Let $\eta\downarrow0$ and then $r'\to r$ from inside the tail. This proves the lower exponential bounds including for the strict upper tail and the non-strict lower tail, with uniformity in $z$. The proof uses only elementary exponential tilting.
+\end{proof}
+
+\section{The untwisted problem and limitations}
+The original depth conjecture concerns the single twist $u=1$. Neither a full-Haar-measure result nor a residual-set result specifies that point. Theorems~\ref{thm:main} and \ref{thm:metric} suggest the following separation of problems.
+\begin{conjecture}[Untwisted critical exponent]
+Under Dirichlet GRH,
+\[
+ \limsup_{\substack{p\to\infty\\p\equiv1\ (840)}}\frac{\log\log R_{\min}^{(1)}(p)}{\log\log p}=\frac13.
+\]
+\end{conjecture}
+A stronger possible distribution law posits $-\log(\E_{H_B} F_B)\sim C(\log B)^3$ with $C>0$, and the same leading constant for the negative log relative prime count at $B=\exp((\log X)^\alpha)$, $0<\alpha<1/3$. Neither the existence of such a constant nor the transfer beyond $1/4$ is proved here. Even the subcritical distribution law would not alone establish the upper limsup bound, which requires eliminating all sufficiently large exceptional primes and in particular implies eventual Type II solubility in the progression. The companion estimate proves only the lower direction below $1/4$. The sharp factor-two theorem concerns independent CRT fibers and does not resolve the untwisted prime conjecture. Theorem~\ref{thm:sharp} gives the sharp cubic order and Theorem~\ref{thm:endpoint} the constant-scaled quarter range, but neither gives a limiting constant for the complete family nor extends transfer beyond exponent $1/4$. The explicit rates in Section~\ref{sec:rate} apply to independent subfamilies only.
+
+\paragraph{Relation to earlier work.} Dahan \cite{dahan1,dahan2} studies the divisor criterion and structured witness sieves. The companion papers \cite{weighted,quarter} develop constructive Fourier transfer. At the level of proof techniques, limited independence and sandwiching approximations have a substantial literature (e.g. Bazzi \cite{bazzi}, Razborov \cite{razborov}, and Tal \cite{tal}). Particularly close is De, Etesami, Trevisan and Tulsiani \cite{dett}, who relate small-bias fooling to Fourier $\ell^1$ sandwiching and construct DNFs that distinguish highly small-biased distributions from uniform. Thus neither duality between fooling and approximation nor the existence of small-bias counterexamples is claimed as new here. The present product construction is stated for arbitrary finite local groups, with nonidentical forbidden probabilities depending on an external fixed coordinate. It gives a measure dominated by twice the reference measure and eliminates the entire avoidance set, while simultaneously preserving low-coordinate statistics and bounding all character biases. The factor-two theorem combines a Poisson weighted evaluation inequality, complex-analytic positivity and a finite-dimensional lift; a priority claim for this theorem requires further comparison with the literature on biased Boolean approximation and discrete moment problems. The principal arithmetic contribution is the uniform independent Type II subfamily and the resulting sharp conductor and relative Fourier-norm orders for this specific congruence family. Benjamini, Gurel-Gurevich and Peled \cite{bggp} give a related Boolean moment-problem formulation of limited independence and polynomial approximation, including the Tribes function. Their duality viewpoint is directly relevant: annihilating low-coordinate tests yields a lower bound for polynomial approximation. In contrast to a general equivalence of extremal problems, Lemma~\ref{lem:product} supplies a particular dominated signed measure for arbitrary inhomogeneous local bad probabilities. The point here is its applicability uniformly in the exterior CRT coordinate and its resulting conductor lower bound; we do not claim that this finite-product construction is optimal or previously unknown in every special case. On the arithmetic side, Hough's covering-system work \cite{hough} is a precedent for using local-lemma and higher-moment methods to control congruence avoidance. Our use of moments for a lower density estimate belongs to that tradition; the independent-subfamily lower bound for Fourier approximation budgets is a different question from the existence of a noncovered residue. The analogy with the classical sieve parity barrier (see, e.g., \cite{ik}) is methodological: insufficient distribution information permits incompatible sifted counts. The present obstruction is instead formulated on a CRT unit group and does not rule out arithmetic information on actual primes. The unconditional narrow independent mass uses the established uniform prime-distribution theorem of Thorner and Zaman and the classical Landau--Page theorem in the written proof. The explicit rates use maximal Bombieri--Vinogradov and the weighted compatibility estimate \eqref{eq:hsecond}. Neither prime-distribution theorem is new here. The spectral identity is a direct tensor-product consequence of Parseval, with the arithmetic scale provided by our subfamily. The metric dimension is relative to the stated CRT distance. A comprehensive novelty review, including the question whether the general product lemma itself follows from existing constructions in stronger form, remains to be performed.
+
+\paragraph{Disclosure and verification status.} Prepared with ChatGPT, including AI-assisted formalization and a six-part AI-assisted review of draft v0.6. This is not a journal peer review. The proofs are self-contained with respect to the companion manuscripts; Appendix~\ref{app:weighted} proves the weighted approximation input. The companion snapshot remains commit
+\href{https://github.com/planicrand/erdos-straus-depth-lean/commit/ec31050cd1741f8e2cd9e6aca1184473a6f22e6c}{\texttt{ec31050cd174}}.
+
+The accompanying archive \path{QuarterBarrierLean_manuscript_v0.6_COMPLETE.zip} targets the 35 proof-bearing statements of v0.6 (excluding the untwisted conjecture, including the exceptional moment lemma). Its supplied verification log reports a successful build (8,644 jobs), a kernel audit of 465 declarations, and a separate check of all 19 previously outstanding targets. The final assembly, not the earlier intermediate progress tables in the archive, is the relevant status record. In particular, the main declaration is
+\begin{quote}\small
+\nolinkurl{QuarterBarrier.PaperV06.sharpFactorTwo_proved}.
+\end{quote}
+The formal \texttt{Stage.forbidden} is a coordinate-local family, as required by the corrected statement of Theorem~\ref{thm:factor}. Its four clauses cover the minorant budget, near-full-mean construction, and relative $L^1$ and squared $L^2$ budgets. The audited declarations use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; GRH, when required, is an explicit hypothesis rather than an extra axiom. These are statements about the supplied logs; no fresh replay was performed for this revision.
+
+\paragraph{Reproduction and scope.} The archive pins Lean 4.36.0 and Mathlib
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e577fe}}. The full verification additionally uses Bach--Sorenson
+\href{https://github.com/senamakel/bach-sorenson-grh/commit/748ccada55268ab97125c80c1a21bc2d1b9f8521}{\texttt{748ccada5526}} and the separate ErdosStraus development. The latter is pinned at
+\href{https://github.com/sushaan-k/erdos-straus-lean/commit/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660}{\texttt{f6c99eaaca6e}} (full revisions in the links and archive). See the following three records in the archive:
+\begin{quote}\small\raggedright
+\nolinkurl{work-in-progress/COMPLETE_V06.md}\\
+\nolinkurl{SOURCE_MAP.md} (v0.6)\\
+\nolinkurl{OriginalIntegrity.lean.inc}
+\end{quote}
+From the extracted project, with those pinned external checkouts, run
+\begin{verbatim}
+bash verify_lean.sh
+bash work-in-progress/verify_remaining.sh /path/to/bach /path/to/bv
+\end{verbatim}
+The portable build and the external assembly are distinct: the latter checks the remaining 19 targets and uses the maximal Bombieri--Vinogradov proof (with its supplied compatibility patch) for the narrow mass and unconditional sharp CRT theorem. This is not a line-by-line formalization of the written Landau--Page/Thorner--Zaman proof. The original GRH-conditional targets retain their hypotheses. In v0.7.1 the coordinate-locality clarification agrees with the existing formal main theorem; the new unconditional explicit rectangle rates, their unconditional weighted-mass, conductor-constant and spectral-large-deviation consequences, and the common endpoint cutoff refinement are written proofs beyond the audited v0.6 targets. No new kernel verification is claimed for these strengthened statements. No claim of a proof or disproof of the Erd\H{o}s--Straus conjecture or of an untwisted exponent exceeding $1/4$ is made.
+
+\appendix
+\section{Weighted approximation on finite alphabets}\label{app:weighted}
+We reproduce the weighted approximation argument from \cite{weighted}, with the digit-to-conductor step included, so that no theorem from an unpublished companion manuscript is needed. The argument is a restriction-based Fourier truncation followed by a one-sided correction. The product structure refers to independent uniform alphabets, not to a uniform measure on a subset of their product.
+
+\begin{lemma}[Weighted finite-alphabet minorant]\label{lem:weighted}
+Let $\Omega=\prod_i\Omega_i$ be a finite product of finite uniform alphabets. Give coordinate $i$ a nonnegative cost $m_i$. A function has support cost at most $D$ if it is a sum of functions depending on coordinate sets $S$ with $\sum_{i\in S}m_i\le D$. Let $g$ be the indicator of a union of $s$ conjunctions of coordinate membership tests, each conjunction using coordinates of total cost at most $W>0$. Then for $0<\xi\le1$ there exist $D\ge0$ and a real $P\le1-g$ of support cost at most $D$, with
+\[
+ \E((1-g)-P)\le\xi,\qquad
+ D\ll W(1+\log(s+2)+\log(1/\xi)).
+\]
+The implied constant is absolute. Coordinates not occurring in any test may be omitted.
+\end{lemma}
+\begin{proof}
+\emph{Unequal-retention switching estimate.}
+First take Boolean coordinates. Delete inconsistent terms, merge repeated literals, and fix a term order. Independently retain bit $i$ with probability $p_i$, otherwise fixing it to a fair bit. Suppose $\sum_{i\in C}p_i\le1/100$ for every term $C$. We show that the probability that the canonical decision tree of the restricted DNF has depth at least $t\ge1$ is at most $2^{-t}$. The tree stops at a constant, and otherwise queries all free bits of the first term not killed by the current partial assignment, then continues on each branch. Choose a deterministic full path of depth at least $t$ whenever one exists. Its successive nonempty query blocks $U_1,\ldots,U_k$ are disjoint. Encode the original restriction by fixing every bit in $U_j$ to the value satisfying its selected term, and leaving the originally fixed bits unchanged. Along with the encoded restriction, store the successive subsets of the selected terms and the actual path values on them.
+
+To decode, the first selected term is the first non-killed term of the encoded restriction. Earlier terms were killed by originally fixed bits; the selected term is satisfied because every one of its originally free bits belongs to $U_1$. Replace its specified block by the actual path values. The same reasoning identifies each next selected term: earlier terms were killed by original or previously decoded path values, while the current term's newly queried bits have been set to its satisfying values. Freeing the union of the decoded blocks recovers the original restriction. Thus valid encodings are injective, including the termination index $k$. If a probability $p_i$ is zero, valid paths never use that bit.
+
+Writing $o_i=p_i/(1-p_i)$, the ratio between the probability of the original restriction and of the encoded restriction is $\prod_{i\in\cup_jU_j}2o_i$. Charge an extra factor $2$ for each queried variable, which is at least $2^t$ in total. At a decoding stage with selected term $C$, summing over nonempty subsets and over possible branch values gives marked weight at most
+\[
+ \sum_{\varnothing\ne U\subseteq C}\prod_{i\in U}8o_i
+ =\prod_{i\in C}(1+8o_i)-1
+ \le e^{8/99}-1<\tfrac12.
+\]
+The bound follows since $p_i\le1/100$ on used coordinates. Invalid choices may be discarded. Uniformly in each encoded restriction, the total marked weight over all valid sequences of length $k\ge1$ is bounded by the geometric sum $\sum_{k\ge1}(1/2)^k=1$. Summing over the probabilities of the encoded restrictions and removing the mark $2^t$ proves the switching estimate.
+
+\emph{Weighted Fourier tail on the Boolean cube.}
+Set $p_i=m_i/(100W)$ on used coordinates. For $f=1-2g$, expand in the orthonormal Walsh characters. Conditional on the free-coordinate set $J$, averaging over the fixed fair bits shows that the expected squared restricted Fourier mass at degrees at least $t$ is
+\[
+ \sum_S |\widehat f(S)|^2\,\Pp(|S\cap J|\ge t),
+\]
+where the displayed expectation also averages over $J$. This identity follows because different coefficients that collapse to the same restricted character have distinct Walsh characters on the fixed bits and their cross terms average to zero. A decision tree of depth less than $t$ has no Fourier coefficients of degree at least $t$: its leaf indicators are products of fewer than $t$ literals. Since $f$ has squared norm one, the switching estimate bounds the displayed sum by $2^{-t}$. If $\sum_{i\in S}m_i>200W(t+1)$, the retained count has mean $\lambda>2(t+1)$ and variance at most $\lambda$. Chebyshev gives $\Pp(|S\cap J|<t)\le \lambda/(\lambda-t+1)^2\le1/2$. Hence the squared mass of $f$ above cost $200W(t+1)$ is at most $2^{1-t}$.
+
+\emph{Reduction from finite alphabets.}
+Use real orthonormal bases on the alphabets, with first vector the constant one, and the associated tensor basis on $\Omega$. Sample independently two uniform alphabet values per coordinate and let a fair Boolean bit select between them. Each membership test becomes a constant or a literal, so the resulting Boolean DNF still has term cost at most $W$. For a tensor basis vector of support $S$ (the coordinates with nonconstant factors), its sampled Walsh coefficient at $U\subseteq S$ is a product of half-differences on $U$ and half-sums on $S\setminus U$; it vanishes for $U\not\subseteq S$. By independence and orthonormality, the expectation of the square of that product is $2^{-|S|}$ and cross terms of distinct tensor vectors vanish. For example, for two mean-zero local basis functions $v,w$, the expectation of the product of their half-sums, or of their half-differences, is $\langle v,w\rangle/2$; a constant paired with a mean-zero function gives zero. Thus the expected squared Boolean coefficient at $U$ is the sum of squared tensor coefficients with supports $S\supseteq U$, weighted by $2^{-|S|}$. For any $S$ of cost greater than $400W(t+1)$, at least half its subsets have cost greater than $200W(t+1)$, by pairing each subset with its complement. The Boolean tail estimate therefore bounds the squared tensor mass of $f$ above cost $400W(t+1)$ by $2^{2-t}$. Since $g=(1-f)/2$, the orthogonal projection $A$ of $g$ onto tensors of cost at most $400W(t+1)$ satisfies $\E(A-g)^2\le2^{-t}$.
+
+\emph{Pointwise correction.}
+Write $C_j$ for the indicator of conjunction $j$, set $z=\xi/4$, and define
+\[
+ Q=(1+z)A^2+(1+z^{-1})\Big(\sum_{j=1}^sC_j\Big)(1-A)^2.
+\]
+This is nonnegative. At a point where $g=1$, the sum of the $C_j$ is at least one; the minimum of $(1+z)a^2+(1+z^{-1})(1-a)^2$ over real $a$ is exactly one, by completing the square. Thus $Q\ge g$ pointwise. Using $A^2\le(1+z)g^2+(1+z^{-1})(A-g)^2$ and $C_j\le g$, we get
+\[
+ 0\le Q-g\le3z+(1+z^{-1})(s+2)(A-g)^2,
+\]
+since $z\le1$ and $g^2=g$. Choose $t=\lceil\log_2(100(s+2)/\xi^2)\rceil$. The expectation of the right side is at most $3\xi/4+\xi/20<\xi$. The support cost of a product is bounded by the sum of the support costs, by expanding its summands. Consequently $P=1-Q$ has support cost at most $800W(t+1)+W$ and the stated mean deficit. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[CRT digit costs and conductors]\label{lem:digit}
+For $G_B$ as in Section~\ref{sec:arithmetic}, one can express all reduced-class tests modulo $R\mid M_B$ as conjunctions of independent uniform alphabet tests of cost at most $4\log R$. Moreover a function of support cost at most $D$ has no Fourier coefficient of log conductor greater than $D$.
+\end{lemma}
+\begin{proof}
+At each prime $q$ put $E=v_q(M_B)$. A unit modulo $q^E$ has a unique base-$q$ digit string of length $E$ with first digit nonzero. Under uniform measure its first digit is uniform on $\{1,\ldots,q-1\}$ and its remaining digits are independent uniform digits. Group these into consecutive blocks with right endpoints $1,2,4,8,\ldots$, truncating the final endpoint at $E$ and deleting repetitions. The blocks and the different prime coordinates form independent uniform alphabets. Give a block with right endpoint $h$ cost $h\log q$. The largest cost of any block is at most $\log B$.
+
+A test modulo $q^e$ specifies the first $e$ digits. It is the conjunction of tests on the blocks meeting that prefix, the final test being membership in a subset of the last block. If $h$ is the last endpoint used, then $h<2e$ unless $e=h=1$, and the sum of all used endpoints is less than or equal to $4e$ (sum the geometric progression of complete endpoints and include the possibly truncated endpoint). Thus a reduced-class test modulo $R$ has cost at most $\sum_{q^e\Vert R}4e\log q=4\log R$.
+
+If a summand depends on a set of blocks, let $h_q$ be the greatest endpoint of any used block at prime $q$, with $h_q=0$ if no block at $q$ is used. It factors through reduction modulo $m=\prod_q q^{h_q}$, and $\log m\le\sum_{\text{used blocks}}h\log q$. The reduction map on units is a surjective homomorphism. Averaging against a character over its kernel gives zero unless the character is trivial on the kernel, in which case the primitive conductor divides $m$. Applying this to every summand proves the support-cost assertion. This argument does not require the digits or blocks individually to be group homomorphisms.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{alonspencer} N. Alon and J. H. Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016, Lemma 5.1.1.
+\bibitem{bggp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On $k$-wise independent distributions and Boolean functions, \href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}, 2012.
+\bibitem{bazzi} L. Bazzi, Polylogarithmic independence can fool DNF formulas, \emph{SIAM J. Comput.} 38 (2009), 2220--2272. \href{https://doi.org/10.1137/070691954}{doi:10.1137/070691954}.
+\bibitem{dahan1} B. Dahan, Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, $n\equiv1\pmod{24}$, \href{https://arxiv.org/abs/2608.24035v2}{arXiv:2608.24035v2}, 2026.
+\bibitem{dahan2} B. Dahan, Composite witness sieves, Kneser--Plancherel containers, and the exponent $5/7$ for the Erd\H{o}s--Straus conjecture, \href{https://arxiv.org/abs/2611.08717v1}{arXiv:2611.08717v1}, 2026.
+\bibitem{dett} A. De, O. Etesami, L. Trevisan and M. Tulsiani, Improved pseudorandom generators for depth 2 circuits, ECCC TR09-141, 2009; \href{https://eccc.weizmann.ac.il/report/2009/141/}{ECCC}.
+\bibitem{hough} B. Hough, Solution of the minimum modulus problem for covering systems, \emph{Ann. of Math.} 181 (2015), 361--382. \href{https://doi.org/10.4007/annals.2015.181.1.6}{doi:10.4007/annals.2015.181.1.6}.
+\bibitem{ik} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, American Mathematical Society, 2004.
+\bibitem{quarter} T. Murakami, A one-quarter exponent for Type II witness moduli in the Erd\H{o}s--Straus equation, expanded preprint, 9 December 2026. \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/ec31050cd1741f8e2cd9e6aca1184473a6f22e6c/preprint/quarter-range-prime-avoidance.tex}{LaTeX source in companion repository}.
+\bibitem{weighted} T. Murakami, A one-fifth exponent for Type II witness moduli in the Erd\H{o}s--Straus equation, companion preprint, 2026. \href{https://github.com/planicrand/erdos-straus-depth-lean/blob/ec31050cd1741f8e2cd9e6aca1184473a6f22e6c/preprint/weighted-crt-prime-avoidance.tex}{LaTeX source in companion repository}.
+\bibitem{razborov} A. Razborov, A simple proof of Bazzi's theorem, ECCC TR08-081, 2008. \href{https://eccc.weizmann.ac.il/report/2008/081/}{ECCC}.
+\bibitem{montvaughan} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
+\bibitem{petrov} V. V. Petrov, \emph{Sums of Independent Random Variables}, Springer, 1975.
+\bibitem{thornerzaman} J. Thorner and A. Zaman, Refinements to the prime number theorem for arithmetic progressions, \emph{Math. Z.} 306 (2024), \href{https://doi.org/10.1007/s00209-023-03414-3}{doi:10.1007/s00209-023-03414-3}; \href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+\bibitem{vaughanBV} R. C. Vaughan, \emph{The Bombieri--Vinogradov theorem}, expository notes, \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{author's notes} (maximal form).
+\bibitem{tal} A. Tal, Tight bounds on the Fourier spectrum of $AC^0$, \emph{Proc. 32nd Computational Complexity Conference}, LIPIcs 79 (2017), 15:1--15:31. \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2017.15}{doi:10.4230/LIPIcs.CCC.2017.15}.
+\end{thebibliography}
+\end{document}
